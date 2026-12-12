@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoodThreads · 9 design directions</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="shared/img/brand/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F7F4EE;--ink:#22221E;--olive:#828766;--olive-d:#5F6449;--line:#DDD8CC;--muted:#6E6C64}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jost,system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+header{padding:56px 20px 28px;text-align:center;max-width:860px;margin:0 auto}
+header img{width:150px;height:auto;margin-bottom:18px}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--olive-d)}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(38px,7vw,72px);line-height:1.02;margin:12px 0 16px}
+h1 em{color:var(--olive)}
+header p{color:var(--muted);font-weight:300;font-size:17px;max-width:620px;margin:0 auto}
+.how{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.how span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;background:#fff}
+main{max-width:1280px;margin:0 auto;padding:20px 16px 80px;display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover,.card:focus-visible{transform:translateY(-6px);box-shadow:0 22px 50px -24px rgba(40,40,30,.35)}
+.card:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.shot{position:relative;aspect-ratio:390/600;overflow:hidden;background:#EEEAE1}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform 6s ease}
+.card:hover .shot img{transform:translateY(calc(-1 * var(--pan,0px)))}
+.num{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);border-radius:999px;font-size:12px;letter-spacing:.12em;padding:5px 11px;font-weight:500}
+.body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:28px;line-height:1.1}
+.body p{color:var(--muted);font-size:14.5px;font-weight:300}
+.u{list-style:none;display:grid;gap:6px;margin:4px 0 2px}
+.u li{font-size:13.5px;line-height:1.4;padding-left:18px;position:relative;color:var(--ink)}
+.u li::before{content:"✦";position:absolute;left:0;top:0;color:var(--olive);font-size:11px}
+.sw{display:flex;gap:6px;margin-top:auto;padding-top:8px}
+.sw i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
+.go{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--olive-d);margin-top:6px}
+@media(min-width:900px){main{grid-template-columns:repeat(3,1fr);max-width:1120px;gap:28px}}
+.tip{margin:18px auto 0;font-size:14.5px;color:var(--ink);background:#fff;border:1px dashed var(--olive);border-radius:12px;padding:10px 14px;max-width:560px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 48px;font-weight:300}
+@media (prefers-reduced-motion:reduce){.card,.shot img{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <img src="shared/img/brand/logo.png" alt="GoodThreads by Bansal's" width="150" height="76">
+  <div class="eyebrow">Website redesign · design directions</div>
+  <h1>Nine ways to tell<br>the <em>GoodThreads</em> story</h1>
+  <p>Each concept is a working mini-store built from your real products and photos: home, shop, product page and cart. Open them on your phone, add something to the bag, try "Find my size", and tell us which one feels like you.</p>
+  <div class="how"><span>Best viewed on mobile</span><span>Real products &amp; prices</span><span>Size finder + delivery estimate</span><span>WhatsApp help built in</span><span>Your own videos</span></div>
+  <p class="tip">On every page, tap <b>✦ What's special</b> on the left edge to see what makes that design different and why it helps you sell.</p>
+</header>
+<main id="grid"></main>
+<footer>Design concepts for GoodThreads by Bansal's, Hanamkonda · Reviews and bridal pieces are sample content · Payments run in test mode</footer>
+<script>
+const V = [
+ ['v1-editorial','Editorial Couture','A fashion-magazine store where every collection is a cover story.',['#F7F3EC','#1C1B19','#828766','#B5755A'],
+  ['Magazine-cover home page with "In this issue" contents','Product pages laid out like an editorial spread, with a stylist’s note','Cart shown as an elegant receipt']],
+ ['v2-cinematic','Cinematic Bridal','Dark, candlelit and slow: wine and antique gold, made to launch her bridal line.',['#3B0F16','#5E1A24','#C6A15B','#F1E4CC'],
+  ['Velvet-curtain opening with her own reels playing in gold frames','Haldi to Vivaah ceremony chapters linked to real pieces','Book a bridal fitting or video call straight to WhatsApp']],
+ ['v3-quiet-olive','Quiet Olive','Calm minimal luxury in her own olive: nothing in the way of the clothes.',['#EEECE6','#828766','#3A3A36','#FFFFFF'],
+  ['Split-screen hero that wipes between looks','Tap any size, XS to 5XL, to see its exact measurements','Quiet, clutter-free product page with everything one tap away']],
+ ['v4-style-studio','The Style Studio','A personal stylist in your pocket: a 4-tap quiz builds her own edit.',['#1F2A24','#F6F1E7','#E9C9C1','#B08D57'],
+  ['Style quiz that ends in "Your edit" with match scores','Shop by colour mood on a swipeable colour band','Compare any two pieces side by side']],
+ ['v5-heritage','Heritage Handloom','Tactile and honest: block-print borders, fabric stories and a touch of Telugu.',['#F3EBDD','#9E3B2F','#2F3E5C','#D9A441'],
+  ['Hero zooms out from a block-print close-up to the full outfit','Shop by fabric, with a fabric story on every piece','Free-shipping bar drawn as a needle pulling thread']],
+ ['v6-reels','Reels & Chat','Feels like an app and like her Instagram, with her real reels at the heart.',['#FFFFFF','#828766','#222222','#25D366'],
+  ['Her own reels in a swipe feed with "Shop this look"','Instagram-style stories with product tags','App-style bottom bar and bottom sheets, WhatsApp on every look']],
+ ['v7-occasion','Shop the Occasion','The store asks "What are you dressing for?" and re-dresses itself to match.',['#FAF7F2','#E8B630','#7B4B94','#B03A48'],
+  ['Pick an occasion and the whole site changes colour','Enter the event date: only pieces that arrive in time are shown','"Arrives before your event" checked in the cart']],
+ ['v8-soft-arch','Soft Arch','Airy pastels framed in the arch from her own photo shoots.',['#FBF1D9','#F2D4D0','#C9D3BC','#4A3B33'],
+  ['Arch windows that rise in, one playing her reel','Every photo framed in her signature arch','Gentle, feminine motion that never slows the page']],
+ ['v9-lookbook','The Lookbook','Swipe through full-screen looks and tap any piece to shop it.',['#F4F1EA','#111111','#828766','#C0704D'],
+  ['Sideways lookbook of full-screen looks, some moving','Tap the dots on a look to add that piece in your size','Cart grouped by look, so outfits stay together']],
+];
+document.getElementById('grid').innerHTML = V.map(([f,n,d,c,u],i)=>`
+ <a class="card" href="${f}/index.html">
+  <div class="shot"><span class="num">0${i+1}</span>
+   <img src="gallery/${f}.jpg" alt="${n} home page on a phone" loading="${i<3?'eager':'lazy'}" onerror="this.style.opacity=0">
+  </div>
+  <div class="body"><h2>${n}</h2><p>${d}</p>
+   <ul class="u">${u.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <div class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</div>
+   <div class="go">Open concept →</div></div>
+ </a>`).join('');
+document.querySelectorAll('.shot img').forEach(img=>img.addEventListener('load',()=>{const h=img.naturalHeight*img.clientWidth/img.naturalWidth;img.style.height=h+'px';img.parentElement.style.setProperty('--pan',Math.max(0,h-img.parentElement.clientHeight)+'px')}));
+</script>
+</body>
+</html>

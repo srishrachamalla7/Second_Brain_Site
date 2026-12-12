@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop all · GoodThreads by Bansal's</title>
+<meta name="theme-color" content="#F4F1EA">
+<link rel="icon" href="../shared/img/brand/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@200;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="shop">
+<div id="site-header"></div>
+<main id="main">
+<div class="wrap">
+  <header class="shop-h"><span class="eyebrow" id="shopEy">The collection</span><h1 id="shopT">All pieces</h1></header>
+</div>
+<div class="filters"><div class="wrap">
+  <div class="chips" id="catChips" role="group" aria-label="Category"></div>
+  <div class="frow">
+    <div class="chips" id="occChips" role="group" aria-label="Occasion" style="flex:1;margin-right:0"></div>
+  </div>
+  <div class="frow">
+    <button class="chipb" id="mySizeBtn" aria-pressed="false">In my size</button>
+    <label class="sr" for="q">Search</label><input id="q" type="search" placeholder="Search pieces" style="flex:1;min-width:120px;min-height:40px;border:1px solid var(--line);border-radius:20px;padding:0 14px;background:var(--paper);font-size:13px">
+    <label class="sr" for="sort">Sort</label><select id="sort"><option value="">Featured</option><option value="new">New first</option><option value="best">Most loved</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+  </div>
+</div></div>
+<div class="wrap" style="padding:18px 0 70px"><p class="count" id="count" aria-live="polite"></p><div class="grid4" id="grid"></div></div>
+</main>
+<div id="site-footer"></div>
+<script>window.GT_NS='v9-lookbook';</script>
+<script src="../shared/data.js"></script>
+<script src="../shared/cart.js"></script>
+<script src="../shared/size.js"></script>
+<script src="js/looks.js"></script>
+<script src="js/common.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/features.js"></script>
+<script src="../shared/tour.js" defer></script>
+</body>
+</html>
