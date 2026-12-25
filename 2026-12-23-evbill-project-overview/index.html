@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EVbill — project overview</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#C8F03C;--ink:#141413;--paper:#F4F2EE;--card:#fff;--line:#E6E2DB;--soft:#EFECE6;--t2:#45433E;--t3:#6B675F;--ok:#17663A;--okbg:#E9F6EC;--warn:#94500A;--warnbg:#FDF1DE;--bad:#B3261E;--badbg:#FCEBEA}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.55 Geist,system-ui,-apple-system,sans-serif;padding-bottom:84px}
+h1,h2,h3,p{margin:0}
+a{color:var(--ink)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.hero{background:var(--ink);color:var(--paper);padding:28px 0 22px;border-bottom:4px solid var(--lime)}
+.badge{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;background:var(--lime);color:var(--ink);font-size:12px;font-weight:600}
+.hero h1{font-size:30px;font-weight:600;letter-spacing:-.025em;margin-top:14px;line-height:1.15}
+.hero p{color:#B7B2A8;margin-top:8px}
+.prog{margin-top:20px}
+.prog .bar{display:flex;gap:3px;height:10px}
+.prog .bar i{flex:1;border-radius:3px;background:#3A3935}
+.prog .bar i.done{background:var(--lime)}
+.prog .lab{display:flex;justify-content:space-between;font-size:12px;color:#B7B2A8;margin-top:8px}
+nav.tabs{position:sticky;top:0;z-index:5;background:rgba(244,242,238,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.tabs .wrap::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--t2);font:500 14px Geist,system-ui,sans-serif;cursor:pointer}
+nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+section.panel{display:none;padding:20px 0 8px}
+section.panel.on{display:block;animation:fade .18s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.panel.on{animation:none}}
+h2{font-size:21px;font-weight:600;letter-spacing:-.015em;margin:4px 0 10px}
+h3{font-size:16px;font-weight:600}
+.lead{color:var(--t2);margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card.ink{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.card.ink .muted{color:#B7B2A8}
+.muted{color:var(--t3)}
+.small{font-size:13px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat .v{font-size:28px;font-weight:600;letter-spacing:-.03em}
+.stat .l{font-size:12px;color:var(--t3)}
+.card.ink .stat .l{color:#B7B2A8}
+.chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.done{}
+.c-done{background:var(--okbg);color:var(--ok)}
+.c-next{background:var(--lime);color:var(--ink)}
+.c-plan{background:var(--soft);color:var(--t2)}
+.c-warn{background:var(--warnbg);color:var(--warn)}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{padding:10px 0;border-top:1px solid var(--soft);display:flex;gap:10px;align-items:flex-start}
+ul.clean li:first-child{border-top:0}
+.tick{flex:none;width:22px;height:22px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:1px}
+.tick.p{background:var(--soft);color:var(--t3)}
+details.ms{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+details.ms summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:12px}
+details.ms summary::-webkit-details-marker{display:none}
+details.ms .n{flex:none;width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-weight:700}
+details.ms.d .n{background:var(--lime)}
+details.ms .t{flex:1;min-width:0}
+details.ms .t b{display:block;font-weight:600}
+details.ms .t span{font-size:13px;color:var(--t3)}
+details.ms .arrow{transition:transform .15s}
+details.ms[open] .arrow{transform:rotate(90deg)}
+details.ms .body{padding:0 16px 16px;color:var(--t2);font-size:14px}
+details.ms .body ul{margin:8px 0 0;padding-left:18px}
+.flow{counter-reset:s}
+.flow li{counter-increment:s;position:relative;padding:0 0 16px 40px;list-style:none}
+.flow li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-size:13px;font-weight:700}
+.flow li::after{content:"";position:absolute;left:13.5px;top:30px;bottom:2px;width:1px;background:var(--line)}
+.flow li:last-child::after{display:none}
+.flow{padding:0;margin:0}
+.arch{display:grid;gap:8px}
+.box{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.box.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.box .k{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--t3)}
+.box.dark .k{color:#B7B2A8}
+.down{text-align:center;color:var(--t3);font-size:18px;line-height:1}
+.prov{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.prov span{font-size:12px;padding:4px 9px;border-radius:999px;background:var(--soft)}
+label.f{display:block;font-size:13px;font-weight:500;color:var(--t2);margin-bottom:6px}
+input[type=text],input[type=search],select{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:400 16px Geist,system-ui,sans-serif;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px}
+.seg{display:inline-flex;padding:3px;background:var(--soft);border-radius:999px;gap:2px}
+.seg button{height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;font:500 14px Geist,system-ui,sans-serif;color:var(--t2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.bill{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.bill div{display:flex;justify-content:space-between;padding:4px 0}
+.bill .tot{font-size:22px;font-weight:700;border-top:1px solid var(--soft);margin-top:6px;padding-top:10px}
+.err{color:var(--bad);font-size:13px;margin-top:6px;min-height:18px}
+.dec{padding:12px 0;border-top:1px solid var(--soft)}
+.dec:first-child{border-top:0}
+.dec b{font-weight:600}
+.dec .tag{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--t3)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gal button{padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in;text-align:left}
+.gal img{display:block;width:100%;height:220px;object-fit:cover;object-position:top}
+.gal span{display:block;padding:8px 10px;font:500 13px Geist,system-ui,sans-serif;color:var(--ink)}
+.lb{position:fixed;inset:0;background:rgba(20,20,19,.92);z-index:20;display:none;overflow-y:auto;padding:16px}
+.lb.on{display:block}
+.lb img{display:block;max-width:420px;width:100%;margin:40px auto 24px;border-radius:12px}
+.lb button{position:fixed;top:14px;right:14px;height:40px;padding:0 14px;border-radius:999px;border:0;background:var(--lime);font:600 14px Geist,system-ui,sans-serif}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{padding:9px 8px;border-top:1px solid var(--soft);text-align:left}
+table.t th{font-size:12px;color:var(--t3);font-weight:600;border-top:0}
+.r{text-align:right}
+.note{background:var(--warnbg);color:#6A3A06;border-radius:12px;padding:12px 14px;font-size:14px}
+footer{padding:24px 0 10px;color:var(--t3);font-size:12px;text-align:center}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;z-index:6}
+.bottom .s{font-size:13px;color:var(--t3)}
+.bottom button{height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font:600 14px Geist,system-ui,sans-serif}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge">● Milestone 1 of 8 complete</span>
+    <h1>EVbill — GST invoices for EV charging stations</h1>
+    <p>What it is, what's built, how it works and what comes next. Updated 23 Dec 2026.</p>
+    <div class="prog" aria-label="Build progress: planning done, milestone 1 done, milestones 2 to 8 to go">
+      <div class="bar"><i class="done"></i><i class="done"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="lab"><span>Plan ✓ · M1 ✓</span><span>M2 → M8</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap" role="tablist">
+    <button role="tab" aria-selected="true" data-t="overview">Overview</button>
+    <button role="tab" aria-selected="false" data-t="built">What's built</button>
+    <button role="tab" aria-selected="false" data-t="roadmap">Roadmap</button>
+    <button role="tab" aria-selected="false" data-t="how">How it works</button>
+    <button role="tab" aria-selected="false" data-t="try">Try GST</button>
+    <button role="tab" aria-selected="false" data-t="designs">Designs</button>
+    <button role="tab" aria-selected="false" data-t="decisions">Decisions</button>
+    <button role="tab" aria-selected="false" data-t="next">Next steps</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- OVERVIEW -->
+<section class="panel on" id="overview" role="tabpanel">
+  <h2>The idea</h2>
+  <p class="lead">Independent EV charging station owners in India skip the big networks (they take commission) and collect payment on their own UPI QR. They still need proper <b>GST tax invoices</b>. EVbill lets station staff create one in under 20 seconds and sends it to the driver on <b>WhatsApp</b>, falling back to <b>SMS</b>.</p>
+
+  <div class="card ink">
+    <div class="grid2">
+      <div class="stat"><div class="v num">8</div><div class="l">design screens done</div></div>
+      <div class="stat"><div class="v num">13/13</div><div class="l">M1 tasks built &amp; reviewed</div></div>
+      <div class="stat"><div class="v num">216</div><div class="l">automated tests passing</div></div>
+      <div class="stat"><div class="v num">31</div><div class="l">commits on the M1 branch</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Who uses it</h3>
+    <ul class="clean" style="margin-top:6px">
+      <li><span class="tick">S</span><div><b>Station staff</b><div class="muted small">Type vehicle number, phone, kWh → tap Send. Returning drivers auto-fill.</div></div></li>
+      <li><span class="tick">O</span><div><b>Owner / admin</b><div class="muted small">Today's collections, invoices, stations &amp; rates, staff, wallet, GST export, branding.</div></div></li>
+      <li><span class="tick">D</span><div><b>Driver</b><div class="muted small">Gets a WhatsApp/SMS link to a branded invoice page. No app, no login.</div></div></li>
+      <li><span class="tick">P</span><div><b>Platform (super admin)</b><div class="muted small">All companies, plans &amp; pricing, support, health.</div></div></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>What makes it sellable</h3>
+    <ul class="clean" style="margin-top:6px">
+      <li><span class="tick">✓</span><div><b>White-label</b> — each owner's logo, colour and own subdomain (or custom domain on the top plan). Drivers only see the station's brand.</div></li>
+      <li><span class="tick">✓</span><div><b>Legally correct GST</b> — CGST+SGST or IGST, gap-free invoice numbers per financial year, credit notes, 8-year retention.</div></li>
+      <li><span class="tick">✓</span><div><b>Pay-as-you-go + plans</b> — monthly plan with a message quota; extra messages come out of a prepaid wallet.</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- BUILT -->
+<section class="panel" id="built" role="tabpanel">
+  <h2>What's built so far</h2>
+  <p class="lead">Planning is finished and Milestone 1 — the <b>foundation</b> — is built. There are no screens yet; M1 is the engine every later screen relies on. All code runs and is tested on the laptop.</p>
+
+  <div class="card">
+    <h3>Planning (done)</h3>
+    <ul class="clean" style="margin-top:6px">
+      <li><span class="tick">✓</span><div>Feature list from the notebook turned into 20 owner decisions</div></li>
+      <li><span class="tick">✓</span><div>Design v3: 8 screens (login, owner Today, invoices, new invoice, driver page, branding, wallet, super admin)</div></li>
+      <li><span class="tick">✓</span><div>Spec in 4 parts: pages, backend, security &amp; testing, decisions — checked twice by Opus</div></li>
+      <li><span class="tick">✓</span><div>Roadmap of 8 milestones + a detailed M1 plan</div></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Milestone 1 — Foundation (done)</h3>
+    <p class="muted small" style="margin-top:4px">Tap a line for what it means in plain words.</p>
+    <div id="m1"></div>
+  </div>
+
+  <div class="card">
+    <h3>How quality was checked</h3>
+    <p class="small" style="margin-top:6px;color:var(--t2)">Each task: a <b>Sonnet</b> agent built it, a separate reviewer (Sonnet, or <b>Opus</b> for money, crypto and data-isolation work) checked it, problems were fixed and re-checked. Then Opus reviewed the whole milestone. Real issues caught this way included: GST maths trusting bad input, a test that couldn't fail, a permission rule that silently did nothing, and staff being able to edit their own suspension flag — all fixed.</p>
+    <table class="t num" style="margin-top:10px">
+      <tr><th>Test type</th><th class="r">Passing</th></tr>
+      <tr><td>Unit (pure logic: GST, numbering, crypto…)</td><td class="r">124</td></tr>
+      <tr><td>Provider contracts (WhatsApp, SMS, payments…)</td><td class="r">45</td></tr>
+      <tr><td>Database (isolation, counters, audit…)</td><td class="r">47</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="panel" id="roadmap" role="tabpanel">
+  <h2>Roadmap</h2>
+  <p class="lead">Eight milestones. Each ends with working, tested software. Tap one to expand.</p>
+  <div id="ms"></div>
+</section>
+
+<!-- HOW -->
+<section class="panel" id="how" role="tabpanel">
+  <h2>How an invoice flows</h2>
+  <div class="card">
+    <ol class="flow">
+      <li><b>Staff enter the charge</b><div class="muted small">Vehicle no. (TS 09 EX 1234), phone, kWh. Rate comes from the station — staff can't change it.</div></li>
+      <li><b>Server builds the invoice</b><div class="muted small">GST calculated, next number taken (VC/26-27/0001), saved — all in one transaction.</div></li>
+      <li><b>WhatsApp goes out</b><div class="muted small">Message with a short link to the invoice page.</div></li>
+      <li><b>Wait for delivery (2 min, owner can set 1–10)</b><div class="muted small">If not delivered, an SMS link is sent automatically.</div></li>
+      <li><b>Driver opens the link</b><div class="muted small">Branded page: amount, bill, Download PDF, call station, directions.</div></li>
+      <li><b>Owner sees it live</b><div class="muted small">Today screen shows read / delivered / SMS / failed, with one-tap resend.</div></li>
+    </ol>
+  </div>
+
+  <h2 style="margin-top:20px">The building blocks</h2>
+  <div class="arch">
+    <div class="box dark"><div class="k">Web app</div>Next.js (one codebase: staff app, owner app, driver page, super admin) — later hosted on Vercel</div>
+    <div class="down">↓</div>
+    <div class="box"><div class="k">Database</div>Postgres (via Supabase, Mumbai region). Every company's rows are locked to that company <i>inside the database</i>, not just in the code.</div>
+    <div class="down">↓</div>
+    <div class="box"><div class="k">Background jobs</div>The "WhatsApp → wait → SMS" timer, monthly plan renewal, daily reports.</div>
+    <div class="down">↓</div>
+    <div class="box"><div class="k">Swappable providers (stand-ins today)</div>Each sits behind an interface, so we can switch vendors later without rework.
+      <div class="prov"><span>WhatsApp: Meta (Gupshup later)</span><span>SMS: MSG91</span><span>Payments: Razorpay (Cashfree/PayU later)</span><span>Email: Resend</span><span>Domains: Vercel</span><span>PDF</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:12px">
+    <h3>About Supabase</h3>
+    <p class="small" style="margin-top:6px;color:var(--t2)">You raised a concern about Supabase. What we use is plain <b>Postgres</b> underneath — all tables and rules are standard SQL files, and the app talks to the database through its own layer, not Supabase's browser SDK. So moving to another Postgres host (AWS RDS, Neon, own server) later is a small job. Supabase is only used locally today; no account exists yet.</p>
+  </div>
+  <div class="card">
+    <h3>Security, in plain words</h3>
+    <ul class="clean" style="margin-top:6px">
+      <li><span class="tick">✓</span><div>One company can never see another's invoices — enforced by the database itself and proven by tests.</div></li>
+      <li><span class="tick">✓</span><div>Driver phone numbers are encrypted; staff see only the last 4 digits.</div></li>
+      <li><span class="tick">✓</span><div>The activity log can't be edited or deleted — even by an administrator.</div></li>
+      <li><span class="tick">✓</span><div>Background jobs only carry IDs and numbers, never personal data.</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- TRY -->
+<section class="panel" id="try" role="tabpanel">
+  <h2>Try the GST maths</h2>
+  <p class="lead">Same rules as the real engine: rate excludes GST, rounding to the paisa, CGST = SGST. The approved example is pre-filled.</p>
+  <div class="card">
+    <div class="grid2">
+      <div><label class="f" for="kwh">Energy (kWh)</label><input id="kwh" type="text" inputmode="decimal" value="24.5"></div>
+      <div><label class="f" for="rate">Rate ₹/kWh</label><input id="rate" type="text" inputmode="decimal" value="18.00"></div>
+    </div>
+    <div style="margin-top:12px">
+      <span class="f" style="display:block;font-size:13px;font-weight:500;color:var(--t2);margin-bottom:6px">Customer</span>
+      <div class="seg" role="group" aria-label="Customer type">
+        <button type="button" aria-pressed="true" data-m="intra">Same state</button>
+        <button type="button" aria-pressed="false" data-m="inter">Other state (B2B)</button>
+      </div>
+    </div>
+    <div class="err" id="err" role="alert"></div>
+    <div class="bill num" aria-live="polite">
+      <div><span>Taxable (energy × rate)</span><span id="o-tax">₹441.00</span></div>
+      <div id="r-c"><span class="muted">CGST 9%</span><span id="o-c">₹39.69</span></div>
+      <div id="r-s"><span class="muted">SGST 9%</span><span id="o-s">₹39.69</span></div>
+      <div id="r-i" hidden><span class="muted">IGST 18%</span><span id="o-i">₹0.00</span></div>
+      <div class="tot"><span>Total</span><span id="o-t">₹520.38</span></div>
+    </div>
+    <p class="muted small" style="margin-top:8px">Try typing "24,5" — the engine refuses it instead of guessing.</p>
+  </div>
+  <div class="card">
+    <h3>Invoice numbers</h3>
+    <p class="small" style="margin-top:6px;color:var(--t2)">Format <b class="num">VC/26-27/0001</b> — company prefix, financial year, sequence. Max 16 characters (GST rule). Restarts every 1 April at midnight IST. Tested with 50 invoices created at the same instant: no gaps, no duplicates.</p>
+  </div>
+</section>
+
+<!-- DESIGNS -->
+<section class="panel" id="designs" role="tabpanel">
+  <h2>Designs (v3)</h2>
+  <p class="lead">Phone views of the approved look: warm paper, ink panels, one lime brand colour (each owner can change it). Tap to enlarge.</p>
+  <div class="gal" id="gal"></div>
+</section>
+
+<!-- DECISIONS -->
+<section class="panel" id="decisions" role="tabpanel">
+  <h2>Decisions</h2>
+  <p class="lead">What was agreed. All prices are placeholders the super admin can edit.</p>
+  <input id="q" type="search" placeholder="Search decisions (e.g. wallet, SMS, GST)" aria-label="Search decisions">
+  <div class="card" style="margin-top:12px" id="decs"></div>
+  <div class="card">
+    <h3>Plans (placeholders)</h3>
+    <table class="t num" style="margin-top:6px">
+      <tr><th>Plan</th><th class="r">₹/month</th><th class="r">Messages</th><th class="r">Stations</th></tr>
+      <tr><td>Starter</td><td class="r">499</td><td class="r">300</td><td class="r">1</td></tr>
+      <tr><td>Growth</td><td class="r">1,499</td><td class="r">1,500</td><td class="r">3</td></tr>
+      <tr><td>Scale</td><td class="r">3,999</td><td class="r">5,000</td><td class="r">∞</td></tr>
+    </table>
+    <p class="muted small" style="margin-top:8px">Extra messages ₹1.50 each (WhatsApp or SMS) from the wallet. Trial: 14 days, 100 messages.</p>
+  </div>
+</section>
+
+<!-- NEXT -->
+<section class="panel" id="next" role="tabpanel">
+  <h2>Next steps</h2>
+  <div class="card">
+    <h3>Waiting on you</h3>
+    <ul class="clean" style="margin-top:6px">
+      <li><span class="tick p">1</span><div><b>Merge M1?</b><div class="muted small">Merge the foundation branch into main, keep it separate, or push to GitHub (needs a repo).</div></div></li>
+      <li><span class="tick p">2</span><div><b>Reset the local dev database</b><div class="muted small">One command, no real data lost. Needed before M2.</div></div></li>
+      <li><span class="tick p">3</span><div><b>Login method</b><div class="muted small">Phone OTP is planned for M2. You can still change this before it's built.</div></div></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>M2 starts with</h3>
+    <ul class="clean" style="margin-top:6px">
+      <li><span class="tick p">→</span><div>Fix one database setup gap found in the final review (an extension the migrations don't install)</div></li>
+      <li><span class="tick p">→</span><div>Safe error messages (no personal data in logs)</div></li>
+      <li><span class="tick p">→</span><div>Company setup, tenant subdomains, login, staff invites — and the first real screen (login)</div></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Before going live (M8)</h3>
+    <ul class="clean" style="margin-top:6px">
+      <li><span class="tick p">·</span><div>Accounts: hosting, database, domain names, WhatsApp Business (Meta), SMS DLT registration, Razorpay, email</div></li>
+      <li><span class="tick p">·</span><div>CA to confirm: GST rate, SAC code, GST on wallet top-ups, credit notes across years</div></li>
+      <li><span class="tick p">·</span><div>Product name and domain (EVbill / evbill.in are placeholders)</div></li>
+    </ul>
+  </div>
+  <div class="note">Everything so far runs only on the laptop. Nothing is online, nothing has been pushed, and no real messages or payments can be sent.</div>
+</section>
+
+<footer>EVbill project overview · Built with Claude (Opus plans &amp; reviews, Sonnet builds)</footer>
+</main>
+
+<div class="bottom">
+  <span class="s" id="where">Overview</span>
+  <button type="button" id="nextbtn">Next section →</button>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot"><button type="button" id="lbx">Close</button><img id="lbimg" alt=""></div>
+
+<script>
+// ---- data ----
+const M1 = [
+ ['Project setup','The app skeleton, tools and the one command that checks everything (pnpm verify).'],
+ ['Clock, IDs, errors','A controllable clock for tests, unguessable 12-character invoice links, and one standard error format.'],
+ ['Money & GST','All money in paise (no rounding drift). ₹520.38 golden case + 10,000 random checks.'],
+ ['Dates & invoice numbers','Financial year in Indian time; VC/26-27/0001 format, never longer than 16 characters.'],
+ ['GSTIN, phone, encryption','GSTIN check-digit validation, Indian mobile formats, phone numbers encrypted per company.'],
+ ['Settings','The app refuses to start in production with missing keys or test stand-ins.'],
+ ['Database + test setup','Local Postgres, security roles, and a separate test database per parallel test worker.'],
+ ['Company-isolation gateway','Every database call is stamped with its company; nested or cross-company access is blocked.'],
+ ['Companies + activity log','First tables. Activity log is append-only, even for the database admin. Personal data is scrubbed from it.'],
+ ['Invoice counters','Gap-free numbering per company and year; staff code can\u2019t delete or rewind a counter.'],
+ ['Provider stand-ins','Fake WhatsApp, SMS, payments, email, domains and PDF behind swappable interfaces.'],
+ ['Background jobs','The "wait 2 minutes then SMS" engine; job messages can only carry IDs and numbers.'],
+ ['Automatic checks (CI)','Ready-to-run GitHub pipeline with pinned versions and a security checklist for every change.']
+];
+const MS = [
+ ['Foundation','done','GST engine, numbering, encryption, company isolation, test setup',['Everything in "What\u2019s built"']],
+ ['Company setup & login','next','Subdomains, company profile, phone-OTP login, staff invites',['Host → company detection (voltcharge.evbill.in)','Login screen (from the v3 design)','Roles: owner, staff, super admin','Staff invites by WhatsApp/SMS']],
+ ['Stations, plans, wallet','plan','Rates, plans & trial, wallet top-ups',['Stations and rate history','Plans, limits, 14-day trial','Wallet ledger, top-up (test gateway)','Message metering: quota first, then wallet']],
+ ['Invoices','plan','The core: create, number, PDF, driver page',['Customers & vehicles (auto-fill)','Issue invoice: GST + number + link','Credit notes, Bill of Supply','Staff "New invoice" + driver page screens']],
+ ['Messaging','plan','WhatsApp → wait → SMS, delivery tracking',['Send saga with fallback timer','Delivery webhooks, read/delivered/failed','Resend, resend to new number','Notifications to owner']],
+ ['Owner app','plan','All owner screens from the designs',['Onboarding wizard','Today dashboard, invoices list & drawer','Reports & GST export','Wallet, branding & custom domain']],
+ ['Super admin & ops','plan','Platform console and scheduled jobs',['Companies, plans & pricing','Support view (time-limited, logged)','Renewals, retention, health checks']],
+ ['Launch','plan','Real providers, staging, go-live',['Meta WhatsApp, MSG91, Razorpay, Resend, Vercel','Staging with allow-listed numbers only','Security, accessibility and load checks']]
+];
+const DEC = [
+ ['Pricing','Trial: 14 days, 100 messages, no payment up front.'],
+ ['Pricing','Plans editable in super admin; extra messages ₹1.50 each, same for WhatsApp and SMS; minimum top-up ₹500.'],
+ ['Pricing','Plan fee is taken from the wallet monthly. If it can\u2019t be paid: 3-day grace, then restricted mode (invoices still work, messaging paused).'],
+ ['GST','Rates exclude GST; GST is added on top. Same state → CGST + SGST; customer GSTIN in another state → IGST.'],
+ ['GST','GST rate (18%) and SAC code are settings, to be confirmed with a CA.'],
+ ['GST','Owners without GST registration can issue a "Bill of Supply" with no tax.'],
+ ['GST','Invoices are never deleted or edited; cancellation is by credit note (owner/admin only).'],
+ ['GST','EVbill charges GST on wallet top-ups and issues the owner its own GST invoice.'],
+ ['Messaging','WhatsApp first (Meta direct, one shared number in v1); SMS link if not delivered in 2 min (owner can set 1–10).'],
+ ['Messaging','Every message a provider accepts counts as one; if both WhatsApp and SMS fail, it\u2019s not charged.'],
+ ['Messaging','Login codes, staff invites and wallet alerts are paid by the platform, not the company.'],
+ ['Messaging','WhatsApp message carries the link only, not a PDF.'],
+ ['Messaging','Platform holds the SMS DLT registration and sender ID, and buys a short domain for SMS links.'],
+ ['Login','Staff and owners sign in with a phone code; owners may add an authenticator app; super admin must.'],
+ ['Login','One phone can belong to several companies; the person picks the company at login.'],
+ ['Features','Growth adds analytics & email reports; Scale adds custom domain & hides the "by EVbill" line. Trial gets Growth features.'],
+ ['Features','Staff see rupee amounts by default (owner can hide); the New-invoice total always shows.'],
+ ['Features','No offline invoicing in v1 ("needs internet"). English only in v1.'],
+ ['Data','Invoices kept 8 years; driver phones masked after 24 months idle; deleting a customer masks their details but keeps invoices.'],
+ ['Data','All data stays in India (Mumbai region).']
+];
+const GAL = [['login','Sign in (phone OTP)'],['owner-today','Owner · Today'],['new-invoice','Staff · New invoice'],['invoices-drawer','Invoice + delivery timeline'],['driver-invoice','Driver invoice page'],['wallet','Plan & wallet'],['branding','Branding & domain'],['admin-companies','Super admin']];
+
+// ---- render ----
+const $ = id => document.getElementById(id);
+$('m1').innerHTML = M1.map(([t,d]) => `<details class="ms d" style="border:0;border-top:1px solid var(--soft);border-radius:0;margin:0"><summary style="padding:10px 0"><span class="tick">✓</span><span class="t"><b>${t}</b></span><span class="arrow">›</span></summary><div class="body" style="padding:0 0 10px 34px">${d}</div></details>`).join('');
+const chip = s => s==='done'?'<span class="chip c-done">Done</span>':s==='next'?'<span class="chip c-next">Next</span>':'<span class="chip c-plan">Planned</span>';
+$('ms').innerHTML = MS.map(([t,s,sub,items],i) => `<details class="ms ${s==='done'?'d':''}" ${s==='next'?'open':''}><summary><span class="n">${i+1}</span><span class="t"><b>${t}</b><span>${sub}</span></span>${chip(s)}<span class="arrow">›</span></summary><div class="body"><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`).join('');
+function renderDecs(q=''){const f=q.trim().toLowerCase();const rows=DEC.filter(([g,t])=>!f||(g+' '+t).toLowerCase().includes(f));$('decs').innerHTML=rows.length?rows.map(([g,t])=>`<div class="dec"><div class="tag">${g}</div>${t}</div>`).join(''):'<p class="muted">No decision matches that.</p>';}
+renderDecs(); $('q').addEventListener('input',e=>renderDecs(e.target.value));
+$('gal').innerHTML = GAL.map(([f,l])=>`<button type="button" data-src="img/${f}.jpg" aria-label="Enlarge ${l}"><img src="img/${f}.jpg" alt="${l}" loading="lazy"><span>${l}</span></button>`).join('');
+document.querySelectorAll('#gal button').forEach(b=>b.addEventListener('click',()=>{$('lbimg').src=b.dataset.src;$('lbimg').alt=b.querySelector('span').textContent;$('lb').classList.add('on');$('lbx').focus();}));
+$('lbx').addEventListener('click',()=>$('lb').classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').classList.remove('on');});
+
+// ---- tabs ----
+const tabs=[...document.querySelectorAll('nav.tabs button')];
+function show(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('section.panel').forEach(p=>p.classList.toggle('on',p.id===t));const b=tabs.find(x=>x.dataset.t===t);$('where').textContent=b.textContent;b.scrollIntoView({inline:'center',block:'nearest'});window.scrollTo({top:document.querySelector('nav.tabs').offsetTop,behavior:'auto'});history.replaceState(null,'','#'+t);}
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+$('nextbtn').addEventListener('click',()=>{const i=tabs.findIndex(b=>b.getAttribute('aria-selected')==='true');show(tabs[(i+1)%tabs.length].dataset.t);});
+if(location.hash&&$(location.hash.slice(1)))show(location.hash.slice(1));
+
+// ---- GST calculator (same rules as src/lib/gst.ts) ----
+let mode='intra';
+const rhu=(n,d)=>(2n*n+d)/(2n*d);
+function parseMilli(s,max){s=s.trim();if(!/^\d+(\.\d{1,3})?$/.test(s))return null;const [a,b='']=s.split('.');const v=Number(a)*1000+Number((b+'000').slice(0,3));return v>0&&v<=max?v:null;}
+function parsePaise(s){s=s.trim();if(!/^\d+(\.\d{1,2})?$/.test(s))return null;const [a,b='']=s.split('.');const v=Number(a)*100+Number((b+'00').slice(0,2));return v>0?v:null;}
+const inr=p=>'₹'+(Number(p)/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){const k=parseMilli($('kwh').value,1000000),r=parsePaise($('rate').value);
+ if(k===null){$('err').textContent='Energy must be a number like 24.5 (up to 3 decimals, max 1000 kWh). Commas are not accepted.';return;}
+ if(r===null){$('err').textContent='Rate must be like 18 or 18.50.';return;}
+ $('err').textContent='';const amt=rhu(BigInt(k)*BigInt(r),1000n);let c=0n,i=0n;
+ if(mode==='intra')c=rhu(amt*900n,10000n);else i=rhu(amt*1800n,10000n);
+ const t=amt+c+c+i;$('o-tax').textContent=inr(amt);$('o-c').textContent=$('o-s').textContent=inr(c);$('o-i').textContent=inr(i);$('o-t').textContent=inr(t);
+ $('r-c').hidden=$('r-s').hidden=mode!=='intra';$('r-i').hidden=mode==='intra';}
+['kwh','rate'].forEach(id=>$(id).addEventListener('input',calc));
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc();}));
+calc();
+</script>
+</body>
+</html>

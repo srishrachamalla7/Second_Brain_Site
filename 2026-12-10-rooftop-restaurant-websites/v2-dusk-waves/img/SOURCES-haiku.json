@@ -1,0 +1,177 @@
+[
+  {
+    "file": "hero-1.jpg",
+    "subject": "Ankara sunset seen from a rooftop bar, cocktail on a table",
+    "source_url": "https://www.pexels.com/photo/31769337/",
+    "author": "Büşra Yurt",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "hero-2.jpg",
+    "subject": "Rooftop terrace with sofas and city roofs, daylight, no people (not sunset; weak match)",
+    "source_url": "https://www.pexels.com/photo/34936253/",
+    "author": "Moussa Idrissi",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "city-sunset.jpg",
+    "subject": "Lisbon rooftops, Tagus and 25 de Abril bridge at sunset",
+    "source_url": "https://www.pexels.com/photo/33659330/",
+    "author": "thorl5",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "city-night.jpg",
+    "subject": "Lisbon hillside city lights at night with the 25 de Abril bridge",
+    "source_url": "https://www.pexels.com/photo/36551508/",
+    "author": "Niklas Jeromin",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "lounge.jpg",
+    "subject": "Dim red lounge bar with chandelier and leather sofa, no people",
+    "source_url": "https://www.pexels.com/photo/5863521/",
+    "author": "Rachel Claire",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "bar.jpg",
+    "subject": "Bartender at a back-bar counter with bottles behind (labels not readable)",
+    "source_url": "https://www.pexels.com/photo/3811834/",
+    "author": "Andrea Piacquadio",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "cocktail-1.jpg",
+    "subject": "Two cocktails with citrus garnish on a bar counter",
+    "source_url": "https://www.pexels.com/photo/28273313/",
+    "author": "Everest Tandoori",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "cocktail-2.jpg",
+    "subject": "Two cocktails by a poolside at sunset",
+    "source_url": "https://www.pexels.com/photo/27176323/",
+    "author": "Helena Lopes",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "zero-proof.jpg",
+    "subject": "Tall glass of green apple mocktail with apple slices",
+    "source_url": "https://www.pexels.com/photo/33635827/",
+    "author": "Sóc Năng Động",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "dessert-1.jpg",
+    "subject": "Pastel de nata with espresso, overhead (plate has faint embossed letters, not readable)",
+    "source_url": "https://www.pexels.com/photo/34315407/",
+    "author": "Travel with Lenses",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "dessert-2.jpg",
+    "subject": "Layered honey cake slice with redcurrants on a blue plate (not Portuguese)",
+    "source_url": "https://www.pexels.com/photo/1639564/",
+    "author": "Valeria Boltneva",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "event-table.jpg",
+    "subject": "Party table with balloons, gold ribbons, cake and orange florals",
+    "source_url": "https://www.pexels.com/photo/34386819/",
+    "author": "zeynep sipahi",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "private-deck.jpg",
+    "subject": "Cozy seaside restaurant terrace at sunset, table setting, no people",
+    "source_url": "https://www.pexels.com/photo/29768394/",
+    "author": "Anna Shakhrai",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "azulejo.jpg",
+    "subject": "Sunlit blue mosaic tiles (generic blue tile, not specifically Portuguese azulejo)",
+    "source_url": "https://www.pexels.com/photo/12113234/",
+    "author": "Nikita Nikitin",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "dish-1.jpg",
+    "subject": "Grilled octopus on a charcoal grill",
+    "source_url": "https://www.pexels.com/photo/37060152/",
+    "author": "Sóc Năng Động",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "dish-2.jpg",
+    "subject": "Plated cod fillet with peas and chanterelles in a yellow sauce (fresh cod, not salted bacalhau)",
+    "source_url": "https://www.pexels.com/photo/38995738/",
+    "author": "Nadin Sh",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "dish-3.jpg",
+    "subject": "Grilled sardines on a grill",
+    "source_url": "https://www.pexels.com/photo/1321124/",
+    "author": "Elle Hughes",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "dish-4.jpg",
+    "subject": "Garlic herb shrimp in a ceramic dish with basil and lemon",
+    "source_url": "https://www.pexels.com/photo/8697543/",
+    "author": "Farhad Ibrahimzade",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "dish-5.jpg",
+    "subject": "Seafood stew with squid, clams and rosemary in a red pot",
+    "source_url": "https://www.pexels.com/photo/1618913/",
+    "author": "Zak Chapman",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "dish-6.jpg",
+    "subject": "Spread of assorted small dishes and tapas (Spanish tapas, closest to petiscos)",
+    "source_url": "https://www.pexels.com/photo/14009279/",
+    "author": "Bas Linders",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "dish-7.jpg",
+    "subject": "Whole fish grilling on a barbecue, hand with tongs only",
+    "source_url": "https://www.pexels.com/photo/34206381/",
+    "author": "Vladimir Srajber",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "dish-8.jpg",
+    "subject": "Gourmet plated dish with red wine glass in background, shallow focus",
+    "source_url": "https://www.pexels.com/photo/5491046/",
+    "author": "Rachel Claire",
+    "licence": "Pexels License"
+  },
+  {
+    "file": "pano-1.jpg",
+    "subject": "Equirectangular panorama: small harbour at sunset",
+    "source_url": "https://polyhaven.com/a/small_harbour_sunset",
+    "author": "Poly Haven",
+    "licence": "CC0"
+  },
+  {
+    "file": "pano-2.jpg",
+    "subject": "Equirectangular panorama: comfortable cafe interior",
+    "source_url": "https://polyhaven.com/a/comfy_cafe",
+    "author": "Poly Haven",
+    "licence": "CC0"
+  },
+  {
+    "file": "pano-3.jpg",
+    "subject": "Equirectangular panorama: rooftop at night",
+    "source_url": "https://polyhaven.com/a/rooftop_night",
+    "author": "Poly Haven",
+    "licence": "CC0"
+  }
+]

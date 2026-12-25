@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lykofos | Cliffside rooftop dining in Oia, Santorini</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Lykofos is a cliffside rooftop restaurant on the caldera edge in Oia, Santorini. Modern Aegean cooking, cocktails and zero-proof drinks, and the Oia sunset from every table.">
+<meta name="theme-color" content="#3d8fd6">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23140b1d'/%3E%3Cpath d='M14 56V30a18 18 0 0 1 36 0v26' fill='none' stroke='%23F0C46A' stroke-width='4'/%3E%3Cpath d='M14 30a18 18 0 0 1 36 0z' fill='%232f6fb0'/%3E%3Ccircle cx='32' cy='44' r='8' fill='%23ff9a3c'/%3E%3Crect x='16' y='45' width='32' height='12' fill='%23140b1d'/%3E%3Crect x='19' y='46' width='26' height='2.4' rx='1.2' fill='%235aa0d8'/%3E%3Crect x='23' y='51' width='18' height='2.2' rx='1.1' fill='%235aa0d8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/vendor/pannellum/pannellum.css">
+<style>
+:root{
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --g1:#F6DFA0;--g2:#D9A84E;--g3:#A8752A;--aegean:#2f6fb0;
+  --cream:#fff6ea;--night:#140b1d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.6;color:#fbefe2;background:#0c0a14;overflow-x:hidden}
+img,svg{max-width:100%}
+img{display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0}
+p{margin:0 0 1em}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gr{font-style:italic;font-family:var(--serif);font-weight:500;letter-spacing:.02em;text-transform:none}
+
+/* ===== The sky (fixed) ===== */
+#scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  --o2:0;--o3:0;--o4:0;--o5:0;--stars:0;--lights:0;--sw:0;--glow:.55;
+  --sil:#f4f1ea;--sil2:#e8e2d8;--dome:#1f5fa8;--cliff:#9a6a55;--sea:#2f7fc0;--far:#8fa9c8;--win:#2a4a6a}
+.sky{position:absolute;inset:0}
+#sk1{background:linear-gradient(180deg,#3d8fd6 0%,#8cc2ec 46%,#f3e6cf 100%)}
+#sk2{opacity:var(--o2);background:linear-gradient(180deg,#6f97cc 0%,#e9c07f 54%,#f6a246 100%)}
+#sk3{opacity:var(--o3);background:linear-gradient(180deg,#34367a 0%,#b9457c 46%,#ff7a2f 82%,#ffb347 100%)}
+#sk4{opacity:var(--o4);background:linear-gradient(180deg,#171546 0%,#512a72 55%,#a8486f 100%)}
+#sk5{opacity:var(--o5);background:linear-gradient(180deg,#05050d 0%,#0c0c2a 60%,#1b1533 100%)}
+.stars{position:absolute;left:0;top:0;width:100%;height:78%;opacity:var(--stars)}
+#stars2{animation:tw 4.5s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:calc(var(--stars)*.35)}to{opacity:var(--stars)}}
+#sun{position:absolute;left:0;top:0;width:clamp(72px,15vmin,124px);aspect-ratio:1;will-change:transform;transform:translate3d(60vw,10vh,0)}
+#sun i{position:absolute;inset:0;border-radius:50%;display:block}
+#sunGlow{inset:-150%!important;background:radial-gradient(circle,rgba(255,236,170,.75) 0,rgba(255,190,100,.32) 22%,rgba(255,120,60,.12) 40%,rgba(255,120,60,0) 62%);opacity:var(--glow)}
+#sunDay{background:radial-gradient(circle at 40% 38%,#fffdf0 0,#fff2b8 55%,#ffe27a 100%)}
+#sunWarm{background:radial-gradient(circle at 50% 45%,#ffd36a 0,#ff8f2a 55%,#e8402a 100%);opacity:var(--sw)}
+#skyline{position:absolute;left:0;right:0;bottom:0;height:clamp(130px,24vh,240px)}
+#skyline svg{display:block;width:100%;height:100%}
+.sil{fill:var(--sil)}.sil2{fill:var(--sil2)}.dome{fill:var(--dome)}.cliff{fill:var(--cliff)}.sea{fill:var(--sea)}.far{fill:var(--far)}.win{fill:var(--win)}
+.lights{opacity:var(--lights)}
+.glint{opacity:calc(var(--sw)*(1 - var(--o5)))}
+.sails{transform-box:fill-box;transform-origin:center;animation:sails 22s linear infinite}
+@keyframes sails{to{transform:rotate(360deg)}}
+
+/* ===== Layout ===== */
+main{position:relative;z-index:2}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:16px}
+@media(max-width:1240px){.wrap{padding-right:60px}}
+@media(max-width:600px){.wrap{padding-left:12px;padding-right:46px}}
+section{scroll-margin-top:72px}
+.gap{padding-block:clamp(28px,5vw,60px)}
+.panel{border-radius:22px;padding:clamp(18px,4vw,44px);margin-bottom:clamp(18px,3vw,30px);box-shadow:0 18px 50px -20px rgba(10,5,25,.55);border:1px solid var(--line);color:var(--ink)}
+.panel.light{--ink:#1d2236;--ink2:#4a4f63;--line:rgba(47,111,176,.2);--acc:#1f5fa8;--chip:rgba(47,111,176,.08);--chipb:rgba(47,111,176,.3);--field:#fff;--focus:#1f5fa8;--soft:rgba(47,111,176,.06);
+  background:rgba(252,250,246,.93)}
+.panel.dark{--ink:#fbefe2;--ink2:rgba(251,239,226,.76);--line:rgba(246,223,160,.2);--acc:#f4c872;--chip:rgba(246,223,160,.1);--chipb:rgba(246,223,160,.35);--field:rgba(255,255,255,.08);--focus:#f6dfa0;--soft:rgba(255,255,255,.05);
+  background:rgba(24,12,30,.84)}
+.panel.amber{background:rgba(44,18,24,.86)}
+.eyebrow{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--acc)}
+.eyebrow .gr{font-size:1rem;margin-right:.4em;letter-spacing:.04em}
+.muted{color:var(--ink2)}
+.sub{font-size:.8rem;color:var(--ink2)}
+h2.big{font-size:clamp(1.8rem,5vw,3.2rem)}
+h3{font-size:clamp(1.25rem,2.6vw,1.7rem)}
+.lead{font-size:clamp(1rem,1.9vw,1.15rem);color:var(--ink2);max-width:60ch}
+.grid2{display:grid;gap:clamp(18px,3vw,36px)}
+@media(min-width:860px){.grid2{grid-template-columns:1fr 1fr}.grid2.wide-l{grid-template-columns:1.15fr .85fr}}
+:focus-visible{outline:3px solid var(--focus,#f6dfa0);outline-offset:2px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:46px;padding:.55em 1.4em;border-radius:999px;border:1.5px solid transparent;font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;background:none;line-height:1.2}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(180deg,#F6DFA0,#D9A84E 60%,#BE8A38);color:#2a1708;box-shadow:0 8px 24px -10px rgba(217,168,78,.9)}
+.btn-gold:hover{box-shadow:0 10px 28px -8px rgba(217,168,78,1);transform:translateY(-1px)}
+.btn-ghost{border-color:currentColor;color:var(--ink)}
+.btn-ghost:hover{background:var(--chip)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:44px;padding:.4em 1.1em;font-size:.88rem}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:.3em 1em;border-radius:999px;border:1.5px solid var(--chipb);background:var(--chip);color:var(--ink);cursor:pointer;font-weight:500;font-size:.92rem}
+.chip[aria-pressed=true],.chip[aria-selected=true],.chip.on{background:linear-gradient(180deg,#F6DFA0,#D9A84E);color:#2a1708;border-color:transparent;font-weight:700}
+label.fl{display:block;font-size:.82rem;font-weight:700;margin-bottom:.35em;letter-spacing:.04em}
+.field{width:100%;min-height:46px;padding:.55em .9em;border-radius:12px;border:1.5px solid var(--chipb);background:var(--field);color:var(--ink)}
+textarea.field{min-height:84px;resize:vertical}
+.field:focus-visible{outline-color:var(--focus)}
+input[type=date]{color-scheme:dark}
+.light input[type=date]{color-scheme:light}
+.rv{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+
+/* ===== Header ===== */
+.top{position:fixed;z-index:50;top:8px;left:8px;right:8px;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;border-radius:999px;background:rgba(20,10,28,.7);border:1px solid rgba(246,223,160,.22);color:#fbefe2;max-width:1120px;margin-inline:auto;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.brand{display:block;height:40px;width:108px;flex:none}
+.brand svg{display:block;height:100%;width:100%}
+.top nav{display:none;margin-left:auto;gap:2px}
+.top nav a{padding:.55em .8em;border-radius:999px;text-decoration:none;font-size:.9rem;min-height:44px;display:inline-flex;align-items:center;color:rgba(251,239,226,.9)}
+.top nav a:hover{background:rgba(246,223,160,.12)}
+.top .btn{margin-left:auto}
+.burger{width:44px;height:44px;border-radius:50%;border:1px solid rgba(246,223,160,.3);background:none;cursor:pointer;display:grid;place-items:center;flex:none}
+.burger span,.burger span:before,.burger span:after{display:block;width:18px;height:2px;background:#f6dfa0;border-radius:2px;position:relative;content:""}
+.burger span:before{position:absolute;top:-6px}.burger span:after{position:absolute;top:6px}
+.top nav.open{display:flex;flex-direction:column;position:absolute;top:calc(100% + 6px);left:0;right:0;background:rgba(20,10,28,.96);border:1px solid rgba(246,223,160,.22);border-radius:22px;padding:8px;margin:0}
+@media(min-width:960px){.top nav{display:flex}.top .btn{margin-left:8px}.burger{display:none}.top{left:50%;right:auto;width:calc(100% - 32px);transform:translateX(-50%)}}
+
+/* ===== Time rail ===== */
+.rail{position:fixed;z-index:40;right:4px;top:50%;transform:translateY(-50%);width:50px;height:min(54vh,460px);color:#fbefe2;padding:12px 0;border-radius:26px;background:rgba(16,8,24,.55);border:1px solid rgba(246,223,160,.18)}
+.rt{position:absolute;left:0;right:0;top:12px;bottom:12px}
+.rline{position:absolute;right:11px;top:0;bottom:0;width:2px;background:rgba(246,223,160,.3);border-radius:2px}
+.rfill{position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(180deg,#F6DFA0,#ff8a3d);transform-origin:top;transform:scaleY(0);border-radius:2px}
+.rknob{position:absolute;right:5px;top:0;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:radial-gradient(circle,#fff6c8,#ffb347);box-shadow:0 0 12px 3px rgba(255,190,90,.7);will-change:transform}
+.rtime{position:absolute;right:20px;top:-2px;white-space:nowrap;font-size:.7rem;font-weight:700;background:#1a0f22;border:1px solid rgba(246,223,160,.5);border-radius:8px;padding:1px 6px;color:#f6dfa0}
+.tick{position:absolute;right:20px;transform:translateY(-50%);background:none;border:0;padding:0;font-size:.62rem;line-height:1.05;text-align:right;color:rgba(251,239,226,.8);cursor:pointer;min-width:30px;min-height:28px;transition:opacity .25s}
+.tick:before{content:"";position:absolute;right:-9px;top:50%;width:5px;height:2px;background:#f6dfa0}
+.tick b{display:block;font-weight:700}
+.tick.s{color:#ffb86b}
+@media(max-width:600px){.rail{width:42px;right:2px}.rtime{font-size:.62rem}.tick{font-size:.56rem;right:17px}.rline{right:8px}.rknob{right:2px}.rtime{right:17px}}
+
+/* ===== Hero ===== */
+.hero{min-height:100svh;display:flex;align-items:center;padding-top:96px;padding-bottom:clamp(130px,26vh,240px);color:#14213d}
+.hero .wrap{width:100%}
+.hgrid{display:grid;gap:clamp(22px,4vw,48px);align-items:center}
+@media(min-width:900px){.hgrid{grid-template-columns:1.2fr .8fr}}
+.hchip{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:.4em 1em;min-height:36px;border-radius:999px;background:rgba(255,252,246,.85);border:1px solid rgba(47,111,176,.22);font-size:.82rem;font-weight:500;color:#1d2236}
+.pill b{color:#1f5fa8}
+.pill svg{width:16px;height:16px;flex:none}
+.hero .hello{font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,2vw,1.3rem);color:#1f5fa8;margin:0 0 6px}
+.hero h1{font-size:clamp(2.4rem,7.4vw,5.4rem);letter-spacing:-.01em;max-width:16ch}
+.hero h1 em{display:block;font-style:italic;font-weight:500;color:#a8401a}
+.hero .tr{margin:20px 0 28px;font-size:clamp(1.02rem,2vw,1.2rem);max-width:48ch;color:#24304f}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn-ghost{color:#14213d;border-color:#14213d;background:rgba(255,252,246,.55)}
+.hero .btn-ghost:hover{background:rgba(255,252,246,.9)}
+.arc{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.arc a{display:flex;flex-direction:column;padding:10px 16px;border-radius:16px;background:rgba(255,252,246,.8);border:1px solid rgba(47,111,176,.22);text-decoration:none;color:#1d2236;min-width:124px;min-height:44px}
+.arc a small{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#1f5fa8;font-weight:700}
+.arc a span{font-family:var(--serif);font-size:1.12rem}
+/* hero arch photo */
+.harch{position:relative;justify-self:center;width:min(100%,400px)}
+.harch .door{position:relative;aspect-ratio:4/5;border-radius:999px 999px 26px 26px;overflow:hidden;border:6px solid #fbf8f2;box-shadow:0 30px 60px -24px rgba(16,30,70,.55);background:#cfe3f3}
+.harch .door img{width:100%;height:100%;object-fit:cover;object-position:68% 50%}
+.harch .door:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(61,143,214,.18) 0%,rgba(255,170,90,0) 45%,rgba(255,140,60,.28) 100%);mix-blend-mode:soft-light;pointer-events:none}
+.harch .warm{position:absolute;inset:0;background:linear-gradient(180deg,rgba(185,69,124,.0),rgba(255,122,47,.45));mix-blend-mode:multiply;opacity:var(--heroWarm,0);pointer-events:none}
+.harch .mark{position:absolute;left:-26px;bottom:34px;width:96px;height:96px;filter:drop-shadow(0 8px 16px rgba(16,30,70,.35))}
+.harch figcaption{position:absolute;right:-8px;bottom:-14px;background:#14213d;color:#f6dfa0;border-radius:999px;padding:.45em 1.1em;font-size:.78rem;font-weight:700;letter-spacing:.08em}
+@media(max-width:899px){.harch{width:min(78%,320px)}.harch .mark{left:-18px;width:72px;height:72px}}
+
+/* ===== Chapter bar + photo windows ===== */
+.chap{display:flex;align-items:center;gap:14px;margin:0 0 clamp(14px,2.4vw,24px);flex-wrap:wrap}
+.chap .clk{font-family:var(--serif);font-style:italic;font-size:1.05rem;padding:.35em 1em;border-radius:999px;background:rgba(20,10,28,.78);color:#f6dfa0;border:1px solid rgba(246,223,160,.35)}
+.chap .nm{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;padding:.5em 1em;border-radius:999px;background:rgba(20,10,28,.78);color:#fbefe2}
+.chap .nm .gr{letter-spacing:.04em;font-size:.95rem;margin-left:.5em;color:#f6dfa0}
+.pwin{position:relative;margin:0 0 clamp(18px,3vw,30px);border-radius:26px;overflow:hidden;aspect-ratio:16/7;border:1px solid rgba(255,255,255,.35);box-shadow:0 24px 60px -28px rgba(10,5,25,.7)}
+@media(max-width:700px){.pwin{aspect-ratio:4/3}}
+.pwin img{width:100%;height:100%;object-fit:cover}
+.pwin:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(12,8,22,.72) 0%,rgba(12,8,22,0) 46%)}
+.pwin figcaption{position:absolute;z-index:2;left:clamp(14px,3vw,30px);right:clamp(14px,3vw,30px);bottom:clamp(14px,3vw,26px);color:#fff7ea}
+.pwin figcaption b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(1.3rem,3.4vw,2.2rem);line-height:1.15}
+.pwin figcaption span{font-size:.88rem;opacity:.9}
+.pwin .stamp-t{position:absolute;z-index:2;top:14px;left:14px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:.4em .9em;border-radius:99px;background:rgba(255,252,246,.88);color:#1d2236}
+
+/* ===== Story ===== */
+.facts{display:grid;gap:12px;margin-top:22px}
+@media(min-width:560px){.facts{grid-template-columns:repeat(3,1fr)}}
+.grid2 .facts{grid-template-columns:1fr}
+.fact{padding:14px 16px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.fact b{display:block;font-family:var(--serif);font-size:1.2rem;color:var(--acc)}
+.fact span{font-size:.86rem;color:var(--ink2)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.duo figure,.ph{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1;background:var(--soft)}
+.duo img,.ph img{width:100%;height:100%;object-fit:cover}
+.duo figcaption,.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:.76rem;color:#fff;background:linear-gradient(0deg,rgba(15,8,20,.78),rgba(15,8,20,0))}
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:10px}
+@media(min-width:760px){.moments{grid-template-columns:repeat(4,1fr)}}
+.mom{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.mom img{width:100%;height:100%;object-fit:cover}
+.mom figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;font-size:.8rem;color:#fff;background:linear-gradient(0deg,rgba(15,8,20,.8),rgba(15,8,20,0))}
+figure{margin:0}
+.lunch{display:grid;gap:18px;align-items:center}
+@media(min-width:760px){.lunch{grid-template-columns:200px 1fr auto}}
+.lunch .ph{aspect-ratio:4/3}
+
+/* ===== Menu ===== */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:18px -2px 6px;scrollbar-width:thin}
+.tabs .chip{flex:none}
+.tabs .chip .gr{opacity:.75;margin-left:.45em;font-size:.86em}
+.menu-list{display:grid;gap:4px 36px}
+@media(min-width:760px){.menu-list{grid-template-columns:1fr 1fr}}
+.mi{padding:14px 0;border-bottom:1px dashed var(--chipb);display:flex;gap:14px;align-items:flex-start}
+.mi .th{flex:none;width:76px;height:76px;border-radius:14px;overflow:hidden;background:var(--soft)}
+.mi .th img{width:100%;height:100%;object-fit:cover}
+.mi .bd{flex:1;min-width:0}
+.mi .r{display:flex;align-items:baseline;gap:10px}
+.mi h4{font-size:1.1rem;font-family:var(--serif)}
+.mi .dots{flex:1;border-bottom:1px dotted var(--chipb);transform:translateY(-4px);min-width:12px}
+.mi .pr{font-weight:700;color:var(--acc);white-space:nowrap}
+.mi p{margin:.2em 0 0;font-size:.88rem;color:var(--ink2)}
+.badge{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 5px;border-radius:6px;font-size:.62rem;font-weight:700;letter-spacing:.04em;border:1.5px solid #2e7d4a;color:#2e7d4a;align-self:center;flex:none}
+.badge.z{border-color:#1f5fa8;color:#1f5fa8}
+.tag{display:inline-block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;padding:.15em .7em;border-radius:99px;border:1px solid var(--chipb);color:var(--ink2);vertical-align:middle}
+
+/* ===== Quiz ===== */
+.qwrap{min-height:340px}
+.qbar{height:6px;border-radius:6px;background:var(--chip);overflow:hidden;margin:6px 0 20px}
+.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8cc2ec,#e0762a);transition:width .5s ease}
+.qopts{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:18px}
+@media(min-width:760px){.qopts{grid-template-columns:repeat(4,1fr)}}
+.qc{min-height:96px;padding:14px;border-radius:16px;border:1.5px solid var(--chipb);background:var(--soft);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .2s,border-color .2s,background .2s}
+.qc:hover{transform:translateY(-3px);border-color:var(--acc);background:var(--chip)}
+.qc b{font-family:var(--serif);font-size:1.1rem}
+.qc span{font-size:.8rem;color:var(--ink2)}
+.qc svg{width:28px;height:28px;color:var(--acc)}
+.result{display:grid;gap:12px;margin-top:14px}
+@media(min-width:760px){.result{grid-template-columns:repeat(3,1fr)}}
+.rc{border-radius:18px;border:1px solid var(--chipb);background:var(--soft);animation:rise .7s both;overflow:hidden}
+.rc .rimg{aspect-ratio:4/3;background:var(--chip)}
+.rc .rimg img{width:100%;height:100%;object-fit:cover}
+.rc .rb2{padding:16px 18px 18px}
+.rc:nth-child(2){animation-delay:.15s}.rc:nth-child(3){animation-delay:.3s}
+.rc small{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.rc h4{font-size:1.2rem;margin:.25em 0}
+.rc .why{font-size:.86rem;color:var(--ink2);margin:0}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ===== Reservation ===== */
+.rhead{display:grid;gap:18px;margin-bottom:26px}
+@media(min-width:860px){.rhead{grid-template-columns:1.3fr .7fr;align-items:end}}
+.rpics{display:grid;grid-template-columns:1.5fr 1fr;gap:10px}
+.rpics figure{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4}
+.rpics figure:first-child{aspect-ratio:auto}
+.rpics img{width:100%;height:100%;object-fit:cover}
+.steps{display:grid;gap:22px}
+.stp{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.stp i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.85rem;background:linear-gradient(180deg,#F6DFA0,#D9A84E);color:#2a1708;flex:none}
+.stp b{font-family:var(--serif);font-size:1.15rem;font-weight:600}
+.dt{display:grid;gap:14px}
+@media(min-width:760px){.dt{grid-template-columns:240px 1fr;align-items:start}}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{min-height:46px;padding:.3em 1em;border-radius:14px;border:1.5px solid var(--chipb);background:var(--chip);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;min-width:84px}
+.slot small{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#ffb86b;font-weight:700}
+.slot.g{border-color:#f0a43c;background:linear-gradient(180deg,rgba(255,170,70,.28),rgba(255,120,60,.12))}
+.slot[aria-pressed=true]{background:linear-gradient(180deg,#F6DFA0,#D9A84E);color:#2a1708;border-color:transparent;font-weight:700}
+.slot[aria-pressed=true] small{color:#7a3a00}
+.stepper{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--chipb);border-radius:999px;padding:3px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:0;background:var(--chip);cursor:pointer;font-size:1.3rem;line-height:1;color:var(--ink)}
+.stepper output{min-width:64px;text-align:center;font-weight:700}
+.planbox{position:relative;border-radius:18px;border:1px solid var(--line);background:rgba(0,0,0,.25);overflow:hidden}
+.planscroll{overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;max-height:min(78vh,640px)}
+.planscroll svg{display:block;width:100%;height:auto;transition:width .3s}
+.zoom{position:absolute;right:10px;top:10px;display:flex;gap:6px;z-index:3}
+.zoom button{width:44px;height:44px;border-radius:50%;border:1px solid var(--chipb);background:rgba(20,10,28,.85);color:#f6dfa0;font-size:1.25rem;cursor:pointer}
+.tip{position:absolute;z-index:4;pointer-events:none;background:#1a0f22;color:#fbefe2;border:1px solid rgba(246,223,160,.5);border-radius:12px;padding:9px 12px;font-size:.8rem;max-width:210px;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block;font-family:var(--serif);font-size:.98rem;color:#f6dfa0}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.legend .chip i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;flex:none;border:1px solid rgba(255,255,255,.5)}
+.t{cursor:pointer;transition:opacity .2s}
+.t .sh{transition:filter .2s,stroke .2s}
+.t:hover .sh,.t:focus-visible .sh{filter:brightness(1.25)}
+.t.off{cursor:not-allowed}
+.t.sel .ring{opacity:1}
+.t:focus-visible{outline:none}
+.t:focus-visible .ring{opacity:1;stroke:#fff}
+.sumcard{padding:20px;border-radius:18px;border:1px solid var(--chipb);background:var(--soft)}
+.sumcard dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 16px}
+.sumcard dt{color:var(--ink2);font-size:.85rem}.sumcard dd{margin:0;font-weight:700}
+.two{display:grid;gap:12px}
+@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.done{text-align:center;padding:24px 10px}
+.done .ref{font-family:var(--serif);font-size:clamp(2.2rem,7vw,3.6rem);color:var(--acc);letter-spacing:.06em}
+.msg{min-height:1.4em;font-size:.86rem;color:#ffb3a1;margin:8px 0 0}
+
+/* ===== Tour (Pannellum) ===== */
+.viewer{position:relative;height:clamp(300px,42vw,520px);border-radius:20px;overflow:hidden;border:1px solid var(--chipb);background:#0b0612}
+.viewer .pnlm-container{background:#0b0612}
+.viewer .nogl{position:absolute;inset:0;display:grid;place-items:end start}
+.viewer .nogl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.viewer .nogl p{position:relative;margin:14px;padding:10px 14px;border-radius:12px;background:rgba(20,10,28,.85);font-size:.88rem}
+.hs{width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff6d8;border:4px solid #e29a2c;box-shadow:0 0 0 0 rgba(255,190,90,.7);animation:pulse 2.2s infinite;cursor:pointer}
+.hs.act{background:#e29a2c;border-color:#fff6d8}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(255,190,90,0)}100%{box-shadow:0 0 0 0 rgba(255,190,90,0)}}
+.scn{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.pois{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pois .chip{min-height:40px;font-size:.85rem}
+.hotinfo{margin-top:12px;padding:14px 18px;border-radius:14px;border:1px solid var(--chipb);background:var(--soft);min-height:68px}
+.hotinfo b{font-family:var(--serif);font-size:1.1rem;color:var(--acc)}
+
+/* ===== Estimator ===== */
+.est{display:grid;gap:clamp(18px,3vw,32px)}
+@media(min-width:900px){.est{grid-template-columns:1.3fr 1fr;align-items:start}}
+.evhead{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:21/8;margin:18px 0 4px}
+@media(max-width:700px){.evhead{aspect-ratio:4/3}.evhead:after{background:linear-gradient(0deg,rgba(24,12,30,.9),rgba(24,12,30,.05) 75%)}}
+.evhead img{width:100%;height:100%;object-fit:cover}
+.evhead:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,12,30,.85),rgba(24,12,30,.1) 70%)}
+.evhead p{position:absolute;z-index:1;left:18px;bottom:14px;margin:0;max-width:30ch;font-family:var(--serif);font-size:clamp(1.05rem,2.4vw,1.5rem);color:#fff3e2}
+.tiers{display:grid;gap:10px}
+@media(min-width:620px){.tiers{grid-template-columns:repeat(3,1fr)}}
+.tier{position:relative;display:block;cursor:pointer}
+.tier input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.tier div{padding:16px;border-radius:16px;border:1.5px solid var(--chipb);background:var(--soft);height:100%;transition:border-color .2s,background .2s}
+.tier input:checked+div{border-color:#F6DFA0;background:linear-gradient(180deg,rgba(246,223,160,.22),rgba(246,223,160,.06))}
+.tier input:focus-visible+div{outline:3px solid var(--focus);outline-offset:2px}
+.tier b{font-family:var(--serif);font-size:1.15rem;display:block}
+.tier .pp{color:var(--acc);font-weight:700;font-size:1.1rem}
+.tier span{display:block;font-size:.8rem;color:var(--ink2);margin-top:4px}
+input[type=range]{width:100%;accent-color:#e29a2c;min-height:44px}
+.adds{display:grid;gap:8px}
+@media(min-width:620px){.adds{grid-template-columns:1fr 1fr}}
+.add{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:50px;border-radius:14px;border:1.5px solid var(--chipb);background:var(--soft);cursor:pointer}
+.add input{width:20px;height:20px;accent-color:#e29a2c;flex:none}
+.add span{flex:1}.add em{font-style:normal;font-weight:700;color:var(--acc)}
+.quote{position:sticky;top:84px;padding:24px;border-radius:20px;border:1px solid rgba(246,223,160,.45);background:linear-gradient(160deg,rgba(60,24,50,.9),rgba(30,14,40,.92))}
+.quote .tot{font-family:var(--serif);font-size:clamp(2rem,5vw,2.8rem);color:#f6dfa0;line-height:1.1}
+.qrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--chipb);font-size:.92rem}
+.qrow span:first-child{color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ===== Pass ===== */
+.pass{border-radius:22px;padding:clamp(18px,3vw,30px);background:linear-gradient(135deg,#14294d 0%,#3a2a5e 50%,#c4622a 100%);color:#fff3e2;position:relative;overflow:hidden;border:1px solid rgba(246,223,160,.45)}
+.pass:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,220,140,.45),rgba(255,220,140,0) 70%)}
+.pass h3{color:#f6dfa0}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0;position:relative}
+.stamp{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(246,223,160,.55);display:grid;place-items:center;position:relative;background:rgba(0,0,0,.18)}
+.stamp svg{width:62%;height:62%;opacity:0;transform:scale(.2) rotate(-40deg)}
+.stamp.on{border-style:solid;border-color:#f6dfa0;background:rgba(246,223,160,.16)}
+.stamp.on svg{opacity:1;transform:none}
+.stamp.pop svg{animation:stampin .7s cubic-bezier(.2,1.4,.4,1)}
+.stamp i{position:absolute;bottom:-1px;right:2px;font-style:normal;font-size:.62rem;font-weight:700;color:#f6dfa0}
+.stamp.gift{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+@keyframes stampin{from{opacity:0;transform:scale(2.6) rotate(25deg)}to{opacity:1;transform:none}}
+.rewards{display:grid;gap:8px;margin-top:6px}
+.rw{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:14px;border:1px solid var(--chipb);background:var(--soft);opacity:.6}
+.rw.got{opacity:1;border-color:#F6DFA0;background:rgba(246,223,160,.14)}
+.rw b{font-family:var(--serif)}
+.lk{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--chip);flex:none}
+.pass .field{background:rgba(0,0,0,.28);border-color:rgba(246,223,160,.5);color:#fff}
+.pass .field::placeholder{color:rgba(255,243,226,.6)}
+.pass{--focus:#fff;--chipb:rgba(246,223,160,.45)}
+
+/* ===== Visit / footer ===== */
+.visit{display:grid;gap:22px}
+@media(min-width:860px){.visit{grid-template-columns:1.1fr .9fr}}
+.hrs{list-style:none;margin:0;padding:0}
+.hrs li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--chipb)}
+footer{position:relative;z-index:2;padding:30px 0 clamp(160px,28vh,280px);color:#fbefe2;text-align:center}
+footer .logo{width:min(260px,70%);margin:0 auto 14px;display:block}
+footer p{font-size:.88rem;color:rgba(251,239,226,.82)}
+footer a{color:#f6dfa0}
+.fbox{background:rgba(10,6,18,.72);border-radius:22px;padding:26px 20px;border:1px solid rgba(246,223,160,.2)}
+.social{display:flex;justify-content:center;gap:10px;margin:6px 0 16px}
+.social a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(246,223,160,.35)}
+.social a:hover{background:rgba(246,223,160,.12)}
+.social svg{width:20px;height:20px}
+
+/* ===== Fixed bits ===== */
+.reserve-fab{position:fixed;z-index:45;right:56px;bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+@media(min-width:960px){.reserve-fab{display:none}}
+.spinfab{position:fixed;z-index:44;left:8px;bottom:14px;width:54px;height:54px;border-radius:50%;border:1.5px solid #f6dfa0;background:rgba(20,10,28,.88);cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.spinfab svg{width:34px;height:34px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(min-width:700px){.spinfab{bottom:54px}}
+.toast{position:fixed;z-index:120;left:50%;bottom:92px;transform:translate(-50%,20px);background:#1a0f22;color:#f6dfa0;border:1px solid rgba(246,223,160,.5);border-radius:999px;padding:.6em 1.2em;font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== Wheel dialog ===== */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(8,4,16,.74)}
+.modal.on{display:flex}
+.mbox{position:relative;width:min(440px,100%);max-height:94vh;overflow:auto;border-radius:24px;padding:26px 20px 22px;background:linear-gradient(170deg,#1b2a4d,#12081a);border:1px solid rgba(246,223,160,.5);text-align:center;color:#fbefe2;--ink:#fbefe2;--ink2:rgba(251,239,226,.78);--acc:#f4c872;--chip:rgba(246,223,160,.1);--chipb:rgba(246,223,160,.35);--focus:#f6dfa0}
+.mx{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(246,223,160,.4);background:none;color:#f6dfa0;font-size:1.3rem;cursor:pointer}
+.wheelbox{position:relative;width:min(300px,78vw);margin:16px auto}
+.wheelbox svg{display:block;width:100%;height:auto}
+#wheel{transform-origin:150px 150px;transition:transform 4.6s cubic-bezier(.12,.7,.1,1)}
+.wheelbox svg.wptr{position:absolute;left:50%;top:-8px;width:26px;height:34px;margin-left:-13px;z-index:2;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.wres{min-height:88px}
+.wres .code{display:inline-block;margin-top:6px;padding:.4em 1.1em;border:1.5px dashed #f6dfa0;border-radius:10px;font-weight:700;letter-spacing:.18em;color:#f6dfa0;font-size:1.1rem}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .js .rv{opacity:1;transform:none}
+  #wheel{transition-duration:.6s!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Lykofos logo: Cycladic arch with a blue dome cap and the sun setting into the Aegean -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6DFA0"/><stop offset=".55" stop-color="#E2B35C"/><stop offset="1" stop-color="#B8843A"/></linearGradient>
+    <linearGradient id="lks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36a"/><stop offset="1" stop-color="#f0702e"/></linearGradient>
+    <clipPath id="lkclip"><rect x="20" y="60" width="72" height="44"/></clipPath>
+    <symbol id="lkmark" viewBox="0 0 112 150">
+      <path d="M18 62a38 38 0 0 1 76 0z" fill="#2f6fb0"/>
+      <path d="M50 22h12v-6h-12z" fill="url(#lkg)"/>
+      <circle cx="56" cy="102" r="22" fill="url(#lks)" clip-path="url(#lkclip)"/>
+      <g fill="#5aa0d8"><rect x="24" y="108" width="64" height="3.4" rx="1.7"/><rect x="31" y="116" width="50" height="3.2" rx="1.6"/><rect x="39" y="124" width="34" height="3" rx="1.5"/></g>
+      <path d="M18 134V62a38 38 0 0 1 76 0v72" fill="none" stroke="url(#lkg)" stroke-width="5.5" stroke-linejoin="round"/>
+      <rect x="10" y="132" width="92" height="5" rx="2.5" fill="url(#lkg)"/>
+    </symbol>
+    <symbol id="logo" viewBox="0 0 400 150">
+      <use href="#lkmark" x="0" y="0" width="112" height="150"/>
+      <g fill="url(#lkg)">
+        <text x="120" y="90" font-family="'Playfair Display',Georgia,serif" font-size="50" font-weight="600" textLength="270" lengthAdjust="spacingAndGlyphs">LYKOFOS</text>
+        <rect x="122" y="104" width="268" height="1.6"/>
+        <text x="122" y="130" font-family="'DM Sans',system-ui,sans-serif" font-size="17" font-weight="700" textLength="266" lengthAdjust="spacing">ΛΥΚΟΦΩΣ · OIA · SANTORINI</text>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- THE SKY -->
+<div id="scene" aria-hidden="true">
+  <div class="sky" id="sk1"></div><div class="sky" id="sk2"></div><div class="sky" id="sk3"></div><div class="sky" id="sk4"></div><div class="sky" id="sk5"></div>
+  <canvas class="stars" id="stars1"></canvas><canvas class="stars" id="stars2"></canvas>
+  <div id="sun"><i id="sunGlow"></i><i id="sunDay"></i><i id="sunWarm"></i></div>
+  <div id="skyline"></div>
+</div>
+
+<header class="top" id="hdr">
+  <a class="brand" href="#top" aria-label="Lykofos, home"><svg viewBox="0 0 400 150" role="img" aria-label="Lykofos"><use href="#logo"/></svg></a>
+  <nav id="nav" aria-label="Primary">
+    <a href="#menu">Menu</a><a href="#reserve">Reserve</a><a href="#tour">Tour</a><a href="#events">Events</a><a href="#pass">Lykofos Pass</a><a href="#visit">Visit</a>
+  </nav>
+  <a class="btn btn-gold sm" href="#reserve">Reserve a table</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span></span></button>
+</header>
+
+<aside class="rail" id="rail" aria-label="Time of day on the terrace">
+  <div class="rt" id="rt">
+    <div class="rline"><div class="rfill" id="rfill"></div></div>
+    <button class="tick" id="tk0" style="top:0%" data-go="top"><b data-t="a">16:00</b>day</button>
+    <button class="tick s" id="tk1" style="top:45%" data-go="reserve"><b data-t="s">17:08</b>sunset</button>
+    <button class="tick" id="tk2" style="top:100%" data-go="end"><b data-t="e">19:30</b>night</button>
+    <div class="rknob" id="rknob"><span class="rtime" id="rtime">16:00</span></div>
+  </div>
+</aside>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="hgrid">
+      <div>
+        <div class="hchip rv">
+          <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#1f5fa8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Sunset in Oia today: <b id="sunTime">17:08</b></span>
+          <span class="pill" id="countdown">Golden hour starts soon</span>
+        </div>
+        <p class="hello rv" lang="el">Καλώς ήρθατε</p>
+        <h1 id="h1" class="rv">Watch the sun leave Oia.<em>Stay for the night.</em></h1>
+        <p class="tr rv">Lykofos is a cliffside rooftop on the caldera edge, facing west over the water to Thirasia and the open Aegean. Come in the white afternoon light, take your table as the sun drops past the windmills, and stay while the village lights up below you.</p>
+        <div class="cta rv">
+          <a class="btn btn-gold" href="#reserve">Reserve a table</a>
+          <a class="btn btn-ghost" href="#menu">See the menu</a>
+        </div>
+        <nav class="arc rv" aria-label="Chapters of the evening">
+          <a href="#before"><small data-t="a">16:00</small><span>Afternoon</span></a>
+          <a href="#golden"><small data-t="g">16:55</small><span>Golden hour</span></a>
+          <a href="#after"><small data-t="n">18:10</small><span>After dark</span></a>
+        </nav>
+      </div>
+      <figure class="harch rv">
+        <div class="door">
+          <img id="heroImg" src="img/day-terrace.jpg" alt="Whitewashed terrace in the afternoon sun above the Santorini caldera" width="1600" height="1067" fetchpriority="high" loading="eager" decoding="async">
+          <div class="warm"></div>
+        </div>
+        <svg class="mark" viewBox="0 0 112 150" aria-hidden="true"><circle cx="56" cy="78" r="56" fill="#fbf8f2"/><use href="#lkmark" x="12" y="18" width="88" height="118"/></svg>
+        <figcaption>OIA · 36.46° N</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AFTERNOON ================= -->
+<section id="before" class="gap">
+  <div class="wrap">
+    <div class="chap rv"><span class="clk" data-t="a">16:00</span><span class="nm">Chapter one, afternoon<span class="gr" lang="el">Απόγευμα</span></span></div>
+
+
+    <article class="panel light rv" id="story">
+      <div class="grid2 wide-l">
+        <div>
+          <p class="eyebrow">Our story</p>
+          <h2 class="big">A terrace built around one hour.</h2>
+          <p class="lead" style="margin-top:16px">Lykofos means twilight in Greek, the blue minutes after the sun has gone. We built the terrace for them: on the caldera edge at the western end of Oia, looking past the windmills and the ruins of the Kasteli to Thirasia, the Kameni volcano islands and Ammoudi Bay far below.</p>
+          <p class="muted">Come early for fava, tomatokeftedes and a cold glass on the whitewashed terrace. The caldera-edge tables fill first, and by golden hour the whole cliff turns copper. When the sun has dropped into the sea, the lanterns come on, the vaulted lounge opens and the kitchen sends out the grill.</p>
+          <div class="facts">
+            <div class="fact"><b>12:00 to 00:30</b><span>Open daily, lunch and dinner</span></div>
+            <div class="fact"><b id="ghFact">16:57 to 17:40</b><span>Golden hour today</span></div>
+            <div class="fact"><b>Caldera edge</b><span>West-facing, Oia</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="duo">
+            <figure><img src="img/dish-5.jpg" alt="Broad beans with tomato, parsley and mint" width="1200" height="1200" loading="lazy" decoding="async"><figcaption>Koukia, island broad beans</figcaption></figure>
+            <figure><img src="img/dish-1.jpg" alt="Greek salad with feta and tomatoes" width="1200" height="1200" loading="lazy" decoding="async"><figcaption>Horiatiki, island style</figcaption></figure>
+            <figure><img src="img/dish-6.jpg" alt="A board of meze: dips, warm bread, olives and fritters" width="1200" height="1200" loading="lazy" decoding="async"><figcaption>Meze for the table</figcaption></figure>
+            <figure><img src="img/dessert-2.jpg" alt="Greek yoghurt with honey" width="1200" height="1200" loading="lazy" decoding="async"><figcaption>Yoghurt, thyme honey</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel light rv" id="lunch" aria-label="Lunch on the terrace">
+      <div class="lunch">
+        <figure class="ph"><img src="img/dish-2.jpg" alt="Grilled octopus on a plate" width="1600" height="1200" loading="lazy" decoding="async"></figure>
+        <div>
+          <p class="eyebrow"><span class="gr" lang="el">Μεσημέρι</span>Lunch, 12:00 to 16:00</p>
+          <h3>Long, easy afternoons above the caldera.</h3>
+          <p class="muted" style="margin:.5em 0 0;max-width:60ch">Grilled octopus, a Greek salad with Santorini cherry tomatoes and caper leaves, something cold and sparkling. Watch the ferries cross the caldera while the light moves from white to gold.</p>
+        </div>
+        <a class="btn btn-gold" href="#reserve">Book a lunch table</a>
+      </div>
+    </article>
+
+    <article class="panel light rv" id="menu">
+      <div class="row" style="justify-content:space-between;align-items:flex-end">
+        <div><p class="eyebrow"><span class="gr" lang="el">Μενού</span>The menu</p><h2 class="big">Aegean plates. Then the sunset.</h2></div>
+        <span class="tag">Prices in EUR, VAT included</span>
+      </div>
+      <p class="lead" style="margin-top:12px">Island produce cooked simply: Santorini fava and cherry tomatoes, fish from the morning boats, lamb from the slow oven, and a bar built around the golden hour.</p>
+      <div class="tabs" role="tablist" aria-label="Menu categories" id="tabs"></div>
+      <div class="menu-list" id="menuList" role="tabpanel" aria-live="polite"></div>
+      <p class="sub" style="margin:14px 0 0"><span class="badge" style="display:inline-grid;vertical-align:-4px">V</span> Vegetarian &nbsp; <span class="badge z" style="display:inline-grid;vertical-align:-4px">0%</span> Zero-proof &nbsp; Tell your server about any allergies; the menu changes with the season and the catch.</p>
+    </article>
+
+    <article class="panel light rv" id="quiz">
+      <div class="row" style="justify-content:space-between;align-items:flex-end">
+        <div><p class="eyebrow">Plate and drink pairing</p><h2 class="big">Not sure what to order?</h2></div>
+      </div>
+      <div class="qwrap" id="qwrap" aria-live="polite"></div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= GOLDEN HOUR ================= -->
+<section id="golden" class="gap">
+  <div class="wrap">
+    <div class="chap rv"><span class="clk" data-t="g">16:55</span><span class="nm">Chapter two, golden hour<span class="gr" lang="el">Ηλιοβασίλεμα</span></span></div>
+
+    <figure class="pwin rv">
+      <img src="img/city-sunset.jpg" alt="Oia at sunset, whitewashed houses and blue domes above the caldera" width="1600" height="1067" loading="lazy" decoding="async">
+      <span class="stamp-t">The view · sunset</span>
+      <figcaption><b>The most watched sunset in the Aegean.</b><span>From the caldera-edge tables you see it without the crowds on the castle walls.</span></figcaption>
+    </figure>
+
+    <article class="panel dark amber rv" id="reserve">
+      <div class="rhead">
+        <div>
+          <p class="eyebrow">Reservations</p>
+          <h2 class="big">Choose your hour. Choose your table.</h2>
+          <p class="lead" style="margin:12px 0 0">Caldera-edge tables at golden hour go first, often weeks ahead in summer. Pick a time, then tap a table on the terrace plan.</p>
+        </div>
+        <div class="rpics">
+          <figure><img src="img/v4-terrace-sunset.jpg" alt="Whitewashed terrace above the caldera as the sun goes down behind Thirasia" width="1600" height="1978" loading="lazy" decoding="async"></figure>
+          <figure><img src="img/private-deck.jpg" alt="A table for two set for sunset" width="1200" height="1600" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+
+      <form id="resForm" novalidate>
+      <div class="steps">
+        <div>
+          <div class="stp"><i>1</i><b>Date and time</b></div>
+          <div class="dt">
+            <div><label class="fl" for="resDate">Date</label><input class="field" type="date" id="resDate" required></div>
+            <div><span class="fl" id="slotLbl">Time slot</span><div class="slots" id="slots" role="group" aria-labelledby="slotLbl"></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="stp"><i>2</i><b>Guests</b></div>
+          <div class="stepper" role="group" aria-label="Number of guests">
+            <button type="button" id="gMinus" aria-label="Fewer guests">&minus;</button>
+            <output id="gVal" aria-live="polite">2 guests</output>
+            <button type="button" id="gPlus" aria-label="More guests">+</button>
+          </div>
+        </div>
+        <div>
+          <div class="stp"><i>3</i><b>Pick a table</b></div>
+          <div class="legend" id="legend" role="group" aria-label="Filter tables by type"></div>
+          <div class="planbox" id="planbox">
+            <div class="zoom"><button type="button" id="zOut" aria-label="Zoom out">&minus;</button><button type="button" id="zIn" aria-label="Zoom in">+</button></div>
+            <div class="planscroll" id="planscroll"><svg id="plan" viewBox="0 0 800 520" role="group" aria-label="Terrace floor plan, caldera edge with the sunset view on the left"></svg></div>
+            <div class="tip" id="tip" role="status"></div>
+          </div>
+          <p class="sub" style="margin-top:8px" id="planNote">Tap a table. Greyed tables are already booked, faded ones are too small for your group.</p>
+        </div>
+        <div>
+          <div class="stp"><i>4</i><b>Confirm</b></div>
+          <div id="sumWrap">
+            <div class="sumcard">
+              <dl>
+                <dt>When</dt><dd id="sWhen">-</dd>
+                <dt>Guests</dt><dd id="sGuests">2</dd>
+                <dt>Table</dt><dd id="sTable">Not chosen yet</dd>
+              </dl>
+              <div class="two">
+                <div><label class="fl" for="resName">Your name</label><input class="field" id="resName" autocomplete="name" required></div>
+                <div><label class="fl" for="resPhone">Mobile (with country code)</label><input class="field" id="resPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+44, +30, +1 ..." required></div>
+              </div>
+              <div style="margin:12px 0"><label class="fl" for="resNote">Note for the team (optional)</label><textarea class="field" id="resNote" placeholder="Anniversary, allergies, your pairing result..."></textarea></div>
+              <button class="btn btn-gold" type="submit">Confirm reservation</button>
+              <p class="msg" id="resMsg" role="alert"></p>
+            </div>
+          </div>
+          <div id="resDone" class="done" hidden tabindex="-1">
+            <p class="eyebrow">Table reserved</p>
+            <div class="ref" id="doneRef">LK-0000</div>
+            <p class="lead" style="margin:10px auto" id="doneTxt"></p>
+            <p class="sub">We will confirm by text message. Tables are held for 15 minutes past the booking time.</p>
+            <button class="btn btn-ghost" type="button" id="again">Make another booking</button>
+          </div>
+        </div>
+      </div>
+      </form>
+    </article>
+  </div>
+</section>
+
+<!-- ================= AFTER DARK ================= -->
+<section id="after" class="gap">
+  <div class="wrap">
+    <div class="chap rv"><span class="clk" data-t="n">18:10</span><span class="nm">Chapter three, after dark<span class="gr" lang="el">Νύχτα</span></span></div>
+
+    <figure class="pwin rv">
+      <img src="img/city-night.jpg" alt="Santorini caldera villages lit up at dusk" width="1600" height="1067" loading="lazy" decoding="async">
+      <span class="stamp-t">The caldera · night</span>
+      <figcaption><b>Then the cliff lights up.</b><span>Lanterns on the terrace, the villages glowing along the rim, the grill going.</span></figcaption>
+    </figure>
+
+    <article class="panel dark rv" aria-label="After dark at Lykofos">
+      <p class="eyebrow"><span class="gr" lang="el">Βράδυ</span>After dark at Lykofos</p>
+      <div class="moments">
+        <figure class="mom"><img src="img/hero-2.jpg" alt="Terrace at dusk under string lights" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>Lanterns on the terrace</figcaption></figure>
+        <figure class="mom"><img src="img/lounge-sm.jpg" alt="Warm-lit lounge interior" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>The lounge after dinner</figcaption></figure>
+        <figure class="mom"><img src="img/bar.jpg" alt="Cocktail bar counter at night" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>The bar</figcaption></figure>
+        <figure class="mom"><img src="img/cocktail-2.jpg" alt="Evening cocktail" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>A nightcap</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="panel dark rv" id="tour">
+      <p class="eyebrow">360° virtual tour</p>
+      <h2 class="big">Walk the terrace before you arrive.</h2>
+      <p class="lead" style="margin:12px 0 0">Drag or swipe to look around, pinch to zoom. Tap the glowing dots, or the places listed under the view.</p>
+      <div class="scn" id="scn" role="tablist" aria-label="Tour scenes"></div>
+      <div class="viewer" id="pano" role="region" aria-label="360 degree view of Lykofos"></div>
+      <div class="pois" id="pois" role="group" aria-label="Points of interest in this scene"></div>
+      <div class="hotinfo" id="hotinfo" aria-live="polite"><b>Tap a glowing dot</b><br><span class="muted">Each marks a spot you can book or ask about.</span></div>
+    </article>
+
+    <article class="panel dark rv" id="events">
+      <p class="eyebrow"><span class="gr" lang="el">Γιορτές</span>Events and private dining</p>
+      <h2 class="big">Plan your evening, see the price.</h2>
+      <figure class="evhead"><img src="img/event-table.jpg" alt="A long dinner table set for a celebration" width="1600" height="1067" loading="lazy" decoding="async"><p>Proposals, birthdays, rehearsal dinners and the whole terrace at sunset.</p></figure>
+      <div class="est" style="margin-top:22px">
+        <div>
+          <div class="stp"><i>1</i><b>What are you celebrating?</b></div>
+          <div class="chips" id="evType" role="group" aria-label="Event type"></div>
+          <div class="stp" style="margin-top:26px"><i>2</i><b>How many guests: <span id="gcount">24</span></b></div>
+          <input type="range" id="gRange" min="6" max="120" step="2" value="24" aria-label="Guest count">
+          <div class="stp" style="margin-top:22px"><i>3</i><b>Menu (per guest)</b></div>
+          <div class="tiers" id="tiers"></div>
+          <div class="stp" style="margin-top:26px"><i>4</i><b>Add-ons</b></div>
+          <div class="adds" id="adds"></div>
+        </div>
+        <div class="quote" aria-live="polite">
+          <p class="eyebrow">Your estimate</p>
+          <div class="tot" id="qTot">€0</div>
+          <p class="sub" id="qHead" style="margin:2px 0 14px"></p>
+          <div class="qrow"><span>Menu</span><span id="qMenu"></span></div>
+          <div class="qrow"><span>Add-ons</span><span id="qAdd"></span></div>
+          <div class="qrow"><span>Subtotal</span><span id="qSub"></span></div>
+          <div class="qrow"><span>VAT 13%</span><span id="qGst"></span></div>
+          <div class="qrow"><span>Per guest, all in</span><span id="qPer"></span></div>
+          <button class="btn btn-gold" id="qWa" type="button" style="width:100%;margin-top:16px">Send me this quote</button>
+          <p class="sub" id="qMsg" role="status" style="margin:10px 0 0">Estimate before drinks. Our events team confirms the final menu and price.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel dark rv" id="pass">
+      <div class="grid2">
+        <div>
+          <p class="eyebrow">Lykofos Pass</p>
+          <h2 class="big">Every visit leaves a sun.</h2>
+          <p class="lead" style="margin:12px 0 18px">Check in on each visit to collect a stamp. A dessert on us at five, a sunset dinner for two at eight.</p>
+          <div class="rewards" id="rewards"></div>
+        </div>
+        <div class="pass">
+          <div class="row" style="justify-content:space-between"><h3>Lykofos Pass</h3><span class="sub" style="color:#ffe9c4" id="passCt">0 of 8</span></div>
+          <div class="stamps" id="stamps"></div>
+          <label class="fl" for="pPhone">Mobile number</label>
+          <input class="field" id="pPhone" type="tel" inputmode="tel" placeholder="+30 ..." autocomplete="tel">
+          <div class="row" style="margin-top:14px">
+            <button class="btn btn-gold" id="checkin" type="button">Check in today</button>
+            <button class="btn btn-ghost" id="passReset" type="button" style="color:#fff3e2">Clear card</button>
+          </div>
+          <p class="msg" id="passMsg" role="status" style="color:#ffe9c4"></p>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel dark rv" id="visit">
+      <div class="visit">
+        <div>
+          <p class="eyebrow"><span class="gr" lang="el">Θα σας περιμένουμε</span>Find us</p>
+          <h2 class="big">On the caldera edge, Oia.</h2>
+          <p class="lead" style="margin:14px 0 20px">Rooftop, caldera edge · Oia, Santorini. A short walk from the main pedestrian lane towards the windmills; we can arrange a transfer from your hotel.</p>
+          <div class="row"><a class="btn btn-gold" href="https://maps.google.com/?q=Oia,+Santorini" target="_blank" rel="noopener">Get directions</a><a class="btn btn-ghost" href="mailto:hello@lykofos.example">hello@lykofos.example</a></div>
+        </div>
+        <div>
+          <ul class="hrs">
+            <li><span>Daily</span><b>12:00 to 00:30</b></li>
+            <li><span>Golden hour today</span><b id="ghHrs">16:57 to 17:40</b></li>
+            <li><span>Phone</span><b>+30 ··· ··· ····</b></li>
+            <li><span>Email</span><b>hello@lykofos.example</b></li>
+          </ul>
+          <p class="sub" style="margin-top:10px">Smart casual. Children welcome until 21:00. The terrace is reached by stairs.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer id="end">
+  <div class="wrap">
+    <div class="fbox">
+      <svg class="logo" viewBox="0 0 400 150" role="img" aria-label="Lykofos"><use href="#logo"/></svg>
+      <p><span class="gr" lang="el">Καληνύχτα</span>, Oia. See you at <span data-t="s">17:08</span>.</p>
+      <p>Rooftop, caldera edge · Oia, Santorini · <a href="mailto:hello@lykofos.example">hello@lykofos.example</a></p>
+      <div class="social">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#f6dfa0" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#f6dfa0"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="#f6dfa0"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v7h4v-7h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="#f6dfa0"><path d="M16 3c.4 2.2 1.9 3.7 4 4v3.2c-1.5 0-2.9-.4-4-1.2V15a6 6 0 1 1-6-6v3.3A2.7 2.7 0 1 0 12.7 15V3z"/></svg></a>
+      </div>
+      <p style="margin:0;font-size:.74rem">© 2025 Lykofos · Photography: Pexels / Unsplash · 360° panoramas: Poly Haven</p>
+    </div>
+  </div>
+</footer>
+
+<a class="btn btn-gold reserve-fab" href="#reserve">Reserve a table</a>
+<button class="spinfab" id="spinFab" type="button" aria-label="Open the sunset offer wheel"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#f6dfa0" stroke-width="2"/><path d="M20 2v36M2 20h36M7 7l26 26M33 7L7 33" stroke="#f6dfa0" stroke-width="1.2"/><circle cx="20" cy="20" r="4" fill="#f6dfa0"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Wheel dialog -->
+<div class="modal" id="wModal" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+  <div class="mbox" id="wBox">
+    <button class="mx" id="wClose" type="button" aria-label="Close">&times;</button>
+    <p class="eyebrow">First-visit offer</p>
+    <h2 id="wTitle" style="font-size:1.7rem;margin-top:4px">Spin for a sunset treat</h2>
+    <div class="wheelbox">
+      <svg class="wptr" viewBox="0 0 26 34" aria-hidden="true"><path d="M13 34 L1 6 Q13 -4 25 6 Z" fill="#f6dfa0" stroke="#7a4a10" stroke-width="1.5"/></svg>
+      <svg viewBox="0 0 300 300" aria-hidden="true" id="wheelSvg"><g id="wheel"></g><circle cx="150" cy="150" r="16" fill="#1a0f22" stroke="#f6dfa0" stroke-width="3"/></svg>
+    </div>
+    <button class="btn btn-gold" id="spinBtn" type="button">Spin the wheel</button>
+    <div class="wres" id="wRes" role="status" aria-live="polite"><p class="sub" style="margin:12px 0 0">One spin per visit. Valid on a booking within 30 days.</p></div>
+  </div>
+</div>
+
+<script src="../shared/vendor/pannellum/pannellum.js"></script>
+<script>
+(function(){
+'use strict';
+document.documentElement.classList.add('js');
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var clamp=function(v,a,b){return v<a?a:v>b?b:v};
+var lerp=function(a,b,t){return a+(b-a)*t};
+function store(k,v){try{if(v===undefined){return localStorage.getItem(k)}localStorage.setItem(k,v)}catch(e){return null}}
+function sstore(k,v){try{if(v===undefined){return sessionStorage.getItem(k)}sessionStorage.setItem(k,v)}catch(e){return null}}
+var toastT;
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},3200)}
+function fmt(n){return '€'+Math.round(n).toLocaleString('en-IE')}
+function clock(mins){mins=Math.round(mins);mins=((mins%1440)+1440)%1440;var h=Math.floor(mins/60),m=mins%60;return (h<10?'0':'')+h+':'+(m<10?'0':'')+m}
+function r15(m){return Math.round(m/15)*15}
+
+/* ============ OIA SUNSET (36.46 N, 25.38 E) ============ */
+/* Rough sine fit: 17:08 EET at the winter solstice, 19:50 EET (20:50 summer time) at the summer solstice. */
+var SS=(function(){
+  var d=new Date(),y=d.getFullYear(),start=new Date(y,0,0),doy=Math.floor((d-start)/864e5);
+  function lastSun(m){var x=new Date(y,m+1,0);x.setDate(x.getDate()-x.getDay());return x}
+  var dst=d>=lastSun(2)&&d<lastSun(9);
+  return Math.round(1109+81*Math.cos(2*Math.PI*(doy-172)/365)+(dst?60:0));
+})();
+var T={a:SS-70,g:SS-12,s:SS,n:SS+60,e:SS+150};
+$$('[data-t]').forEach(function(el){el.textContent=clock(T[el.getAttribute('data-t')])});
+
+/* ============ OIA SKYLINE SVG ============ */
+(function(){
+  var seed=7;function r(){seed=seed*16807%2147483647;return seed/2147483647}
+  var H=128; // sea horizon (viewBox y)
+  function cliffY(x){return H-Math.pow(clamp((x-540)/1060,0,1),.8)*86+Math.sin(x/37)*2.5}
+  var sea='<rect class="sea" x="0" y="'+H+'" width="1600" height="'+(220-H)+'"/>';
+  var glint='<g class="glint" fill="#ffd9a0">';
+  for(var g=0;g<14;g++){var gy=H+4+g*5,gw=180-g*9;glint+='<rect x="'+(330-gw/2+Math.round(r()*30))+'" y="'+gy+'" width="'+gw+'" height="1.6" rx=".8" opacity="'+(0.75-g*.045).toFixed(2)+'"/>'}
+  glint+='</g>';
+  // Thirasia across the caldera, low and far
+  var far='<path class="far" d="M0 '+H+'V117C60 112 120 104 190 106S300 114 360 112 450 118 520 '+H+'Z"/>';
+  // the cliff of Oia
+  var cl='<path class="cliff" d="M520 '+H+'L540 '+(H-2);
+  for(var x=560;x<=1600;x+=20)cl+='L'+x+' '+(cliffY(x)+10).toFixed(1);
+  cl+='V'+H+'Z"/>';
+  // whitewashed cubes cascading down the cliff
+  var cubes='',wins='',lit='',domes='';
+  x=600;
+  while(x<1600){
+    var bw=18+Math.floor(r()*30),top=cliffY(x+bw/2);
+    for(var k=0;k<3;k++){
+      var ox=x+(k?Math.floor(r()*10)-5:0),bh=(k?10:12)+Math.floor(r()*14),yy=top+k*13-bh+ (k?6:0);
+      if(yy+bh>H-1)continue;
+      if(k&&r()>.7)continue;
+      var w2=bw-(k?Math.floor(r()*6):0);
+      var round=r()>.82; // barrel-vaulted roof
+      cubes+='<rect x="'+ox+'" y="'+yy.toFixed(1)+'" width="'+w2+'" height="'+bh+'"'+(round?' rx="3"':'')+'/>';
+      if(round)cubes+='<path d="M'+ox+' '+(yy+1).toFixed(1)+'a'+(w2/2)+' 5 0 0 1 '+w2+' 0z"/>';
+      var nwin=Math.max(1,Math.floor(w2/11));
+      for(var q=0;q<nwin;q++){var wx=ox+4+q*10,wy=yy+bh*.42;if(r()>.35){wins+='<rect x="'+wx+'" y="'+wy.toFixed(1)+'" width="3.2" height="4.4" rx="1.2"/>';if(r()>.3)lit+='<rect x="'+wx+'" y="'+wy.toFixed(1)+'" width="3.2" height="4.4" rx="1.2"/>'}}
+    }
+    x+=bw+Math.floor(r()*4);
+  }
+  // blue-domed chapels with bell towers
+  [[880,1],[1130,0],[1290,1],[1460,0]].forEach(function(d){
+    var dx=d[0],ty=cliffY(dx)-24,R=11;
+    domes+='<rect class="sil" x="'+(dx-R-2)+'" y="'+ty+'" width="'+(2*R+4)+'" height="22"/><rect class="sil" x="'+(dx-R)+'" y="'+(ty-3)+'" width="'+(2*R)+'" height="4"/><path class="dome" d="M'+(dx-R)+' '+(ty-3)+'a'+R+' '+(R+1)+' 0 0 1 '+(2*R)+' 0z"/><rect class="sil" x="'+(dx-1)+'" y="'+(ty-R-8)+'" width="2" height="6"/>';
+    if(d[1]){var bx=dx+R+6;domes+='<path class="sil" d="M'+bx+' '+(ty+22)+'V'+(ty-8)+'h12V'+(ty+22)+'z"/><path class="win" d="M'+(bx+3)+' '+(ty+2)+'v-6a3 3 0 0 1 6 0v6z"/><path class="dome" d="M'+(bx-1)+' '+(ty-8)+'a7 6 0 0 1 14 0z"/>'}
+  });
+  // windmill near the western tip, sails turning
+  var wx0=720,wy0=cliffY(wx0);
+  var mill='<g transform="translate('+wx0+' '+(wy0-46).toFixed(1)+')"><path class="sil" d="M-9 46L-7 6h14l2 40z"/><path class="cliff" d="M-9 7L0-4 9 7z"/><rect class="win" x="-2" y="30" width="4" height="9" rx="2"/>'+
+    '<g class="sails" style="--x:0"><g class="sil2" stroke="var(--sil2)" stroke-width="1.6">';
+  for(var s=0;s<8;s++){var a=s/8*Math.PI*2;mill+='<line x1="0" y1="2" x2="'+(Math.cos(a)*26).toFixed(1)+'" y2="'+(2+Math.sin(a)*26).toFixed(1)+'"/>'}
+  mill+='</g><circle cx="0" cy="2" r="26" fill="none" stroke="var(--sil2)" stroke-width=".8" opacity=".6"/><circle class="cliff" cx="0" cy="2" r="3"/></g></g>';
+  // a second, sail-less mill
+  var wx1=640,wy1=cliffY(wx1);
+  mill+='<g transform="translate('+wx1+' '+(wy1-30).toFixed(1)+')"><path class="sil" d="M-7 30L-5 4h10l2 26z"/><path class="cliff" d="M-7 5L0-3 7 5z"/></g>';
+  // our own terrace: whitewashed parapet with lanterns
+  var par='<path class="sil2" d="M0 200Q0 194 6 194H1594Q1600 194 1600 200V220H0Z"/>';
+  var strl='',wire='';
+  for(var p=0;p<1600;p+=200){var x0=p,x1=p+200;wire+='<path d="M'+x0+' 150Q'+(x0+100)+' 178 '+x1+' 150" fill="none" stroke="var(--sil2)" stroke-width="1.2"/>';
+    for(var k2=1;k2<10;k2++){var t=k2/10,lx=(1-t)*(1-t)*x0+2*(1-t)*t*(x0+100)+t*t*x1,ly=(1-t)*(1-t)*150+2*(1-t)*t*178+t*t*150;strl+='<circle cx="'+lx.toFixed(0)+'" cy="'+(ly+3).toFixed(0)+'" r="7" fill="#ffd98a" opacity=".22"/><circle cx="'+lx.toFixed(0)+'" cy="'+(ly+3).toFixed(0)+'" r="2.4" fill="#fff0b8"/>'}
+    wire+='<rect class="sil2" x="'+(p-1.5)+'" y="148" width="3" height="48"/>'}
+  $('#skyline').innerHTML='<svg viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'+sea+glint+far+cl+
+    '<g class="sil">'+cubes+'</g><g class="win">'+wins+'</g><g class="lights" fill="#ffd27a">'+lit+'</g>'+domes+mill+
+    '<g opacity=".9">'+wire+'</g><g class="lights">'+strl+'</g>'+par+'</svg>';
+})();
+
+/* ============ STARS ============ */
+var starCtx=[$('#stars1'),$('#stars2')];
+var starW=0,starH=0;
+function drawStars(){
+  var W=innerWidth,H=Math.round(innerHeight*.78);
+  if(W===starW&&Math.abs(H-starH)<100)return;starW=W;starH=H;
+  var seed=5;function r(){seed=seed*16807%2147483647;return seed/2147483647}
+  starCtx.forEach(function(cv,idx){
+    cv.width=W;cv.height=H;var c=cv.getContext('2d');c.clearRect(0,0,W,H);
+    var n=Math.round(W*H/9000);
+    for(var i=0;i<n;i++){var x=r()*W,y=r()*r()*H,s=.4+r()*1.3,half=r()>.5;
+      if((idx===0)===half){c.beginPath();c.fillStyle='rgba(255,246,220,'+(.5+r()*.5)+')';c.arc(x,y,s,0,6.283);c.fill()}}
+  });
+}
+drawStars();
+
+/* ============ SKY ENGINE ============ */
+var scene=$('#scene'),sun=$('#sun'),harch=$('.harch');
+var vh=innerHeight,vw=innerWidth,maxS=1;
+var anchors=[0,1,2,3,4],PH=[0,.3,.45,.6,1],TM=[T.a,SS-12,SS,SS+50,T.e];
+var sunR=40,skyH=180;
+function hex(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
+var KP=[0,.3,.47,.65,.9];
+var RAMPS={
+  '--sil':['#f4f1ea','#f3dcc0','#c98f86','#3b2d4a','#0d0b18'],
+  '--sil2':['#e9e3d9','#d9b99a','#7a4d5a','#1a1226','#050409'],
+  '--dome':['#1f5fa8','#2a5590','#3a3a73','#1d1838','#07060f'],
+  '--cliff':['#9a6a55','#8a5244','#5a2f3c','#241631','#08070e'],
+  '--sea':['#2f7fc0','#4f7fa8','#7a4a78','#1e1840','#05050f'],
+  '--far':['#8fa9c8','#b49090','#7a4a6a','#2a1d3e','#0b0a16'],
+  '--win':['#2a4a6a','#5a3a3a','#3a2030','#100a18','#030207']
+};
+Object.keys(RAMPS).forEach(function(k){RAMPS[k]=RAMPS[k].map(hex)});
+function ramp(stops,p){
+  if(p<=KP[0])return stops[0];
+  for(var i=1;i<KP.length;i++){if(p<=KP[i]){var t=(p-KP[i-1])/(KP[i]-KP[i-1]);var a=stops[i-1],b=stops[i];return [lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t)]}}
+  return stops[stops.length-1];
+}
+function rgb(c){return 'rgb('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+')'}
+function phaseAt(y){
+  for(var i=1;i<anchors.length;i++){if(y<=anchors[i]){var t=(y-anchors[i-1])/Math.max(1,anchors[i]-anchors[i-1]);return lerp(PH[i-1],PH[i],clamp(t,0,1))}}
+  return 1;
+}
+function timeAt(p){
+  for(var i=1;i<PH.length;i++){if(p<=PH[i]){var t=(p-PH[i-1])/(PH[i]-PH[i-1]);return lerp(TM[i-1],TM[i],clamp(t,0,1))}}
+  return TM[TM.length-1];
+}
+var lastKey='';
+function paint(p){
+  var key=p.toFixed(4)+'|'+vh+'|'+vw;if(key===lastKey)return;lastKey=key;
+  var s=scene.style;
+  s.setProperty('--o2',clamp(p/.3,0,1).toFixed(3));
+  s.setProperty('--o3',clamp((p-.3)/.17,0,1).toFixed(3));
+  s.setProperty('--o4',clamp((p-.47)/.18,0,1).toFixed(3));
+  s.setProperty('--o5',clamp((p-.65)/.25,0,1).toFixed(3));
+  s.setProperty('--stars',clamp((p-.6)/.25,0,1).toFixed(3));
+  s.setProperty('--lights',clamp((p-.42)/.25,0,1).toFixed(3));
+  s.setProperty('--sw',clamp(p/.42,0,1).toFixed(3));
+  s.setProperty('--glow',lerp(.5,1,clamp(p/.45,0,1)).toFixed(3));
+  Object.keys(RAMPS).forEach(function(k){s.setProperty(k,rgb(ramp(RAMPS[k],p)))});
+  if(harch)harch.style.setProperty('--heroWarm',clamp(p/.3,0,1).toFixed(3));
+  // sun path: from high in the south-west down into the sea beside the cliff
+  var ridge=vh-skyH*.42, endY=vh-skyH*.418+sunR*1.7, y0=vh*.15, y, x, sc, q;
+  if(p<=.45){q=p/.45;y=lerp(y0,ridge,Math.pow(q,1.55));sc=1+.38*q*q}else{q=(p-.45)/.12;y=lerp(ridge,endY,clamp(q,0,1));sc=1.38}
+  x=lerp(vw*.74,vw*.3,clamp(p/.5,0,1));
+  sun.style.transform='translate3d('+(x-sunR).toFixed(1)+'px,'+(y-sunR).toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';
+  sun.style.visibility=p>.62?'hidden':'visible';
+}
+var tgt=0,cur=0,raf=0,tickPos=[0,.45,1];
+function railPaint(){
+  var f=clamp(scrollY/maxS,0,1);
+  $('#rknob').style.top=(f*100)+'%';
+  $('#rfill').style.transform='scaleY('+f+')';
+  $('#rtime').textContent=clock(timeAt(reduce?phaseAt(scrollY):tgt));
+  ['tk0','tk1','tk2'].forEach(function(id,i){$('#'+id).style.opacity=Math.abs(f-tickPos[i])<.08?'.15':'1'});
+}
+function tick(){
+  raf=0;cur+=(tgt-cur)*.16;if(Math.abs(tgt-cur)<.0005)cur=tgt;
+  paint(cur);if(cur!==tgt)raf=requestAnimationFrame(tick);
+}
+function onScroll(){
+  tgt=phaseAt(scrollY);railPaint();
+  if(reduce)return;
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function layout(){
+  vh=innerHeight;vw=innerWidth;
+  skyH=$('#skyline').offsetHeight||180;sunR=(sun.offsetWidth||80)/2;
+  maxS=Math.max(1,document.documentElement.scrollHeight-vh);
+  var g=$('#golden').getBoundingClientRect(),a=$('#after').getBoundingClientRect(),sy=scrollY;
+  var gT=g.top+sy,gH=g.height,aT=a.top+sy;
+  var a1=gT-vh*.45,a2=gT+gH*.8-vh*.5,a3=aT-vh*.4;
+  var arr=[0,a1,a2,a3,maxS];
+  for(var i=1;i<arr.length;i++){arr[i]=Math.min(arr[i],maxS-(arr.length-1-i));arr[i]=Math.max(arr[i],arr[i-1]+1)}
+  anchors=arr;tickPos[1]=clamp(anchors[2]/maxS,.05,.95);
+  $('#tk1').style.top=(tickPos[1]*100)+'%';
+  drawStars();lastKey='';
+  tgt=phaseAt(scrollY);
+  if(reduce){paint(.32)}else{cur=tgt;paint(cur)}
+  railPaint();
+}
+var lt;function relayout(){clearTimeout(lt);lt=setTimeout(layout,120)}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',relayout);
+addEventListener('load',layout);
+if(window.ResizeObserver){new ResizeObserver(relayout).observe(document.body)}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);
+$$('.tick').forEach(function(b){b.addEventListener('click',function(){
+  var g=b.getAttribute('data-go');
+  if(g==='top')scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  else if(g==='end')scrollTo({top:maxS,behavior:reduce?'auto':'smooth'});
+  else $('#'+g).scrollIntoView({behavior:reduce?'auto':'smooth'});
+})});
+
+/* ============ NAV ============ */
+var burger=$('#burger'),nav=$('#nav');
+burger.addEventListener('click',function(){var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu')});
+$$('a',nav).forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');burger.setAttribute('aria-expanded','false')})});
+
+/* ============ REVEAL ============ */
+(function(){
+  var els=$$('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.06,rootMargin:'0px 0px -4% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+
+/* ============ SUNSET CHIP + COUNTDOWN ============ */
+var GS=SS-11,GE=SS+32;
+(function(){
+  $('#sunTime').textContent=clock(SS);
+  var gh=clock(GS)+' to '+clock(GE);$('#ghFact').textContent=gh;$('#ghHrs').textContent=gh;
+  function up(){
+    var n=new Date(),m=n.getHours()*60+n.getMinutes(),el=$('#countdown');
+    // show the countdown in Oia time (EET/EEST) so it is right for guests abroad too
+    var off=-n.getTimezoneOffset(),oia=(SS>1200||(n.getMonth()>2&&n.getMonth()<10))?180:120;
+    m=((m-off+oia)%1440+1440)%1440;
+    if(m<GS){var df=GS-m,h=Math.floor(df/60),mm=df%60;el.innerHTML='Golden hour in '+(h?h+'h ':'')+mm+'m <span lang="el" class="gr">· Ηλιοβασίλεμα</span>'}
+    else if(m<=GE)el.textContent='Golden hour is on now. Look west.';
+    else el.textContent='Tonight\'s sun has set. Tomorrow\'s golden hour from '+clock(GS);
+  }
+  up();setInterval(up,30000);
+})();
+
+/* ============ MENU DATA ============ */
+/* t: v = vegetarian, s = seafood, m = meat. h: 0 light, 1 hearty. ph: photo. */
+var MENU={
+ meze:{label:'Meze',gr:'Μεζέδες',items:[
+  {n:'Santorini fava',d:'Yellow split-pea purée, capers, red onion, island olive oil.',p:12,t:'v',h:0,f:'fresh',m:['date','friends','family','solo']},
+  {n:'Tomatokeftedes',d:'Santorini cherry-tomato fritters, mint, cold yoghurt dip.',p:11,t:'v',h:0,f:'fresh',m:['friends','family']},
+  {n:'Horiatiki salad',d:'Tomatoes, cucumber, olives, caper leaves, a slab of barrel feta, oregano.',p:15,t:'v',h:0,f:'fresh',m:['solo','date','family'],ph:'dish-1'},
+  {n:'Koukia',d:'Island broad beans, tomato, parsley, mint, lemon, warm pita.',p:12,t:'v',h:0,f:'fresh',m:['solo','family'],ph:'dish-5'},
+  {n:'Meze board for two',d:'Dips, grilled pita, olives, fritters and cheese to share.',p:24,t:'v',h:1,f:'rich',m:['friends','date','family'],ph:'dish-6'}]},
+ sea:{label:'From the sea',gr:'Θάλασσα',items:[
+  {n:'Grilled octopus',d:'Charcoal-grilled tentacles, fava, pickled onion, caper leaves.',p:22,t:'s',h:0,f:'smoky',m:['date','friends','solo'],ph:'dish-2'},
+  {n:'Whole sea bass',d:'From the morning boats, grilled whole, ladolemono, wild greens.',p:32,t:'s',h:1,f:'fresh',m:['date','family'],ph:'dish-3'},
+  {n:'Grilled sardines',d:'Charcoal, sea salt, lemon, capers and parsley.',p:16,t:'s',h:0,f:'smoky',m:['friends','solo'],ph:'dish-8'},
+  {n:'Shrimp saganaki',d:'Tomato, ouzo, feta, warm bread for the sauce.',p:26,t:'s',h:1,f:'rich',m:['friends','family']}]},
+ land:{label:'Oven & grill',gr:'Φούρνος',items:[
+  {n:'Lamb kleftiko',d:'Slow-baked in parchment with potatoes, garlic and kefalotyri.',p:34,t:'m',h:1,f:'rich',m:['family','date','friends'],ph:'dish-4'},
+  {n:'Charcoal skewers',d:'Chicken and lamb souvlaki, warm pita, tzatziki, tomato.',p:22,t:'m',h:1,f:'smoky',m:['friends','family','solo'],ph:'dish-7'},
+  {n:'Gemista',d:'Tomatoes and peppers stuffed with herbed rice, baked slowly.',p:19,t:'v',h:1,f:'fresh',m:['family','solo']},
+  {n:'Beef stifado',d:'Braised with baby onions, red wine and cinnamon.',p:30,t:'m',h:1,f:'rich',m:['family','date']}]},
+ drinks:{label:'Cocktails & Zero-proof',gr:'Ποτά',items:[
+  {n:'Thyme Smash',d:'Gin, wild thyme, lime, soda, over ice.',p:16,t:'v',f:'fresh',m:['date','friends','solo'],ph:'v4-cocktail-sunset'},
+  {n:'Mastiha Sour',d:'Chios mastiha, lemon, sugar, a pinch of salt.',p:16,t:'v',f:'fresh',m:['friends','solo']},
+  {n:'Aegean Blue',d:'Gin, blue curaçao, lemon; or its twin with blood orange.',p:17,t:'v',f:'sweet',m:['date','friends'],ph:'cocktail-2'},
+  {n:'Ilios',d:'Zero-proof: strawberry, lemon, soda, lots of ice.',p:9,t:'v',f:'sweet',z:1,m:['family','date','friends','solo'],ph:'zero-proof'}]},
+ desserts:{label:'Desserts',gr:'Γλυκά',items:[
+  {n:'Walnut baklava',d:'Crisp filo, Santorini honey, kaimaki ice cream.',p:11,t:'v',f:'sweet',m:['family','date','friends'],ph:'dessert-1'},
+  {n:'Greek yoghurt',d:'Strained yoghurt, thyme honey, walnuts.',p:9,t:'v',f:'fresh',m:['solo','date','family'],ph:'dessert-2'},
+  {n:'Portokalopita',d:'Orange and filo cake, syrup, cold cream.',p:10,t:'v',f:'sweet',m:['family','friends']},
+  {n:'Loukoumades',d:'Little honey doughnuts, cinnamon, walnuts.',p:10,t:'v',f:'sweet',m:['friends','family']}]}
+};
+var MKEYS=['meze','sea','land','drinks','desserts'];
+function img(ph,alt,cls){return '<img src="img/'+ph+'.jpg" alt="'+alt+'" width="400" height="400" loading="lazy" decoding="async"'+(cls?' class="'+cls+'"':'')+'>'}
+(function(){
+  var tabs=$('#tabs'),list=$('#menuList');
+  MKEYS.forEach(function(k){
+    var b=document.createElement('button');b.type='button';b.className='chip';b.id='tab-'+k;b.setAttribute('role','tab');b.setAttribute('aria-controls','menuList');b.innerHTML=MENU[k].label+'<span class="gr" lang="el">'+MENU[k].gr+'</span>';
+    b.addEventListener('click',function(){sel(k,true)});
+    b.addEventListener('keydown',function(e){var i=MKEYS.indexOf(k),n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:-1;if(n>=0){e.preventDefault();sel(MKEYS[(n+MKEYS.length)%MKEYS.length],true)}});
+    tabs.appendChild(b);
+  });
+  function sel(k,focus){
+    MKEYS.forEach(function(x){var b=$('#tab-'+x);var on=x===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+    list.setAttribute('aria-labelledby','tab-'+k);
+    list.innerHTML=MENU[k].items.map(function(i){
+      var badge=i.z?'<span class="badge z" title="Zero-proof">0%</span>':(i.t==='v'&&k!=='drinks'&&k!=='desserts'?'<span class="badge" title="Vegetarian">V</span>':'');
+      return '<div class="mi">'+(i.ph?'<div class="th">'+img(i.ph,i.n)+'</div>':'')+'<div class="bd"><div class="r"><h4>'+i.n+'</h4>'+badge+'<span class="dots"></span><span class="pr">€'+i.p+'</span></div><p>'+i.d+'</p></div></div>'}).join('');
+    if(focus)$('#tab-'+k).focus();
+  }
+  sel('meze');
+})();
+
+/* ============ PAIRING QUIZ ============ */
+(function(){
+  var QS=[
+   {k:'mood',q:'What is the occasion?',o:[['date','Date night','Two chairs, one view'],['friends','Friends','Plates in the middle'],['family','Family','Something for everyone'],['solo','Just me','A sunset and a good plate']]},
+   {k:'hunger',q:'How hungry are you?',o:[['0','Light','A few small plates'],['1','Hearty','A proper dinner']]},
+   {k:'diet',q:'What do you feel like?',o:[['v','Vegetarian','Island vegetables'],['s','Seafood','From the morning boats'],['m','Meat','From the oven and grill'],['any','Anything','Surprise me']]},
+   {k:'flavour',q:'Pick a flavour mood.',o:[['fresh','Fresh','Lemon, herbs, sea air'],['smoky','Smoky','Charcoal and char'],['rich','Rich','Slow-cooked, generous'],['sweet','Sweet','Honey and soft fruit']]}
+  ];
+  var IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="4"/><path d="M3 14h2M19 14h2M5.6 7.6l1.4 1.4M17 9l1.4-1.4M12 5v2M3 19h18"/></svg>';
+  var wrap=$('#qwrap'),ans={},i=0,last='';
+  function bar(){return '<div class="qbar" role="progressbar" aria-valuemin="0" aria-valuemax="'+QS.length+'" aria-valuenow="'+i+'"><i style="width:'+(i/QS.length*100)+'%"></i></div>'}
+  function show(){
+    if(i>=QS.length)return result();
+    var Q=QS[i];
+    wrap.innerHTML=bar()+'<p class="sub">Question '+(i+1)+' of '+QS.length+'</p><h3 style="margin-top:4px" tabindex="-1">'+Q.q+'</h3><div class="qopts">'+Q.o.map(function(o){return '<button type="button" class="qc" data-v="'+o[0]+'">'+IC+'<b>'+o[1]+'</b><span>'+o[2]+'</span></button>'}).join('')+'</div>'+(i?'<p style="margin:16px 0 0"><button type="button" class="chip" id="qBack">Back</button></p>':'');
+    $$('.qc',wrap).forEach(function(b){b.addEventListener('click',function(){ans[Q.k]=b.getAttribute('data-v');i++;show()})});
+    var bk=$('#qBack');if(bk)bk.addEventListener('click',function(){i--;show()});
+  }
+  function pick(cat,food){
+    var pool=[];cat.forEach(function(k){pool=pool.concat(MENU[k].items)});
+    pool=pool.filter(function(it){return it.ph});
+    var best=null,bs=-99;
+    pool.forEach(function(it){
+      if(food&&ans.diet!=='any'&&it.t!==ans.diet)return;
+      var sc=0;
+      if(food&&it.h===+ans.hunger)sc+=2;
+      if(it.f===ans.flavour)sc+=3;
+      if(it.m.indexOf(ans.mood)>=0)sc+=2;
+      if(sc>bs){bs=sc;best=it}
+    });
+    return best||pool[0];
+  }
+  function result(){
+    var main=pick(['meze','sea','land'],true),drink=pick(['drinks']),dess=pick(['desserts']);
+    var moodTxt={date:'a date night',friends:'a table of friends',family:'a family dinner',solo:'a sunset for one'}[ans.mood];
+    var why1=(ans.hunger==='1'?'A generous plate':'A light plate')+' for '+moodTxt+(main.f===ans.flavour?', with the '+ans.flavour+' note you asked for.':'.');
+    var why2=drink.z?'Zero-proof and bright, so the evening stays long and easy.':'Made for golden hour: '+(drink.f==='smoky'?'deep and warming as the air cools.':'cold, citrusy and sparkling.');
+    var why3='To finish, '+(dess.f==='sweet'?'honey and filo':'something cool and fresh')+' as the lanterns come on.';
+    last='Pairing: '+main.n+' + '+drink.n+' + '+dess.n;
+    wrap.innerHTML=bar()+'<p class="eyebrow">Your sunset pairing</p><div class="result">'+
+     [['Plate',main,why1],['Drink',drink,why2],['Dessert',dess,why3]].map(function(r){return '<div class="rc"><div class="rimg">'+img(r[1].ph,r[1].n)+'</div><div class="rb2"><small>'+r[0]+'</small><h4>'+r[1].n+'</h4><p class="why">'+r[2]+'</p><p style="margin:10px 0 0;font-weight:700;color:var(--acc)">€'+r[1].p+'</p></div></div>'}).join('')+
+     '</div><div class="row" style="margin-top:18px"><button class="btn btn-gold" id="qAddN" type="button">Add to my reservation note</button><button class="btn btn-ghost" id="qRetake" type="button">Retake</button></div>';
+    $('#qAddN').addEventListener('click',function(){var n=$('#resNote');n.value=(n.value?n.value+'\n':'')+last;toast('Added to your reservation note')});
+    $('#qRetake').addEventListener('click',function(){ans={};i=0;show()});
+  }
+  show();
+})();
+
+/* ============ RESERVATION + TABLE SELECTOR ============ */
+(function(){
+  var TYPES={window:{l:'Caldera edge',c:'#E9B949',v:'Front row on the caldera wall, facing the sunset'},patio:{l:'Terrace',c:'#4F9AD6',v:'Open-air on the whitewashed terrace'},booth:{l:'Cave booth',c:'#C4623E',v:'Built-in booth in a whitewashed cave alcove'},lounge:{l:'Kanava lounge',c:'#E8A0A8',v:'Low sofas in the vaulted lounge, a former wine cave'},cabana:{l:'Windmill deck',c:'#9B6FD0',v:'Private upper deck with its own host, view to the windmills'}};
+  var TB=[
+   {id:'E1',t:'window',x:95,y:80,s:2},{id:'E2',t:'window',x:95,y:170,s:2},{id:'E3',t:'window',x:95,y:260,s:4},{id:'E4',t:'window',x:95,y:350,s:2},{id:'E5',t:'window',x:95,y:440,s:4},
+   {id:'T1',t:'patio',x:210,y:110,s:4},{id:'T2',t:'patio',x:210,y:230,s:4},{id:'T3',t:'patio',x:210,y:350,s:6},{id:'T4',t:'patio',x:325,y:225,s:2},{id:'T5',t:'patio',x:325,y:350,s:4},
+   {id:'C1',t:'booth',x:735,y:130,s:4},{id:'C2',t:'booth',x:735,y:230,s:4},{id:'C3',t:'booth',x:735,y:330,s:6},
+   {id:'K1',t:'lounge',x:480,y:200,s:6},{id:'K2',t:'lounge',x:480,y:305,s:8},
+   {id:'W1',t:'cabana',x:390,y:82,s:10},{id:'W2',t:'cabana',x:560,y:430,s:12}
+  ];
+  var SL=[[12*60+30,''],[13*60+30,''],[15*60,''],[r15(SS-45),'Golden hour',1],[r15(SS-30),'Golden hour',1],[r15(SS-15),'Sunset',1],[r15(SS+60),''],[20*60+30,''],[21*60+30,''],[22*60+30,'']];
+  SL.sort(function(a,b){return a[0]-b[0]});
+  var SLOTS=[],seen={};SL.forEach(function(s){var c=clock(s[0]);if(!seen[c]){seen[c]=1;SLOTS.push([c,s[1],s[2]||0])}});
+  var GOLD={};SLOTS.forEach(function(s){if(s[2])GOLD[s[0]]=1});
+  var st={date:'',slot:clock(r15(SS-30)),guests:2,table:null,filter:'all',zoom:1};
+  var plan=$('#plan'),tip=$('#tip'),box=$('#planbox');
+  var d=new Date(),pad=function(n){return n<10?'0'+n:n};
+  var todayS=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  var di=$('#resDate');di.min=todayS;di.value=todayS;st.date=todayS;
+  di.addEventListener('change',function(){if(di.value){st.date=di.value;st.table=null;draw()}});
+  var sl=$('#slots');
+  SLOTS.forEach(function(s){var b=document.createElement('button');b.type='button';b.className='slot'+(s[2]?' g':'');b.setAttribute('aria-pressed',s[0]===st.slot);b.innerHTML=s[0]+(s[1]?'<small>'+s[1]+'</small>':'');b.addEventListener('click',function(){st.slot=s[0];st.table=null;$$('.slot',sl).forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw()});sl.appendChild(b)});
+  function gset(n){st.guests=clamp(n,1,12);$('#gVal').textContent=st.guests+(st.guests>1?' guests':' guest');if(st.table&&tableOf(st.table).s<st.guests)st.table=null;draw()}
+  $('#gMinus').addEventListener('click',function(){gset(st.guests-1)});
+  $('#gPlus').addEventListener('click',function(){gset(st.guests+1)});
+  var lg=$('#legend');
+  function lchip(k,l,c){var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed',k==='all');b.dataset.k=k;b.innerHTML=(c?'<i style="background:'+c+'"></i>':'')+l;b.addEventListener('click',function(){st.filter=k;$$('.chip',lg).forEach(function(x){x.setAttribute('aria-pressed',x===b)});draw()});lg.appendChild(b)}
+  lchip('all','All');Object.keys(TYPES).forEach(function(k){lchip(k,TYPES[k].l,TYPES[k].c)});
+  function tableOf(id){return TB.filter(function(t){return t.id===id})[0]}
+  function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+  function golden(){return !!GOLD[st.slot]}
+  function booked(){
+    var s=hash(st.date+'|'+st.slot)||1,set={},g=golden(),n=g?8:5;
+    for(var i=0;i<n;i++){s=(Math.imul(s,1664525)+1013904223)>>>0;set[TB[s%TB.length].id]=1}
+    if(g){set.E1=1;set.E2=1}
+    return set;
+  }
+  var F='font-family="DM Sans,sans-serif"';
+  var DECOR='<defs><pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#1b1a2e"/><path d="M0 20h40M20 0v40" stroke="#2c3550" stroke-width="1"/></pattern><linearGradient id="west" x1="0" x2="1"><stop offset="0" stop-color="#ff9a3c" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></linearGradient></defs>'+
+   '<rect x="0" y="0" width="800" height="520" rx="14" fill="#0f1a33"/><rect x="42" y="14" width="744" height="492" rx="8" fill="url(#tile)"/><rect x="42" y="14" width="200" height="492" fill="url(#west)"/>'+
+   '<rect x="20" y="14" width="22" height="492" rx="6" fill="#e9e3d9" opacity=".85"/>';
+  DECOR+='<text transform="translate(12 260) rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="3" fill="#ffb86b" '+F+'>WEST: CALDERA AND SUNSET</text>'+
+   '<text x="210" y="40" text-anchor="middle" font-size="10" letter-spacing="2" fill="#9cc7ee" '+F+'>TERRACE</text><text x="480" y="150" text-anchor="middle" font-size="10" letter-spacing="2" fill="#f3c0c8" '+F+'>KANAVA LOUNGE</text><text x="560" y="398" text-anchor="middle" font-size="10" letter-spacing="2" fill="#ddd" '+F+'>WINDMILL DECK</text><text x="735" y="76" text-anchor="middle" font-size="10" letter-spacing="2" fill="#f0b090" '+F+'>CAVE BOOTHS</text><rect x="470" y="22" width="200" height="40" rx="12" fill="#3a2a40" stroke="#f6dfa0" stroke-width="1.5"/><text x="570" y="47" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="3" fill="#f6dfa0" '+F+'>BAR</text>';
+  DECOR+='<rect x="650" y="412" width="124" height="82" rx="14" fill="#1f1d3a" stroke="#c59cff" stroke-width="1.5" stroke-dasharray="5 4"/><text x="712" y="446" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="2" fill="#d8bcff" '+F+'>ACOUSTIC</text><text x="712" y="464" text-anchor="middle" font-size="10" fill="#d8bcff" '+F+'>corner</text>'+
+   '<rect x="330" y="478" width="140" height="30" rx="8" fill="#22283e" stroke="#f6dfa0" stroke-width="1.5"/><text x="400" y="498" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="2" fill="#f6dfa0" '+F+'>ENTRANCE / STAIRS</text>';
+  function shape(t){
+    var c=TYPES[t.t].c,o='';
+    if(t.t==='window'||t.t==='patio'){
+      var r=t.s<=2?16:t.s<=4?21:26,n=Math.min(t.s,8);
+      for(var i=0;i<n;i++){var a=i/n*6.283;o+='<circle cx="'+(Math.cos(a)*(r+9)).toFixed(1)+'" cy="'+(Math.sin(a)*(r+9)).toFixed(1)+'" r="5.5" fill="#cfc4d8" opacity=".75"/>'}
+      o+='<circle class="sh" r="'+r+'" fill="'+c+'" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><circle class="ring" r="'+(r+16)+'" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 4" opacity="0"/>';
+    }else if(t.t==='booth'){
+      o+='<path d="M-6 38V-24a20 20 0 0 1 14 0V38z" fill="#e9e3d9" opacity=".5"/><rect class="sh" x="-38" y="-32" width="76" height="64" rx="8" fill="'+c+'" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><rect x="-30" y="-22" width="44" height="44" rx="5" fill="#fff" opacity=".75"/><rect class="ring" x="-46" y="-42" width="92" height="84" rx="12" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 4" opacity="0"/>';
+    }else if(t.t==='lounge'){
+      var w=t.s>6?96:80;
+      o+='<rect x="'+(-w/2)+'" y="-40" width="'+w+'" height="16" rx="8" fill="#b36a76"/><rect class="sh" x="'+(-w/2)+'" y="-26" width="'+w+'" height="58" rx="12" fill="'+c+'" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><rect x="-22" y="-8" width="44" height="22" rx="6" fill="#fff" opacity=".8"/><rect class="ring" x="'+(-w/2-8)+'" y="-48" width="'+(w+16)+'" height="88" rx="16" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 4" opacity="0"/>';
+    }else{
+      o+='<rect class="sh" x="-60" y="-42" width="120" height="84" rx="10" fill="'+c+'" fill-opacity=".35" stroke="'+c+'" stroke-width="2" stroke-dasharray="7 5"/><rect x="-22" y="-14" width="44" height="28" rx="14" fill="#f3e9ff" opacity=".9"/><g fill="'+c+'"><circle cx="-60" cy="-42" r="5"/><circle cx="60" cy="-42" r="5"/><circle cx="-60" cy="42" r="5"/><circle cx="60" cy="42" r="5"/></g><rect class="ring" x="-68" y="-50" width="136" height="100" rx="14" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 4" opacity="0"/>';
+    }
+    return o;
+  }
+  function draw(){
+    var bk=booked(),html=DECOR;
+    TB.forEach(function(t){
+      var isB=!!bk[t.id],fit=t.s>=st.guests,fl=st.filter==='all'||st.filter===t.t,ok=!isB&&fit&&fl;
+      var cls='t'+(t.id===st.table?' sel':'')+(ok?'':' off');
+      var op=isB?.32:(!fit?.28:(!fl?.2:1));
+      html+='<g class="'+cls+'" data-id="'+t.id+'" transform="translate('+t.x+' '+t.y+')" opacity="'+op+'" tabindex="'+(ok?0:-1)+'" role="button" aria-disabled="'+(!ok)+'" aria-pressed="'+(t.id===st.table)+'" aria-label="Table '+t.id+', '+TYPES[t.t].l+', seats '+t.s+(isB?', booked':!fit?', too small for your group':'')+'">'+
+        (isB?shape(t).replace(new RegExp(TYPES[t.t].c,'g'),'#6b6577'):shape(t))+
+        '<text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="'+(t.t==='window'?'#2a1708':'#1a0f22')+'" '+F+' pointer-events="none">'+t.id+'</text>'+
+        '<text y="'+(t.t==='cabana'?24:t.t==='booth'||t.t==='lounge'?20:16)+'" text-anchor="middle" font-size="9" fill="#1a0f22" '+F+' pointer-events="none" opacity=".8">'+t.s+' seats</text></g>';
+    });
+    plan.innerHTML=html;
+    sum();
+  }
+  function pickT(id){
+    var t=tableOf(id),bk=booked();
+    if(bk[id]){toast('Table '+id+' is already booked for this slot');return}
+    if(t.s<st.guests){toast('Table '+id+' seats '+t.s+', your group is '+st.guests);return}
+    st.table=(st.table===id?null:id);draw();
+  }
+  function showTip(g){
+    var t=tableOf(g.dataset.id),bk=booked(),r=g.getBoundingClientRect(),b=box.getBoundingClientRect();
+    var st2=bk[t.id]?'Booked for this slot':t.s<st.guests?'Too small for '+st.guests+' guests':(t.t==='window'&&golden()?'Front row for the sunset':'Available');
+    tip.innerHTML='<b>Table '+t.id+'</b>'+TYPES[t.t].l+', seats '+t.s+'<br>'+TYPES[t.t].v+'<br><i style="color:#ffb86b;font-style:normal">'+st2+'</i>';
+    var x=r.left-b.left+r.width/2-100,y=r.top-b.top-tip.offsetHeight-8;
+    if(y<4)y=r.bottom-b.top+8;
+    tip.style.left=clamp(x,6,b.width-216)+'px';tip.style.top=y+'px';tip.classList.add('on');
+  }
+  function hideTip(){tip.classList.remove('on')}
+  plan.addEventListener('click',function(e){var g=e.target.closest('.t');if(g){showTip(g);pickT(g.dataset.id)}});
+  plan.addEventListener('mouseover',function(e){var g=e.target.closest('.t');if(g)showTip(g)});
+  plan.addEventListener('mouseout',function(e){if(e.target.closest('.t'))hideTip()});
+  plan.addEventListener('focusin',function(e){var g=e.target.closest&&e.target.closest('.t');if(g)showTip(g)});
+  plan.addEventListener('focusout',hideTip);
+  plan.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){var g=e.target.closest('.t');if(g){e.preventDefault();pickT(g.dataset.id);var n=$('.t[data-id="'+g.dataset.id+'"]',plan);if(n)n.focus()}}});
+  document.addEventListener('click',function(e){if(!e.target.closest('#planbox'))hideTip()});
+  function zoom(z){st.zoom=clamp(z,1,2.6);plan.style.width=(st.zoom*100)+'%'}
+  $('#zIn').addEventListener('click',function(){zoom(st.zoom+.5)});
+  $('#zOut').addEventListener('click',function(){zoom(st.zoom-.5)});
+  function whenTxt(){var p=st.date.split('-'),dt=new Date(+p[0],+p[1]-1,+p[2]);return dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+st.slot}
+  function sum(){
+    $('#sWhen').textContent=whenTxt()+(golden()?' (golden hour)':'');
+    $('#sGuests').textContent=st.guests;
+    $('#sTable').textContent=st.table?('Table '+st.table+', '+TYPES[tableOf(st.table).t].l+', seats '+tableOf(st.table).s):'Not chosen yet';
+  }
+  $('#resForm').addEventListener('submit',function(e){
+    e.preventDefault();var m=$('#resMsg');m.textContent='';
+    if(!$('#resName').value.trim()){m.textContent='Please add your name.';$('#resName').focus();return}
+    if($('#resPhone').value.replace(/[^0-9]/g,'').length<8){m.textContent='Please add a mobile number with country code.';$('#resPhone').focus();return}
+    if(!st.table){m.textContent='Please tap a table on the plan first.';return}
+    $('#doneRef').textContent='LK-'+(1000+Math.floor(Math.random()*9000));
+    $('#doneTxt').textContent=$('#resName').value.trim()+', table '+st.table+' is held for '+st.guests+' on '+whenTxt()+'.';
+    $('#sumWrap').hidden=true;$('#resDone').hidden=false;$('#resDone').focus();
+  });
+  $('#again').addEventListener('click',function(){$('#resDone').hidden=true;$('#sumWrap').hidden=false;st.table=null;draw();$('#reserve').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+  draw();
+})();
+
+/* ============ 360 TOUR (Pannellum, real equirectangular panoramas) ============ */
+(function(){
+  var SC=[
+   {id:'terrace',name:'Arched terrace',file:'img/pano-1.jpg',yaw:-150,hot:[
+     {p:-4,y:-25,t:'Through the arches',d:'The shaded lunch terrace under brick arches and olive trees, cool even in August.'},
+     {p:-14,y:-150,t:'Lunch tables',d:'Tables for two to six in the shade. Book 12:00 to 16:00 for a long, slow lunch.'},
+     {p:-6,y:45,t:'The wood-fired oven',d:'Where the lamb kleftiko bakes for five hours in parchment.'}]},
+   {id:'water',name:'Jetty at sunset',file:'img/pano-2.jpg',yaw:30,hot:[
+     {p:2,y:36,t:'The sun going down',d:'Private dinners can be set on a jetty in the bay below the cliff, with the sunset straight ahead.'},
+     {p:-30,y:0,t:'A table on the water',d:'Up to 10 guests, candles and a dedicated waiter. Ask our events team.'},
+     {p:0,y:-150,t:'The other way: the cliff',d:'Look back to see the cliff and the village above the water.'}]},
+   {id:'lounge',name:'Upper lounge',file:'img/pano-3.jpg',yaw:0,hot:[
+     {p:-2,y:0,t:'Floor-to-ceiling windows',d:'When the wind is up, watch the sunset from the deep armchairs behind glass.'},
+     {p:-22,y:-18,t:'Armchairs for two',d:'Low armchairs for an aperitif or a nightcap after dinner.'},
+     {p:-12,y:-155,t:'Group sofas',d:'Sofas for birthdays and get-togethers. Plan one with the estimator below.'}]}
+  ];
+  var el=$('#pano'),scn=$('#scn'),info=$('#hotinfo'),pois=$('#pois'),viewer=null,cur=SC[0];
+  function hasGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}}
+  function showHot(h,i){
+    info.innerHTML='<b>'+h.t+'</b><br><span class="muted">'+h.d+'</span>';
+    $$('.chip',pois).forEach(function(x,j){x.setAttribute('aria-pressed',j===i)});
+    $$('.hs',el).forEach(function(x){x.classList.toggle('act',x.getAttribute('data-i')===String(i))});
+  }
+  function hotSpots(s){return s.hot.map(function(h,i){return {pitch:h.p,yaw:h.y,cssClass:'hs',createTooltipFunc:function(div){div.setAttribute('data-i',i);div.setAttribute('title',h.t)},clickHandlerFunc:function(){showHot(h,i)}}})}
+  function renderPois(){
+    pois.innerHTML='';
+    cur.hot.forEach(function(h,i){var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed','false');b.textContent=h.t;b.addEventListener('click',function(){showHot(h,i);if(viewer)viewer.lookAt(h.p,h.y,viewer.getHfov(),reduce?false:900)});pois.appendChild(b)});
+  }
+  function init(){
+    if(viewer)return;
+    if(!hasGL()||!window.pannellum){
+      el.innerHTML='<div class="nogl"><img src="img/v4-terrace-sunset.jpg" alt="The terrace above the caldera at sunset" loading="lazy" decoding="async"><p>Your browser cannot show the 360° view, so here is the terrace instead.</p></div>';return;
+    }
+    var scenes={};
+    SC.forEach(function(s){scenes[s.id]={type:'equirectangular',panorama:s.file,yaw:s.yaw,hfov:105,autoRotate:reduce?0:-2,hotSpots:hotSpots(s)}});
+    viewer=pannellum.viewer('pano',{default:{firstScene:SC[0].id,autoLoad:true,sceneFadeDuration:reduce?0:900,showControls:true,compass:false,mouseZoom:false},scenes:scenes});
+    viewer.on('error',function(){el.insertAdjacentHTML('beforeend','<div class="nogl"><img src="img/v4-terrace-sunset.jpg" alt="" loading="lazy"><p>The 360° view could not load, so here is the terrace instead.</p></div>')});
+  }
+  SC.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.textContent=s.name;
+    b.addEventListener('click',function(){cur=s;$$('.chip',scn).forEach(function(x){x.setAttribute('aria-selected',x===b)});info.innerHTML='<b>'+s.name+'</b><br><span class="muted">Drag to look around, then tap a glowing dot.</span>';renderPois();if(viewer)viewer.loadScene(s.id);else init()});
+    scn.appendChild(b)});
+  renderPois();
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();init()}},{rootMargin:'400px 0px'});io.observe(el)}else init();
+})();
+
+/* ============ EVENT ESTIMATOR ============ */
+(function(){
+  var EV=['Proposal','Birthday','Wedding rehearsal dinner','Company dinner','Friends get-together'];
+  var TIERS=[{k:'meze',n:'Meze table',p:65,d:'Sharing meze, one main from the grill, dessert'},{k:'aegean',n:'Aegean',p:95,d:'Meze, fish and lamb, sides, two desserts'},{k:'caldera',n:'Caldera tasting',p:140,d:'Seven-course tasting, welcome spritz, petits fours'}];
+  var ADD=[{k:'music',n:'Acoustic duo',p:650},{k:'flowers',n:'Flowers and table styling',p:480},{k:'cake',n:'Celebration cake',p:90},{k:'buy',n:'Whole terrace at sunset',p:3500},{k:'photo',n:'Photographer (2 hours)',p:550}];
+  var st={ev:EV[0],g:24,tier:'aegean',add:{}};
+  var evw=$('#evType');
+  EV.forEach(function(e,i){var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed',i===0);b.textContent=e;b.addEventListener('click',function(){st.ev=e;$$('.chip',evw).forEach(function(x){x.setAttribute('aria-pressed',x===b)});calc()});evw.appendChild(b)});
+  $('#tiers').innerHTML=TIERS.map(function(t){return '<label class="tier"><input type="radio" name="tier" value="'+t.k+'"'+(t.k==='aegean'?' checked':'')+'><div><b>'+t.n+'</b><span class="pp">€'+t.p+' <small style="font-weight:400">per guest</small></span><span>'+t.d+'</span></div></label>'}).join('');
+  $('#adds').innerHTML=ADD.map(function(a){return '<label class="add"><input type="checkbox" value="'+a.k+'"><span>'+a.n+'</span><em>'+fmt(a.p)+'</em></label>'}).join('');
+  $$('input[name=tier]').forEach(function(i){i.addEventListener('change',function(){st.tier=i.value;calc()})});
+  $$('#adds input').forEach(function(i){i.addEventListener('change',function(){st.add[i.value]=i.checked;calc()})});
+  var gr=$('#gRange');gr.addEventListener('input',function(){st.g=+gr.value;$('#gcount').textContent=st.g;calc()});
+  var shown={},tw={};
+  function tween(id,to){
+    var el=$('#'+id);
+    if(reduce){el.textContent=fmt(to);shown[id]=to;return}
+    cancelAnimationFrame(tw[id]);var from=shown[id]||0,t0=performance.now(),dur=520;
+    (function f(t){var k=clamp((t-t0)/dur,0,1),e=1-Math.pow(1-k,3),v=from+(to-from)*e;el.textContent=fmt(v);shown[id]=v;if(k<1)tw[id]=requestAnimationFrame(f);else{shown[id]=to;el.textContent=fmt(to)}})(t0);
+  }
+  function calc(){
+    var tier=TIERS.filter(function(t){return t.k===st.tier})[0],menu=tier.p*st.g,add=0;
+    ADD.forEach(function(a){if(st.add[a.k])add+=a.p});
+    var sub=menu+add,vat=sub*.13,tot=sub+vat;
+    tween('qTot',tot);tween('qMenu',menu);tween('qAdd',add);tween('qSub',sub);tween('qGst',vat);tween('qPer',tot/st.g);
+    $('#qHead').textContent=st.ev+' for '+st.g+' guests, '+tier.n+' menu';
+    $('#qMsg').textContent='Estimate before drinks. Our events team confirms the final menu and price.';
+  }
+  $('#qWa').addEventListener('click',function(){
+    var ref='LKE-'+(1000+Math.floor(Math.random()*9000));
+    $('#qMsg').textContent='Quote '+ref+' saved. Our events team will reply within one working day.';
+    toast('Quote '+ref+' saved');
+  });
+  calc();
+})();
+
+/* ============ LYKOFOS PASS ============ */
+(function(){
+  var KEY='lykofos_pass',n=parseInt(store(KEY)||'0',10)||0;
+  var sw=$('#stamps');
+  var SUN='<svg viewBox="0 0 40 40"><path d="M6 24a14 14 0 0 1 28 0z" fill="#f6dfa0"/><g fill="#8cc2ec"><rect x="5" y="27" width="30" height="2.4" rx="1.2"/><rect x="10" y="32" width="20" height="2.2" rx="1.1"/></g><g stroke="#f6dfa0" stroke-width="2.2" stroke-linecap="round"><path d="M20 3v4M7 9l3 3M33 9l-3 3"/></g></svg>';
+  for(var i=0;i<8;i++){var d=document.createElement('div');d.className='stamp';d.innerHTML=SUN+'<i>'+(i+1)+'</i>';sw.appendChild(d)}
+  var RW=[[5,'Dessert on us','Unlocked at 5 visits'],[8,'Sunset dinner for two','Unlocked at 8 visits']];
+  function render(pop){
+    $$('.stamp',sw).forEach(function(s,i){s.classList.toggle('on',i<n);s.classList.toggle('gift',i===4||i===7);s.classList.remove('pop');if(pop&&i===n-1){void s.offsetWidth;s.classList.add('pop')}});
+    $('#passCt').textContent=n+' of 8';
+    $('#rewards').innerHTML=RW.map(function(r){var got=n>=r[0];return '<div class="rw'+(got?' got':'')+'"><span class="lk">'+(got?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f6dfa0" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>')+'</span><div><b>'+r[1]+'</b><div class="sub">'+(got?'Unlocked. Show this pass at the table.':r[2])+'</div></div></div>'}).join('');
+  }
+  $('#checkin').addEventListener('click',function(){
+    var m=$('#passMsg'),ph=$('#pPhone').value.replace(/[^0-9]/g,'');
+    if(ph.length<8){m.textContent='Add your mobile number to save the pass to your profile.';$('#pPhone').focus();return}
+    if(n>=8){m.textContent='Card complete. Enjoy your dinner, then start a new card.';return}
+    n++;store(KEY,String(n));render(true);
+    m.textContent=n===5?'Five stamps: dessert is on us tonight.':n===8?'Eight stamps: your sunset dinner for two is unlocked.':'Stamp '+n+' collected. See you at golden hour.';
+  });
+  $('#passReset').addEventListener('click',function(){n=0;store(KEY,'0');render(false);$('#passMsg').textContent='Card cleared.'});
+  render(false);
+})();
+
+/* ============ SPIN THE WHEEL ============ */
+(function(){
+  var SEG=[
+   {l:['10% off'],c:'LYKO10',m:'10% off your bill',col:'#D9A84E',tc:'#2a1708'},
+   {l:['Free','spritz'],c:'LYKOSPRITZ',m:'A welcome spritz or zero-proof cooler',col:'#1f5fa8',tc:'#fff3e2'},
+   {l:['Free','baklava'],c:'LYKOSWEET',m:'Baklava on us',col:'#F6DFA0',tc:'#2a1708'},
+   {l:['Try','again'],c:'',m:'So close. Spin once more!',col:'#22284a',tc:'#f6dfa0'},
+   {l:['15% off','lunch'],c:'LYKOLUNCH',m:'15% off lunch (12:00 to 16:00)',col:'#D9A84E',tc:'#2a1708'},
+   {l:['Free','meze'],c:'LYKOMEZE',m:'A meze plate on the house',col:'#c4622a',tc:'#fff3e2'},
+   {l:['5% off'],c:'LYKO5',m:'5% off your bill',col:'#F6DFA0',tc:'#2a1708'},
+   {l:['Try','again'],c:'',m:'So close. Spin once more!',col:'#22284a',tc:'#f6dfa0'}
+  ];
+  var wheel=$('#wheel'),rot=0,spinning=false,html='';
+  function pt(a,r){var t=(a-90)*Math.PI/180;return (150+r*Math.cos(t)).toFixed(2)+' '+(150+r*Math.sin(t)).toFixed(2)}
+  SEG.forEach(function(s,i){
+    var a0=i*45-22.5,a1=i*45+22.5;
+    html+='<path d="M150 150L'+pt(a0,140)+'A140 140 0 0 1 '+pt(a1,140)+'Z" fill="'+s.col+'" stroke="#1a0f22" stroke-width="2"/>';
+    html+='<g transform="rotate('+(i*45)+' 150 150)" fill="'+s.tc+'" font-family="DM Sans,sans-serif" font-weight="700" font-size="11" text-anchor="middle">'+s.l.map(function(t,j){return '<text x="150" y="'+(52+j*13)+'">'+t+'</text>'}).join('')+'</g>';
+  });
+  html+='<circle cx="150" cy="150" r="143" fill="none" stroke="#f6dfa0" stroke-width="5"/>';
+  wheel.innerHTML=html;
+  var modal=$('#wModal'),box=$('#wBox'),opener=null;
+  function open(){
+    if(modal.classList.contains('on'))return;
+    opener=document.activeElement;modal.classList.add('on');sstore('lykofos_wheel','1');$('#spinBtn').focus({preventScroll:true});
+  }
+  function close(){modal.classList.remove('on');if(opener&&opener.focus)opener.focus({preventScroll:true})}
+  $('#wClose').addEventListener('click',close);
+  modal.addEventListener('mousedown',function(e){if(e.target===modal)close()});
+  document.addEventListener('keydown',function(e){
+    if(!modal.classList.contains('on'))return;
+    if(e.key==='Escape'){e.preventDefault();close();return}
+    if(e.key==='Tab'){
+      var f=$$('button:not([disabled]),[href],input,[tabindex]:not([tabindex="-1"])',box).filter(function(x){return x.offsetParent!==null});
+      if(!f.length)return;var a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+      else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+    }
+  });
+  $('#spinFab').addEventListener('click',open);
+  $('#spinBtn').addEventListener('click',function(){
+    if(spinning)return;spinning=true;$('#spinBtn').disabled=true;
+    var idx=Math.floor(Math.random()*SEG.length),off=(Math.random()-.5)*30;
+    var base=rot-(rot%360);
+    rot=base+360*5+(360-idx*45)+off;
+    wheel.style.transform='rotate('+rot+'deg)';
+    $('#wRes').innerHTML='<p class="sub" style="margin:14px 0 0">Spinning...</p>';
+    setTimeout(function(){
+      spinning=false;var s=SEG[idx],res=$('#wRes');
+      if(s.c){
+        res.innerHTML='<p style="margin:14px 0 4px;font-family:var(--serif);font-size:1.35rem;color:#f6dfa0">'+s.m+'</p><span class="code">'+s.c+'</span><p class="sub" style="margin:10px 0 12px">Add the code to your booking or show it at the table. One per table, within 30 days.</p><button class="btn btn-gold" id="wUse" type="button">Reserve with this offer</button>';
+        $('#wUse').addEventListener('click',function(){var n=$('#resNote');n.value=(n.value?n.value+'\n':'')+'Offer code: '+s.c+' ('+s.m+')';close();$('#reserve').scrollIntoView({behavior:reduce?'auto':'smooth'});toast('Offer added to your reservation note')});
+        $('#wUse').focus();
+      }else{
+        res.innerHTML='<p style="margin:14px 0 4px;font-family:var(--serif);font-size:1.3rem;color:#f6dfa0">'+s.m+'</p>';$('#spinBtn').disabled=false;$('#spinBtn').textContent='Spin again';
+      }
+    },reduce?900:4800);
+  });
+  var fired=!!sstore('lykofos_wheel');
+  function auto(){if(fired)return;fired=true;open()}
+  if(!fired){
+    setTimeout(auto,9000);
+    addEventListener('scroll',function s(){if(fired){removeEventListener('scroll',s);return}if(scrollY/maxS>.45){removeEventListener('scroll',s);auto()}},{passive:true});
+  }
+})();
+
+layout();
+})();
+</script>
+</body>
+</html>
