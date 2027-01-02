@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>KalaSetu Product Requirements</title>
+<style>
+:root{--cream:#F6EFE4;--deep:#EDE0CB;--paper:#FFFBF4;--maroon:#5A1E12;--terra:#B5482A;--forest:#1F6B4A;--ink:#2B1710;--muted:#6A5446;--line:#E0CFB6;--amber:#FFF0C7}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font:16px/1.6 'Segoe UI',system-ui,sans-serif;padding-bottom:84px}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;color:var(--maroon);line-height:1.2}
+header{background:var(--maroon);padding:36px 20px 30px}
+header h1{color:#fff;font-size:32px}header p{color:#F3DFCB;margin-top:10px;max-width:58ch}
+.w{max-width:760px;margin:auto}main{padding:0 16px}
+section{padding-top:38px}h2{font-size:25px;margin-bottom:8px}h3{font-size:18px;margin:18px 0 6px}
+p{margin-bottom:12px;max-width:66ch}ul,ol{padding-left:22px;margin-bottom:12px}li{margin:6px 0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card>:last-child{margin-bottom:0}.card h3{margin-top:0}
+.toc{columns:2;list-style:none;padding:0;margin:0}.toc a{display:block;padding:9px 0;color:var(--terra);font-weight:600;text-decoration:none}.toc li{margin:0;break-inside:avoid}
+.grid{display:grid;gap:12px}@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}.grid .card{margin:0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:sticky;top:0;background:var(--cream);padding:10px 0;z-index:2}
+#roles{display:flex;flex-wrap:wrap;position:static}#roles button{padding:0 14px}
+.tabs button{min-height:46px;border:1.5px solid var(--line);background:var(--paper);border-radius:10px;font:600 15px 'Segoe UI',system-ui,sans-serif;color:var(--maroon);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.rq{display:grid;grid-template-columns:42px 1fr;gap:8px;padding:11px 0;border-top:1px solid var(--line)}
+.rq i{font:600 14px/1.8 'Segoe UI',system-ui,sans-serif;color:var(--forest)}
+details{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+summary{padding:13px 16px;font-weight:600;cursor:pointer;color:var(--maroon)}details div{padding:0 16px 14px}
+label.f{display:block;font-weight:600;margin-bottom:12px}
+label.f :is(input,select,textarea){display:block;width:100%;margin-top:4px;padding:11px;border:1px solid #A88F6F;border-radius:9px;background:#fff;font:16px/1.4 'Segoe UI',system-ui,sans-serif;color:var(--ink)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px 4px;border-top:1px solid var(--line);vertical-align:top}
+.n td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.tot td{font-weight:700;color:var(--forest)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--terra);background:var(--terra);color:#fff;font:600 16px/1.2 'Segoe UI',system-ui,sans-serif;text-decoration:none;cursor:pointer;width:100%}
+.btn.alt{background:transparent;color:var(--maroon);border-color:var(--maroon)}
+nav.b{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);display:flex;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav.b a{flex:1;text-align:center;padding:17px 2px;color:var(--maroon);font-weight:600;font-size:15px;text-decoration:none}
+:focus-visible{outline:3px solid #1B5FB3;outline-offset:2px}
+footer{padding:34px 16px;color:var(--muted);font-size:14px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{nav.b,#ask{display:none}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>KalaSetu product requirements</h1>
+<p>KalaSetu is an online marketplace where Indian artists sell original artwork to buyers across India. KalaSetu handles the payment, the shipping and any dispute, so neither side has to trust a stranger.</p></div></header>
+<main class="w" id="doc">
+<section><div class="card"><h3>Contents</h3><ul class="toc">
+<li><a href="#why">Why it exists</a></li><li><a href="#who">Who uses it</a></li><li><a href="#feat">Features</a></li><li><a href="#order">Order flow</a></li><li><a href="#money">Money and payouts</a></li><li><a href="#returns">Returns</a></li><li><a href="#rules">Business rules</a></li><li><a href="#admin">Admin roles</a></li><li><a href="#nfr">System requirements</a></li><li><a href="#scope">Scope and status</a></li><li><a href="#open">Open decisions</a></li><li><a href="#ask">Ask a question</a></li></ul></div></section>
+
+<section id="why"><h2>Why it exists</h2>
+<p>Independent Indian artists have no national marketplace built only for original art.</p>
+<ul><li>Artists sell through informal channels such as social media messages.</li><li>Galleries charge high commissions.</li><li>Buyers have no payment protection and no proper way to settle a dispute.</li></ul>
+<p>KalaSetu sits in the middle of every sale. It holds the buyer's money until the artwork is delivered, collects and ships the piece, and then pays the artist.</p>
+<div class="card"><h3>Product goals</h3><ul><li>Give independent artists a fair way to earn.</li><li>Protect buyers from payment and delivery problems.</li><li>Keep every transaction on the platform.</li><li>Earn through a commission on each sale, with no listing fees.</li></ul></div></section>
+
+<section id="who"><h2>Who uses it</h2><div class="grid">
+<div class="card"><h3>Buyers</h3><p>People across India buying original art. They use the buyer app or the website.</p></div>
+<div class="card"><h3>Artists</h3><p>Verified Indian artists who list and sell their work. They use the artist app.</p></div>
+<div class="card"><h3>KalaSetu team</h3><p>Operations, support, sales and marketing staff. They use the web admin panel.</p></div>
+<div class="card"><h3>Visitors</h3><p>People who find KalaSetu online. They browse the website or join the waitlist.</p></div></div></section>
+
+<section id="feat"><h2>Features</h2><p>The product has four parts that share one backend and one set of data. Choose a part to see its requirements.</p>
+<div class="tabs" role="tablist" id="tabs" aria-label="Product part"></div><div class="card" role="tabpanel" id="panel"></div></section>
+
+<section id="order"><h2>Order flow</h2><p>Every order moves through seven steps. Tap a step to see what happens.</p><div id="steps"></div>
+<p>An order can also be cancelled, or paused by a damage claim. Artists never ship to buyers themselves.</p></section>
+
+<section id="money"><h2>Money and payouts</h2><p>The buyer pays KalaSetu in full at checkout. The artist is paid after delivery and a hold period. Change the price to see how a sale splits.</p>
+<div class="card"><label class="f">Artist's price (₹)<input id="price" type="number" inputmode="numeric" min="0" step="1" value="10000"></label>
+<label class="f">Shipping<select id="ship"><option value="0">Included in the price</option><option value="450">Added at checkout, small artwork (₹450)</option><option value="600">Added at checkout, large artwork (₹600)</option></select></label>
+<table class="n" aria-live="polite"><tbody id="calc"></tbody></table></div>
+<h3>How the artist's money moves</h3>
+<ol><li><b>On hold:</b> from the order until 7 days after delivery.</li><li><b>Available:</b> the hold has ended and there is no open claim.</li><li><b>Requested:</b> the artist has asked for a payout.</li><li><b>Paid:</b> an admin has approved it and recorded the bank reference (UTR).</li></ol>
+<p>Earnings are frozen while a damage claim is open.</p></section>
+
+<section id="returns"><h2>Returns and damage</h2><p>Returns are accepted only when the artwork is damaged in shipping. Changing your mind or not liking the piece isn't a reason for return.</p>
+<ol><li>The buyer reports the damage within 48 hours of delivery, with photos.</li><li>The artist's earnings for that order are frozen.</li><li>The support team reviews the evidence.</li><li>If approved, KalaSetu arranges the return and refunds the buyer. If rejected, the order is completed.</li></ol></section>
+
+<section id="rules"><h2>Business rules</h2><div class="card"><ol>
+<li>Buyers and artists can't contact each other. Messages go through KalaSetu support.</li>
+<li>The artist sees only the buyer's first name and city. Buyers never see an artist's phone number or address.</li>
+<li>An artist can't upload artwork until all five verification checks pass.</li>
+<li>Every artwork is reviewed by the team before it goes live.</li>
+<li>Each artwork is a single original, so the quantity in an order is always one.</li>
+<li>Commission applies to the artwork price only, never to shipping or GST.</li>
+<li>Only the KalaSetu team updates delivery status. The artist only marks an order ready for pickup.</li>
+<li>Commission, GST, shipping fees, hold period and damage window are settings that an admin can change.</li></ol></div></section>
+
+<section id="admin"><h2>Admin roles</h2><p>Each team member sees only what their role allows. The backend enforces this as well as the menus.</p>
+<div class="tabs" role="tablist" id="roles" aria-label="Admin role"></div><div class="card" role="tabpanel" id="rpanel"></div></section>
+
+<section id="nfr"><h2>System requirements</h2><div class="card"><table><tbody>
+<tr><th>Login</th><td>Buyers and artists use a mobile number and OTP. Admins use email and password.</td></tr>
+<tr><th>Security</th><td>Role permissions are checked on the server. Payment secrets never reach the browser or the apps.</td></tr>
+<tr><th>Audit</th><td>Admin actions are logged with the person, the time and the values before and after.</td></tr>
+<tr><th>Payments</th><td>Razorpay, covering UPI, cards and net banking.</td></tr>
+<tr><th>Invoices</th><td>GST invoices and statements are generated as PDFs.</td></tr>
+<tr><th>Images</th><td>Four photos per artwork: front, detail, signature or back, and making-of. JPEG, PNG or WebP, at least 1200 px on the long side.</td></tr>
+<tr><th>Language</th><td>English first, built so that more languages can be added.</td></tr>
+<tr><th>Platforms</th><td>Android and iOS apps, plus a mobile-friendly website. The admin panel is web only.</td></tr>
+<tr><th>Technology</th><td>React Native (Expo) apps, Next.js website and admin panel, FastAPI backend, MongoDB database.</td></tr></tbody></table></div></section>
+
+<section id="scope"><h2>Scope and status</h2>
+<p>The buyer app, artist app, website, admin panel and backend are built. This status is from the 28 October 2026 build.</p>
+<details open><summary>Still to be connected</summary><div><ul><li>Real Razorpay payments. Checkout is simulated for now.</li><li>Real OTP messages by SMS.</li><li>Cloud storage for new photo uploads.</li><li>iPhone builds.</li></ul></div></details>
+<details><summary>Possible later</summary><div><ul><li>Custom artwork requests, managed by KalaSetu</li><li>Subscription plans</li><li>AI-based recommendations</li><li>Wider logistics support</li><li>More languages and voice input</li></ul></div></details></section>
+
+<section id="open"><h2>Open decisions</h2><p>These were still to be confirmed with the client as of October 2026.</p><ul>
+<li>Should GST be added on top of the artist's price, as it is now, or included in it?</li>
+<li>Is KalaSetu named as the marketplace seller on the buyer's invoice?</li>
+<li>Is 18% GST charged on the commission?</li>
+<li>Should a damaged artwork stay unlisted until someone relists it?</li></ul></section>
+
+<section id="ask"><h2>Ask a question</h2><p>Type a question. It opens in the AI app with a summary of this document included.</p>
+<div class="card"><label class="f">Your question<textarea id="q" rows="2" placeholder="When does the artist get paid?"></textarea></label>
+<div class="grid"><a class="btn" id="gpt" target="_blank" rel="noopener" href="https://chatgpt.com/">Ask ChatGPT</a><a class="btn alt" id="cla" target="_blank" rel="noopener" href="https://claude.ai/new">Ask Claude</a></div></div></section>
+</main>
+<footer>Prepared by Srish AI Coding Agent<br>For any queries, contact itsme@srish.site</footer>
+<nav class="b" aria-label="Main sections"><a href="#why">About</a><a href="#feat">Features</a><a href="#order">Orders</a><a href="#money">Money</a><a href="#ask">Ask</a></nav>
+<script>
+const F={Buyer:["B",[
+["Sign in","Mobile number and OTP. A new number creates an account."],
+["Discover","Search and filter artworks. Browse by Artists, Artworks, Top rated and Customer satisfaction."],
+["Artwork page","Photos, price, art form, medium, size, certificate and the story of how it was made."],
+["Artist page","The artist's profile, story and other works, with no contact details."],
+["Saved","Keep artworks to come back to."],
+["Cart and checkout","Add a delivery address and pay online."],
+["Order tracking","Follow each order through its seven steps."],
+["Damage report","Report shipping damage with photos."],
+["Ratings and reviews","Review a purchase."],
+["Account and support","Manage addresses, get help, and see purchases in My Shelf."]]],
+Artist:["A",[
+["Sign in","Mobile number and OTP."],
+["Verification","Five checks: ID, bank details, art sample, address and a video call."],
+["Home","Verification status, listings, rating, total earned and remaining payments."],
+["Upload artwork","Add photos, art form, style, medium, size, price and shipping choice. A calculator shows GST, the buyer's price and the artist's earnings."],
+["Gallery","See every artwork and its status: draft, under review, live, edit required, rejected or sold."],
+["Suggest a category","Propose a missing category for the team to approve."],
+["Orders","See pickup details, complete a packing checklist and mark the order ready for pickup."],
+["Earnings and payouts","Track balances, request a payout and see payout history."],
+["Story builder","Tell their story in four written chapters: Roots, Guru, Process and Signature piece."],
+["Profile, reviews and support","Edit the profile, read reviews and raise support tickets."]]],
+Admin:["D",[
+["Dashboard","Sales and activity at a glance."],
+["Artist verification","Review the five checks for each artist."],
+["Artwork review","Approve, reject or ask for edits. Mark artworks as featured or sponsored."],
+["Orders","Schedule pickups and update delivery status."],
+["Escrow and payouts","See held money, freeze it, and approve payouts with a bank reference."],
+["Claims and support","Decide damage claims, and assign and resolve tickets."],
+["Buyers and reviews","View buyers and moderate reviews."],
+["Content and marketing","Manage site content, categories and the waitlist."],
+["Settings","Change commission, GST, hold period, damage window and shipping fees."],
+["Roles and audit log","Manage admin users and see who changed what."]]],
+Website:["W",[
+["Landing page","Explain KalaSetu and collect waitlist sign-ups."],
+["Marketplace","Browse and filter artworks. A filtered view can be shared as a link."],
+["Artwork and artist pages","The same details as the buyer app, including the certificate."],
+["Buy online","Cart, address, OTP login and payment."],
+["Help centre","Search help, look up an order and contact support."],
+["Information pages","About, Contact, Community, privacy, terms and cookies."]]]};
+const R={"Super admin":["Everything","Settings, including commission and GST","Approve payouts","Manage admin users and roles","View the audit log"],
+Support:["Manage support tickets","Decide damage claims and freeze held money","View buyers, orders and artists","Moderate reviews"],
+Sales:["View the dashboard and analytics","View artists, artworks, orders and buyers","View and export the waitlist"],
+Marketing:["Manage content and categories","Feature and sponsor artworks","Manage and export the waitlist","Moderate reviews","View analytics"],
+Operations:["Verify and manage artists","Review and edit artworks","Manage orders and delivery status","Handle support tickets"]};
+const S=[["Placed","The buyer pays in full. KalaSetu holds the money."],["Awaiting pickup","The team schedules collection from the artist, who receives a pickup code."],["Ready for pickup","The artist packs the artwork, completes the packing checklist with photos and marks it ready."],["In transit","KalaSetu has collected the artwork and is shipping it."],["Out for delivery","The artwork is on its way to the buyer's address."],["Delivered","The 48-hour damage window and the 7-day hold on the artist's earnings both start."],["Completed","The damage window has closed and the sale is final. The artist is paid once the hold ends and a payout is approved."]];
+const $=i=>document.getElementById(i);
+function tabs(id,keys,show){let c=keys[0];const d=()=>{$(id).innerHTML=keys.map(k=>`<button role="tab" aria-selected="${k==c}" data-k="${k}">${k}</button>`).join("");show(c)};
+$(id).onclick=e=>{const k=e.target.dataset.k;if(k){c=k;d();$(id).querySelector("[aria-selected=true]").focus({preventScroll:true})}};d()}
+tabs("tabs",Object.keys(F),k=>$("panel").innerHTML=F[k][1].map((r,i)=>`<div class="rq"><i>${F[k][0]}${i+1}</i><span><b>${r[0]}</b><br>${r[1]}</span></div>`).join(""));
+tabs("roles",Object.keys(R),k=>$("rpanel").innerHTML="<ul>"+R[k].map(x=>`<li>${x}</li>`).join("")+"</ul>");
+$("steps").innerHTML=S.map((s,i)=>`<details${i?"":" open"}><summary>${i+1}. ${s[0]}</summary><div>${s[1]}</div></details>`).join("");
+const inr=n=>"₹"+n.toLocaleString("en-IN");
+function calc(){const p=Math.max(0,Math.round(+$("price").value||0)),s=+$("ship").value,g=Math.round(p*.05),c=Math.round(p*.1);
+$("calc").innerHTML=[["Artist's price",p],["GST, 5%",g],["Shipping",s?s:"Included"],["Buyer pays",p+g+s,1],["KalaSetu commission, 10%",c],["Artist earns",p-c,1]].map(r=>`<tr${r[2]?' class="tot"':""}><td>${r[0]}</td><td>${typeof r[1]=="number"?inr(r[1]):r[1]}</td></tr>`).join("")}
+$("price").oninput=$("ship").onchange=calc;calc();
+const txt=i=>[...$(i).querySelectorAll("p,li,tr")].map(e=>e.textContent.replace(/\s+/g," ").trim()).join("\n");
+function links(){const q=$("q").value.trim()||"Explain this product to me in simple terms.";
+const p="Answer my question about KalaSetu, a marketplace for original Indian art, using only the product summary below. If it isn't covered, say so.\n\nQuestion: "+q+"\n\nFeatures\n"+Object.keys(F).map(k=>k+": "+F[k][1].map(r=>r[0]).join(", ")).join("\n")+"\n\nOrder steps\n"+S.map(s=>s.join(": ")).join("\n")+"\n\nRules\n"+txt("rules")+"\n5% GST is added to the artist's price. Commission is 10%.\n\nPayouts\n"+[...$("money").querySelectorAll("ol li")].map(e=>e.textContent).join("\n")+"\n\nReturns\n"+txt("returns")+"\n\nStatus\n"+txt("scope");
+$("gpt").href="https://chatgpt.com/?q="+encodeURIComponent(p);$("cla").href="https://claude.ai/new?q="+encodeURIComponent(p)}
+$("q").oninput=links;links();
+</script>
+</body></html>

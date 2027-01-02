@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find a charger | Alterect Plug</title>
+<meta name="description" content="Charging stations with status, stalls open, connector, kW and price per kWh. Hold a stall for 15 minutes.">
+<link rel="icon" href="../shared/img/brand/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="stations">
+<script>window.AP_NS='v6-quiet-current';</script>
+<script src="../shared/data.js"></script>
+<script src="../shared/razorpay-config.js"></script>
+<script src="../shared/plug.js"></script>
+<div id="hdr"></div>
+<main id="main">
+  <div class="wrap">
+    <div class="stx">
+      <div>
+        <span class="eyebrow" style="margin-top:8px"><span class="dot"></span>Find a charger</span>
+        <h1 class="h2" style="margin-bottom:12px">Every station, <em>quietly listed.</em></h1>
+        <p class="lede">Status in plain words, stalls open and the price per kWh. Open a station for an estimate, a 15-minute hold and directions.</p>
+        <div class="filters" role="group" aria-label="Filters">
+          <div class="seg"><label class="sr" for="city">City</label><select class="sel-city" id="city"></select>
+            <button type="button" class="pill" data-k="availableOnly" data-v="1" aria-pressed="false">Available now</button></div>
+          <div class="seg" id="kinds"></div>
+          <div class="seg" id="conns"></div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="plot" id="plot"></div>
+      </div>
+      <div class="lw">
+        <p class="note" id="count" style="margin:24px 0 0" aria-live="polite"></p>
+        <ul class="qlist" id="list" style="margin-top:10px"></ul>
+        <p class="note" style="margin-top:20px">Station data is sample content. Distances are from Hitec City and shown for Hyderabad only.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="ftr"></div>
+<script src="js/common.js"></script>
+<script>
+(function () {
+  var esc = QC.esc, $ = function (id) { return document.getElementById(id); };
+  var F = { city: 'Hyderabad', kind: null, connector: null, availableOnly: false };
+  $('city').innerHTML = APStations.cities().map(function (c) { return '<option>' + c + '</option>'; }).join('');
+  $('kinds').innerHTML = [['kind', 'DC', 'DC fast'], ['kind', 'AC', 'AC']].map(pill).join('');
+  $('conns').innerHTML = AP_DATA.connectors.map(function (c) { return pill(['connector', c, c]); }).join('');
+  function pill(o) { return '<button type="button" class="pill" data-k="' + o[0] + '" data-v="' + o[1] + '" aria-pressed="false">' + o[2] + '</button>'; }
+
+  /* quiet dot plot of Hyderabad: one shared bounds box */
+  var BOX = { minLat: 17.19, maxLat: 17.52, minLng: 78.27, maxLng: 78.61 };
+  function P(lat, lng) { var p = APStations.project({ lat: lat, lng: lng }, BOX); return [p.x, p.y]; }
+  function path(ll, close) { return ll.map(function (a, i) { var p = P(a[0], a[1]); return (i ? 'L' : 'M') + p[0].toFixed(2) + ' ' + p[1].toFixed(2); }).join('') + (close ? 'Z' : ''); }
+  var orr = [[17.43, 78.335], [17.47, 78.283], [17.53, 78.292], [17.59, 78.40], [17.612, 78.49], [17.565, 78.60], [17.43, 78.683], [17.32, 78.632], [17.218, 78.48], [17.262, 78.402], [17.322, 78.383], [17.385, 78.352]];
+  var lake = [[17.433, 78.468], [17.431, 78.482], [17.42, 78.484], [17.412, 78.476], [17.416, 78.466], [17.426, 78.463]];
+  var labels = [['Secunderabad', 17.452, 78.52], ['Hussain Sagar', 17.405, 78.474], ['Charminar', 17.36, 78.475], ['Shamshabad', 17.262, 78.39]];
+  var plot = $('plot');
+  var svg = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="' + path(orr, true) + '" fill="none" stroke="#DADAD5" stroke-width=".35" stroke-linejoin="round"/>' +
+    '<path d="' + path(lake, true) + '" fill="#E6E8E8" stroke="none"/>' +
+    '<path d="' + path([[17.375, 78.27], [17.368, 78.38], [17.364, 78.42], [17.372, 78.49], [17.395, 78.56], [17.40, 78.62]]) + '" fill="none" stroke="#E2E5E6" stroke-width=".6" stroke-linejoin="round"/>' +
+    [[[17.44, 78.35], [17.447, 78.378], [17.431, 78.41], [17.426, 78.45], [17.444, 78.466], [17.437, 78.50], [17.40, 78.56]], [[17.437, 78.448], [17.485, 78.41], [17.53, 78.29]], [[17.443, 78.487], [17.54, 78.485]], [[17.395, 78.44], [17.33, 78.432], [17.262, 78.402], [17.19, 78.39]], [[17.39, 78.476], [17.35, 78.55], [17.30, 78.66]]].map(function (r) { return '<path d="' + path(r) + '" fill="none" stroke="#E6E6E2" stroke-width=".35"/>'; }).join('') +
+    labels.map(function (l) { var p = P(l[1], l[2]); return '<text x="' + p[0].toFixed(1) + '" y="' + p[1].toFixed(1) + '" font-size="2.4" fill="#A3A5AA" text-anchor="middle" font-family="Inter Tight, sans-serif">' + l[0] + '</text>'; }).join('') + '</svg>';
+  var hyd = APStations.filter({ city: 'Hyderabad' });
+  var you = P(APStations.here.lat, APStations.here.lng);
+  plot.innerHTML = svg + '<span class="you" style="left:' + you[0] + '%;top:' + you[1] + '%"></span>' +
+    hyd.map(function (s) { var p = P(s.lat, s.lng), st = APStations.status(s); return '<button type="button" class="pd ' + st.key + '" data-st="' + s.id + '" style="left:' + p[0].toFixed(2) + '%;top:' + p[1].toFixed(2) + '%" aria-label="' + esc(s.name) + ', ' + st.label + '"><i></i><span>' + esc(s.name.split(',')[0].replace('Alterect ', '')) + '</span></button>'; }).join('') +
+    '<div class="other"><div><b id="ocity"></b><span class="note">The plot covers Hyderabad. Stations in this city are listed.</span></div></div><span class="cap">Hyderabad &middot; sample stations</span>';
+
+  function render() {
+    var l = APStations.filter(F); if (F.city === 'Hyderabad') l = APStations.withDistance(l);
+    $('list').innerHTML = l.length ? l.map(function (s) { return '<li>' + QC.row(s) + '</li>'; }).join('') : '<li style="padding:28px 0;color:var(--grey)">No station matches these filters.</li>';
+    $('count').textContent = l.length + ' of ' + APStations.filter({ city: F.city }).length + ' stations in ' + F.city;
+    var ids = l.map(function (s) { return s.id; });
+    plot.querySelectorAll('.pd').forEach(function (d) { d.classList.toggle('dim', ids.indexOf(d.getAttribute('data-st')) < 0); });
+    plot.classList.toggle('oc', F.city !== 'Hyderabad'); $('ocity').textContent = F.city;
+  }
+  $('city').addEventListener('change', function () { F.city = this.value; render(); });
+  document.querySelector('.filters').addEventListener('click', function (e) {
+    var b = e.target.closest('.pill'); if (!b) return;
+    var k = b.getAttribute('data-k'), on = b.getAttribute('aria-pressed') !== 'true';
+    if (k === 'availableOnly') F.availableOnly = on;
+    else { F[k] = on ? b.getAttribute('data-v') : null; document.querySelectorAll('.pill[data-k="' + k + '"]').forEach(function (o) { if (o !== b) o.setAttribute('aria-pressed', 'false'); }); }
+    b.setAttribute('aria-pressed', on); render();
+  });
+  QC.onSelect = function (id) {
+    plot.querySelectorAll('.pd').forEach(function (d) { d.classList.toggle('sel', d.getAttribute('data-st') === id); });
+    document.querySelectorAll('.qrow').forEach(function (d) { d.classList.toggle('sel', d.getAttribute('data-st') === id); });
+  };
+  render();
+  var q = new URLSearchParams(location.search).get('st');
+  if (q && APStations.get(q)) { var s = APStations.get(q); F.city = s.city; $('city').value = s.city; render(); QC.open(q); }
+})();
+</script>
+</body>
+</html>

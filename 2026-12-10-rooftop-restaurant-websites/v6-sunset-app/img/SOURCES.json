@@ -1,0 +1,177 @@
+[
+ {
+  "file": "hero-2.jpg",
+  "subject": "rooftop terrace with string lights and coloured awnings",
+  "source_url": "https://www.pexels.com/photo/2962019/",
+  "author": "",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "city-night.jpg",
+  "subject": "Barcelona city lights at night from a hill, Sagrada Familia towers visible on the right",
+  "source_url": "https://www.pexels.com/photo/23247801/",
+  "author": "Matthew Priyakumar",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "lounge.jpg",
+  "subject": "Warm, stylish cafe/restaurant interior with round tables and large pendant lamps (not Barcelona-specific; a faint sign is partly visible)",
+  "source_url": "https://www.pexels.com/photo/7590623/",
+  "author": "Nikita Belokhonov",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "bar.jpg",
+  "subject": "Bartender stirring cocktails at a bar counter, no readable labels",
+  "source_url": "https://www.pexels.com/photo/16807989/",
+  "author": "Airam Dato-on",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "cocktail-2.jpg",
+  "subject": "Two amber cocktails in coupe glasses on a wall at sunset with city skyline (city not Barcelona)",
+  "source_url": "https://www.pexels.com/photo/17755494/",
+  "author": "Tiago Fagundes Soares",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "zero-proof.jpg",
+  "subject": "Pink non-alcoholic strawberry-lemon mocktail with lemon slice and two strawberries, palm trees behind",
+  "source_url": "https://www.pexels.com/photo/30591640/",
+  "author": "Roy Muriithi",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "dessert-2.jpg",
+  "subject": "Churros dusted with sugar on a white tray with chocolate and caramel dips",
+  "source_url": "https://www.pexels.com/photo/9501468/",
+  "author": "Gustavo Peres",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "event-table.jpg",
+  "subject": "Decorated dinner table with white roses, babys breath, gift boxes and place settings",
+  "source_url": "https://www.pexels.com/photo/5037369/",
+  "author": "Cynthia Ortega Espinosa",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "private-deck.jpg",
+  "subject": "Portrait: small tables on a seaside terrace at dusk under a canopy, sea behind, no faces (not Barcelona)",
+  "source_url": "https://www.pexels.com/photo/36237503/",
+  "author": "Anna Shakhrai",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "dish-1.jpg",
+  "subject": "Patatas bravas: fried potato cubes with spicy sauce in a blue bowl",
+  "source_url": "https://www.pexels.com/photo/28490826/",
+  "author": "Nano Erdozain",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "dish-2.jpg",
+  "subject": "Fried croquettes on a white plate with wine glass behind (croquetas style)",
+  "source_url": "https://www.pexels.com/photo/21327952/",
+  "author": "Ana Lourenco",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "dish-3.jpg",
+  "subject": "Pan con tomate: toasted bread topped with grated tomato, on a wooden board",
+  "source_url": "https://www.pexels.com/photo/3793871/",
+  "author": "Sinitta Leunen",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "dish-4.jpg",
+  "subject": "Seafood paella in a black pan with prawns, mussels and peppers",
+  "source_url": "https://www.pexels.com/photo/14499018/",
+  "author": "Marcelo Verfe",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "dish-5.jpg",
+  "subject": "Grilled octopus tentacle (pulpo style) over a dark dipping bowl",
+  "source_url": "https://www.pexels.com/photo/30766455/",
+  "author": "Nano Erdozain",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "dish-6.jpg",
+  "subject": "Prawns in a clay pot with red and green sauces (NOT gambas al ajillo; closest prawn dish available)",
+  "source_url": "https://www.pexels.com/photo/38458070/",
+  "author": "Rumata E",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "dish-7.jpg",
+  "subject": "Spread of Spanish tapas in terracotta dishes: croquettes, cured meats, cheese, olives, skewers",
+  "source_url": "https://www.pexels.com/photo/14009279/",
+  "author": "Bas Linders",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "dish-8.jpg",
+  "subject": "Table of tapas: octopus on mash, patatas bravas, mussels in a pan, pan con tomate, salad",
+  "source_url": "https://www.pexels.com/photo/10402479/",
+  "author": "Flora Cruells Benzal",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "vermut-hour.jpg",
+  "subject": "Martini with olive, close-up (NOT a sunny terrace aperitif; closest available, no labels)",
+  "source_url": "https://www.pexels.com/photo/39994691/",
+  "author": "Fatih Genç",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "pano-1.jpg",
+  "subject": "Equirectangular 360 panorama: sunset over city, Johannesburg central (CC0 HDRI)",
+  "source_url": "https://polyhaven.com/a/sunset_jhbcentral",
+  "author": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "file": "pano-2.jpg",
+  "subject": "Equirectangular 360 panorama: open patio at dusk (CC0 HDRI), re-encoded to 4096x2048 for size",
+  "source_url": "https://polyhaven.com/a/qwantani_patio",
+  "author": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "file": "pano-3.jpg",
+  "subject": "Equirectangular 360 panorama: cafe interior (CC0 HDRI)",
+  "source_url": "https://polyhaven.com/a/comfy_cafe",
+  "author": "Poly Haven",
+  "licence": "CC0"
+ },
+ {
+  "file": "hero-terrassa.jpg",
+  "subject": "Terrace at dusk under a timber pergola, stone columns, rattan chairs, olive trees and the sea in Mallorca",
+  "source_url": "https://www.pexels.com/photo/30578087/",
+  "author": "Dominik Gryzbon",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "city-bcn-sunset.jpg",
+  "subject": "Barcelona at sunset: Columbus monument, Port Vell buildings, Torre Glories and Collserola",
+  "source_url": "https://www.pexels.com/photo/1388030/",
+  "author": "Aleksandar Pasaric",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "crema-catalana.jpg",
+  "subject": "Burnt-sugar custard being torched (used as crema catalana), resized to 1000 px",
+  "source_url": "https://www.pexels.com/photo/36101016/",
+  "author": "Mohamed Olwy",
+  "licence": "Pexels License"
+ },
+ {
+  "file": "cocktail-spritz.jpg",
+  "subject": "Orange spritz-style cocktails with dried citrus garnish",
+  "source_url": "https://www.pexels.com/photo/32536648/",
+  "author": "",
+  "licence": "Pexels License"
+ }
+]

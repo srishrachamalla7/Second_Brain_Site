@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout · GoodThreads</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../shared/img/brand/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--card:#fff;--ink:#22221E;--muted:#6B695F;--line:#E2DDD1;--olive:#686D4E;--olive-l:#828766;--ok:#2E7D4F;--err:#B3261E;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jost,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:110px}
+a{color:inherit}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.top a.back{font-size:14px;text-decoration:none;display:flex;align-items:center;gap:6px;min-height:44px}
+.top img{height:34px;width:auto}
+.secure{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.test{background:#FFF4D6;border-bottom:1px solid #F0DFA8;color:#6B5310;font-size:13px;padding:8px 16px;text-align:center}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px;display:grid;gap:18px}
+@media(min-width:900px){.wrap{grid-template-columns:1.25fr .9fr;align-items:start;padding-top:32px}.sum{position:sticky;top:90px}body{padding-bottom:40px}.mbar{display:none!important}}
+h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:34px;line-height:1.05}
+.steps{display:flex;gap:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 4px}
+.steps b{color:var(--olive)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.card h2{font-size:15px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.card h2 .n{width:24px;height:24px;border-radius:50%;background:var(--olive);color:#fff;display:grid;place-items:center;font-size:12px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.full{grid-column:1/-1}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:48px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--olive-l);outline-offset:1px;border-color:var(--olive-l)}
+input[aria-invalid=true]{border-color:var(--err)}
+.err{color:var(--err);font-size:12.5px;margin-top:4px;min-height:0}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.del{margin-top:10px;font-size:14px;color:var(--ok);display:flex;gap:6px;align-items:center}
+.pay{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;min-height:56px}
+.opt:has(input:checked){border-color:var(--olive);background:#F6F7F1}
+.opt input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--olive)}
+.opt b{display:block;font-weight:500}
+.opt small{color:var(--muted);font-size:13px}
+.icons{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.icons span{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--muted)}
+.btn{width:100%;border:0;border-radius:999px;background:var(--olive);color:#fff;font:inherit;font-weight:500;font-size:16px;padding:15px 20px;cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{background:#565A40}.btn:disabled{opacity:.6;cursor:wait}
+.btn:focus-visible{outline:3px solid #C9CDB5;outline-offset:2px}
+.line{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line img{width:62px;height:80px;object-fit:cover;border-radius:8px;background:#eee}
+.line .t{flex:1;font-size:14px}.line .t small{color:var(--muted);display:block}
+.line .p{font-size:14px;font-weight:500;white-space:nowrap}
+.row{display:flex;justify-content:space-between;font-size:14.5px;padding:5px 0}
+.row.save{color:var(--ok)}.row.tot{font-size:18px;font-weight:600;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+.trust div{display:flex;gap:6px;align-items:center}
+.mbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;z-index:6;box-shadow:0 -8px 24px -16px rgba(0,0,0,.25)}
+.mbar .tt{font-size:12px;color:var(--muted)}.mbar .tt b{display:block;font-size:18px;color:var(--ink)}
+.mbar .btn{flex:1}
+.empty,.done{text-align:center;padding:40px 18px}
+.done .tick{width:74px;height:74px;border-radius:50%;background:#E8F3EC;color:var(--ok);display:grid;place-items:center;margin:0 auto 16px;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.done h1{margin-bottom:8px}.done p{color:var(--muted);max-width:460px;margin:0 auto 8px}
+.done .ref{font-family:ui-monospace,monospace;background:#F1EEE6;border-radius:8px;padding:6px 10px;display:inline-block;margin:6px 0 16px;font-size:13px}
+.done .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.done .btns a{text-decoration:none;max-width:260px}
+.ghost{background:#fff!important;color:var(--olive)!important;border:1.5px solid var(--olive)!important}
+details{font-size:13px;color:var(--muted);margin-top:10px}
+details summary{cursor:pointer;min-height:32px}
+code{background:#F1EEE6;padding:1px 6px;border-radius:5px;font-size:12.5px}
+.tp-scrim{position:fixed;inset:0;background:rgba(20,20,16,.45);z-index:20}
+.tp{position:fixed;z-index:21;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;max-height:92vh;overflow:auto;padding-bottom:env(safe-area-inset-bottom);animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:700px){.tp{left:50%;top:50%;bottom:auto;right:auto;width:440px;border-radius:18px;transform:translate(-50%,-50%);animation:none}}
+@keyframes up{from{transform:translateY(100%)}}
+.tp-hd{display:flex;justify-content:space-between;align-items:flex-start;padding:18px 18px 10px;border-bottom:1px solid var(--line)}
+.tp-ey{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8A6D12;background:#FFF4D6;border-radius:6px;padding:3px 8px;display:inline-block}
+.tp-hd h2{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:600;margin-top:6px}
+.tp-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px}
+.tp-tabs{display:flex;gap:6px;padding:12px 18px 0}
+.tp-tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 6px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+.tp-tabs button[aria-selected=true]{border-color:var(--olive);background:#F6F7F1;color:var(--olive);font-weight:500}
+.tp-body{padding:14px 18px 20px}
+.tp-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.tp-app{border:1px solid var(--line);background:#FAFAF7;border-radius:10px;padding:10px 4px;font:inherit;font-size:13px;cursor:pointer;min-height:44px}
+.tp-msg{color:var(--err);font-size:13.5px;margin:10px 0 0;min-height:4px}
+#tp-pay{margin-top:12px}
+@media(prefers-reduced-motion:reduce){.done .tick,.tp{animation:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" id="back" href="#">← Back to bag</a>
+  <img src="../shared/img/brand/logo.png" alt="GoodThreads by Bansal's" width="67" height="34">
+  <span class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secure</span>
+</div>
+<div class="test" id="testbar">Test mode: no real money is charged.</div>
+<main id="app"></main>
+
+<script>
+// Which variation's cart to read: ?ns=v3-quiet-olive
+const Q = new URLSearchParams(location.search);
+window.GT_NS = Q.get('ns') || 'gt';
+</script>
+<script src="../shared/data.js"></script>
+<script src="../shared/cart.js"></script>
+<script src="../shared/size.js"></script>
+<script src="../shared/razorpay-config.js"></script>
+<script>
+(function(){
+const $ = s => document.querySelector(s), C = GTCart, D = GT_DATA, fmt = C.fmt;
+const NS = GT_NS, back = NS && NS !== 'gt' ? `../${NS}/cart.html` : '../index.html';
+$('#back').href = back;
+const KEY = (window.GT_RZP && GT_RZP.keyId) || '';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const saved = JSON.parse(localStorage.getItem(NS + ':address') || '{}');
+
+function render(){
+  const its = C.items();
+  if (!its.length) {
+    $('#app').innerHTML = `<div class="wrap" style="display:block"><div class="card empty"><h1>Your bag is empty</h1><p class="hint" style="margin:10px 0 18px">Add a piece you love and come back here.</p><a class="btn" href="../${NS}/shop.html" style="max-width:280px;margin:0 auto;text-decoration:none">Continue shopping</a></div></div>`;
+    return;
+  }
+  const t = C.totals();
+  $('#app').innerHTML = `
+  <div class="wrap">
+   <form id="f" novalidate>
+    <div class="steps"><b>Bag ✓</b> · <b>Details</b> · Payment</div>
+    <h1 style="margin-bottom:16px">Checkout</h1>
+    <div class="card" style="margin-bottom:14px">
+      <h2><span class="n">1</span>Contact</h2>
+      <div class="grid">
+        <div class="full"><label for="phone">Mobile number</label><input id="phone" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit mobile" value="${esc(saved.phone||'')}"><div class="hint">For order updates on WhatsApp. No account needed.</div><div class="err" id="e-phone"></div></div>
+        <div class="full"><label for="email">Email (optional)</label><input id="email" name="email" type="email" autocomplete="email" value="${esc(saved.email||'')}"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:14px">
+      <h2><span class="n">2</span>Delivery address</h2>
+      <div class="grid">
+        <div class="full"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" value="${esc(saved.name||'')}"><div class="err" id="e-name"></div></div>
+        <div><label for="pin">Pincode</label><input id="pin" name="pin" inputmode="numeric" maxlength="6" autocomplete="postal-code" value="${esc(saved.pin||'')}"><div class="err" id="e-pin"></div></div>
+        <div><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" value="${esc(saved.city||'')}"></div>
+        <div class="full"><label for="addr">House no., street, area</label><input id="addr" name="addr" autocomplete="street-address" value="${esc(saved.addr||'')}"><div class="err" id="e-addr"></div></div>
+        <div class="full"><label for="state">State</label><select id="state" name="state" autocomplete="address-level1">${['Telangana','Andhra Pradesh','Karnataka','Tamil Nadu','Kerala','Maharashtra','Delhi','Gujarat','West Bengal','Uttar Pradesh','Rajasthan','Other'].map(s=>`<option ${s===(saved.state||'Telangana')?'selected':''}>${s}</option>`).join('')}</select></div>
+      </div>
+      <div class="del" id="del" aria-live="polite"></div>
+    </div>
+    <div class="card">
+      <h2><span class="n">3</span>Payment</h2>
+      <div class="pay">
+        <label class="opt"><input type="radio" name="pm" value="online" checked><span><b>Pay online: UPI, cards, net banking, wallets</b><small>Secured by Razorpay${KEY?'':' (test mode)'}</small><span class="icons"><span>UPI</span><span>GPay</span><span>PhonePe</span><span>Visa</span><span>Mastercard</span><span>RuPay</span><span>Net banking</span></span></span></label>
+        <label class="opt"><input type="radio" name="pm" value="cod"><span><b>Cash on delivery</b><small>Pay when it arrives. We confirm your size on WhatsApp before dispatch.</small></span></label>
+      </div>
+      ${KEY?`<details><summary>Test payment details</summary><p style="margin-top:6px">UPI: <code>success@razorpay</code> · Card: <code>4111 1111 1111 1111</code>, any future expiry, any CVV, OTP if asked: any 4–6 digits (or choose "Success" on the bank page).</p></details>`:''}
+      <button class="btn" type="submit" id="pay" style="margin-top:16px">Pay ${fmt(t.total)}</button>
+      <p class="hint" style="text-align:center;margin-top:8px">7-day easy exchange · Free alterations in Hanamkonda</p>
+    </div>
+   </form>
+   <aside class="sum card">
+     <h2>Order summary <span style="margin-left:auto;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted)">${C.count()} item${C.count()>1?'s':''}</span></h2>
+     ${its.map(l=>`<div class="line"><img src="${GT_IMG(l.product.thumb)}" alt="" loading="lazy" width="62" height="80"><div class="t">${esc(l.product.name)}<small>${l.size?'Size '+esc(l.size)+' · ':''}Qty ${l.qty}</small></div><div class="p">${fmt(l.lineTotal)}</div></div>`).join('')}
+     <div style="margin-top:12px">
+      <div class="row"><span>MRP total</span><span>${fmt(t.mrpTotal)}</span></div>
+      ${t.mrpTotal>t.subtotal?`<div class="row save"><span>Discount on MRP</span><span>− ${fmt(t.mrpTotal-t.subtotal)}</span></div>`:''}
+      ${t.discount?`<div class="row save"><span>Coupon ${esc(t.coupon)}</span><span>− ${fmt(t.discount)}</span></div>`:''}
+      <div class="row"><span>Shipping</span><span>${t.shipping?fmt(t.shipping):'Free'}</span></div>
+      <div class="row tot"><span>Total</span><span>${fmt(t.total)}</span></div>
+      ${t.savings>0?`<div class="row save" style="justify-content:center;font-size:13.5px">You save ${fmt(t.savings)} on this order</div>`:''}
+     </div>
+     <div class="trust"><div>✓ Secure payments</div><div>✓ COD available</div><div>✓ 7-day exchange</div><div>✓ Ships pan-India</div></div>
+   </aside>
+  </div>
+  <div class="mbar"><div class="tt">Total<b>${fmt(t.total)}</b></div><button class="btn" type="submit" form="f">Pay ${fmt(t.total)}</button></div>`;
+
+  const pin = $('#pin'), del = $('#del');
+  const showDel = () => { const e = GTDelivery.estimate(pin.value, its[0].product); del.textContent = e.ok ? '✓ ' + e.text : ''; if (e.ok && !$('#city').value) $('#city').value = e.city; };
+  pin.addEventListener('input', showDel); showDel();
+  document.querySelectorAll('input[name=pm]').forEach(r => r.addEventListener('change', () => {
+    const cod = r.value === 'cod' && r.checked; const lbl = cod ? 'Place order (COD)' : 'Pay ' + fmt(t.total);
+    document.querySelectorAll('button[type=submit]').forEach(b => b.textContent = lbl);
+  }));
+  $('#f').addEventListener('submit', submit);
+}
+
+function validate(){
+  const v = Object.fromEntries(new FormData($('#f'))); let ok = true;
+  const set = (id, msg) => { const el = $('#'+id), e = $('#e-'+id); el.setAttribute('aria-invalid', !!msg); e.textContent = msg || ''; if (msg && ok) { el.focus(); ok = false; } };
+  set('phone', /^[6-9]\d{9}$/.test(v.phone) ? '' : 'Enter a valid 10-digit mobile number.');
+  set('name', v.name.trim().length > 1 ? '' : 'Please enter your name.');
+  set('pin', /^[1-9]\d{5}$/.test(v.pin) ? '' : 'Enter a 6-digit pincode.');
+  set('addr', v.addr.trim().length > 5 ? '' : 'Please enter your address.');
+  return ok ? v : null;
+}
+
+function submit(e){
+  e.preventDefault();
+  const v = validate(); if (!v) return;
+  localStorage.setItem(NS + ':address', JSON.stringify(v));
+  const t = C.totals();
+  if (v.pm === 'cod') return done({ method: 'Cash on delivery', ref: 'COD-' + Date.now().toString(36).toUpperCase() }, v);
+  if (KEY && window.Razorpay) return razorpay(v, t);
+  testPay(v, t);
+}
+
+// Test payment sheet used until a Razorpay test key is configured (our own UI, clearly labelled).
+function testPay(v, t){
+  const old = document.getElementById('tp'); if (old) old.remove();
+  const el = document.createElement('div'); el.id = 'tp';
+  el.innerHTML = `<div class="tp-scrim"></div><div class="tp" role="dialog" aria-modal="true" aria-labelledby="tp-h">
+    <div class="tp-hd"><div><div class="tp-ey">Test payment · no money is charged</div><h2 id="tp-h">Pay ${fmt(t.total)}</h2></div><button class="tp-x" aria-label="Close">✕</button></div>
+    <div class="tp-tabs" role="tablist">${['UPI','Card','Net banking'].map((x,i)=>`<button role="tab" aria-selected="${i===0}" data-t="${i}">${x}</button>`).join('')}</div>
+    <div class="tp-body">
+      <div data-p="0"><label for="tp-upi">UPI ID</label><input id="tp-upi" value="success@upi" autocomplete="off"><p class="hint">Use <code>success@upi</code> to succeed or <code>failure@upi</code> to see a failed payment.</p>
+        <div class="tp-apps">${['GPay','PhonePe','Paytm','BHIM'].map(a=>`<button type="button" class="tp-app" data-app="${a}">${a}</button>`).join('')}</div></div>
+      <div data-p="1" hidden><label for="tp-card">Card number</label><input id="tp-card" inputmode="numeric" value="4111 1111 1111 1111"><div class="grid" style="margin-top:10px"><div><label for="tp-exp">Expiry</label><input id="tp-exp" value="12/30"></div><div><label for="tp-cvv">CVV</label><input id="tp-cvv" value="123" inputmode="numeric"></div></div><p class="hint">Test card. Any card number ending in 0002 fails.</p></div>
+      <div data-p="2" hidden><label for="tp-bank">Bank</label><select id="tp-bank"><option>State Bank of India</option><option>HDFC Bank</option><option>ICICI Bank</option><option>Axis Bank</option><option>Kotak Mahindra Bank</option></select></div>
+      <div class="tp-msg" aria-live="assertive"></div>
+      <button class="btn" id="tp-pay" type="button">Pay ${fmt(t.total)}</button>
+      <p class="hint" style="text-align:center;margin-top:8px">In the live store this step is the secure Razorpay window.</p>
+    </div></div>`;
+  document.body.appendChild(el);
+  const q = s => el.querySelector(s); let tab = 0;
+  const closeTp = () => el.remove();
+  q('.tp-scrim').onclick = closeTp; q('.tp-x').onclick = closeTp;
+  el.addEventListener('keydown', e => { if (e.key === 'Escape') closeTp(); });
+  el.querySelectorAll('[role=tab]').forEach(b => b.onclick = () => { tab = +b.dataset.t; el.querySelectorAll('[role=tab]').forEach(x => x.setAttribute('aria-selected', x === b)); el.querySelectorAll('[data-p]').forEach(p => p.hidden = p.dataset.p != tab); q('.tp-msg').textContent = ''; });
+  el.querySelectorAll('.tp-app').forEach(b => b.onclick = () => { q('#tp-upi').value = 'success@upi'; q('#tp-pay').click(); });
+  setTimeout(() => q('#tp-upi').focus(), 60);
+  q('#tp-pay').onclick = () => {
+    const fail = (tab === 0 && /fail/i.test(q('#tp-upi').value)) || (tab === 1 && q('#tp-card').value.replace(/\s/g,'').endsWith('0002'));
+    const b = q('#tp-pay'); b.disabled = true; b.textContent = tab === 0 ? 'Waiting for UPI approval…' : 'Processing…'; q('.tp-msg').textContent = '';
+    setTimeout(() => {
+      if (fail) { b.disabled = false; b.textContent = 'Try again'; q('.tp-msg').textContent = 'Payment failed (test). No money was taken. Try again, choose another method, or pay by cash on delivery.'; return; }
+      closeTp(); done({ method: ['UPI','Card','Net banking'][tab] + ' (test)', ref: 'TEST-' + Date.now().toString(36).toUpperCase() }, v);
+    }, 1600);
+  };
+}
+
+function razorpay(v, t){
+  const rzp = new Razorpay({
+    key: KEY,
+    amount: Math.round(t.total * 100), currency: 'INR',
+    name: "GoodThreads by Bansal's",
+    description: C.items().map(l => l.product.name).slice(0, 2).join(', ') + (C.count() > 2 ? '…' : ''),
+    image: new URL('../shared/img/brand/logo.png', location.href).href,
+    prefill: { name: v.name, contact: '+91' + v.phone, email: v.email || undefined },
+    notes: { address: `${v.addr}, ${v.city}, ${v.state} ${v.pin}`, design: NS },
+    theme: { color: '#686D4E' },
+    handler: r => done({ method: 'Razorpay (test)', ref: r.razorpay_payment_id }, v),
+    modal: { ondismiss: () => {} }
+  });
+  rzp.on('payment.failed', r => alert('Payment failed (test): ' + (r.error && r.error.description || 'try again')));
+  rzp.open();
+}
+
+function done(pay, v){
+  const its = C.items(), t = C.totals(), eta = GTDelivery.estimate(v.pin, its[0].product);
+  const order = { id: 'GT' + String(Date.now()).slice(-6), at: new Date().toISOString(), pay, total: t.total, items: its.map(l => ({ id: l.id, size: l.size, qty: l.qty })), ship: v };
+  const orders = JSON.parse(localStorage.getItem(NS + ':orders') || '[]'); orders.unshift(order); localStorage.setItem(NS + ':orders', JSON.stringify(orders));
+  C.removeCoupon(); C.clear();
+  const wa = 'https://wa.me/' + D.brand.whatsapp + '?text=' + encodeURIComponent(`Hi GoodThreads! My order ${order.id} (${fmt(order.total)}). Please confirm.`);
+  $('#testbar').style.display = 'none';
+  $('#app').innerHTML = `<div class="wrap" style="display:block;max-width:640px"><div class="card done">
+    <div class="tick"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1>Thank you, ${esc(v.name.split(' ')[0])}!</h1>
+    <p>Your order <b>${order.id}</b> is confirmed. ${eta.ok ? 'It should reach you between <b>' + GTDelivery.fmtDate(eta.from) + '</b> and <b>' + GTDelivery.fmtDate(eta.to) + '</b>.' : ''}</p>
+    <p>We'll send updates to +91 ${esc(v.phone)} on WhatsApp.</p>
+    <div class="ref">${esc(pay.method)} · ${esc(pay.ref)} · ${fmt(order.total)}</div>
+    <div class="btns"><a class="btn" href="${wa}" target="_blank" rel="noopener">Chat with us on WhatsApp</a><a class="btn ghost" href="../${NS}/index.html">Continue shopping</a></div>
+  </div></div>`;
+  window.scrollTo(0, 0);
+}
+
+if (KEY) { const s = document.createElement('script'); s.src = 'https://checkout.razorpay.com/v1/checkout.js'; document.head.appendChild(s); }
+else $('#testbar').textContent = 'Test mode: payments are simulated. No real money is charged.';
+render();
+})();
+</script>
+</body>
+</html>

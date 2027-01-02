@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alterect Plug: every charger in Hyderabad on one live map</title>
+<meta name="description" content="Find a free EV charger across every network in Hyderabad, see the price and stalls open, hold a stall for 15 minutes, and get a charger installed at home or at your site.">
+<link rel="icon" href="../shared/img/brand/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="home">
+<script>window.AP_NS='v2-live-map';</script>
+<script src="../shared/data.js"></script>
+<script src="../shared/razorpay-config.js"></script>
+<script src="../shared/plug.js"></script>
+<div id="hdr"></div>
+<main id="main">
+  <h1 class="sr">Alterect Plug: every charging network in Hyderabad on one live map, one wallet, and chargers installed for homes and businesses</h1>
+  <div id="map"></div>
+
+  <section class="sec" style="padding-top:40px">
+    <div class="wrap">
+      <div class="paths" id="paths"></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:24px" aria-labelledby="whyh">
+    <div class="wrap">
+      <span class="kicker">One platform, every station</span>
+      <h2 class="h" id="whyh">Four things that go wrong at a charger. Fixed on one map.</h2>
+      <p class="lede" id="intro"></p>
+      <div class="probs" id="probs"></div>
+      <div class="metrics" id="metrics"></div>
+      <p class="note" style="margin-top:10px">Network figures marked <span style="color:var(--red)">*</span> are sample content from the current site; confirm before launch.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="chargers" aria-labelledby="chh">
+    <div class="wrap">
+      <span class="kicker">Hardware, installed</span>
+      <h2 class="h" id="chh">Put a pin on the map. Your own.</h2>
+      <p class="lede">Three chargers for a garage, a car park or a highway. Each one goes live on the network the day it is commissioned.</p>
+      <div class="chargers" id="chlist"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="install" aria-labelledby="insh" style="padding-top:24px">
+    <div class="wrap">
+      <span class="kicker">Permit to power</span>
+      <h2 class="h" id="insh">Four stops from survey to a live charger.</h2>
+      <p class="lede">One supplier for all of it. No chasing an electrician, a DISCOM and a hardware vendor separately.</p>
+      <ol class="line" id="steps"></ol>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px"><a class="btn btn-red" href="quote.html">Request install</a><a class="btn btn-line" href="charger.html?id=commercial-dual">See the host calculator</a></div>
+    </div>
+  </section>
+
+  <section class="sec" id="about" aria-labelledby="abh">
+    <div class="wrap">
+      <div class="founder reveal" id="founder"></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:8px" aria-labelledby="faqh">
+    <div class="wrap">
+      <span class="kicker">Questions</span>
+      <h2 class="h" id="faqh">Before you plug in.</h2>
+      <div class="faq" id="faq"></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:8px;padding-bottom:0">
+    <div class="wrap">
+      <div class="contact">
+        <div><span class="kicker">Talk to us</span><h2 style="margin-top:10px">Want a charger at your site? We reply within two business days.</h2></div>
+        <div class="row"><a class="btn btn-red" href="quote.html">Request install</a><a class="btn btn-line" id="mail" href="#">Email us</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="ftr"></div>
+<script src="js/common.js"></script>
+<script src="js/map.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

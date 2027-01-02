@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find a charger · Alterect Plug</title>
+<meta name="description" content="The city charging timetable: status, power, tariff, a 15-minute hold and directions.">
+<meta name="theme-color" content="#F4EFE6">
+<link rel="icon" href="../shared/img/brand/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>window.AP_NS='v3-current-affairs';</script>
+<script src="../shared/data.js"></script>
+<script src="../shared/razorpay-config.js"></script>
+<script src="../shared/plug.js"></script>
+</head>
+<body data-page="stations">
+<main id="main">
+  <section class="phead">
+    <div class="wrap">
+      <span class="kicker">The timetable</span>
+      <h1>Find a <em>charger.</em></h1>
+      <p class="stand" style="margin:0 0 10px">Every station in the city, set out like a timetable: what is free, how fast and what it costs. Open one to estimate your charge and hold a stall.</p>
+      <p class="sample" style="margin:0">Station data is sample content.</p>
+    </div>
+  </section>
+  <section style="padding:24px 0 60px">
+    <div class="wrap">
+      <div class="tabs" role="group" aria-label="Charger type"><button type="button" data-kind="" aria-pressed="true">All chargers</button><button type="button" data-kind="DC" aria-pressed="false">DC fast</button><button type="button" data-kind="AC" aria-pressed="false">AC</button></div>
+      <div class="frow">
+        <label class="field"><span>City</span><select class="select" id="fCity"></select></label>
+        <label class="field"><span>Connector</span><select class="select" id="fConn"></select></label>
+        <label class="check"><input type="checkbox" id="fAvail"> Free stalls only</label>
+      </div>
+      <div class="st-layout">
+        <div class="map-col"><figure class="mapfig"><svg id="map" viewBox="0 0 100 100" role="group" aria-label="Map of stations"></svg><figcaption id="mapCap"></figcaption></figure></div>
+        <div>
+          <p class="small" id="count" aria-live="polite" style="margin:0 0 10px;font-size:15px"></p>
+          <div class="tt-wrap"><table class="tt"><caption>Station data is sample content.</caption><thead><tr><th scope="col">Station</th><th scope="col">Power</th><th scope="col">Connectors</th><th scope="col">Tariff</th><th scope="col">Now</th><th scope="col" class="r" id="distH">From Hitec City</th><th scope="col" class="vh">Summary</th><th scope="col"><span class="vh">Details</span></th></tr></thead><tbody id="ttBody"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-in">
+      <div class="sheet-head"><span>From the timetable</span><button class="sheet-close" type="button" id="sheetClose">Close</button></div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+  </dialog>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>

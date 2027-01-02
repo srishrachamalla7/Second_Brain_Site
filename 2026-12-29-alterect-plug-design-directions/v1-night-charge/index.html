@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alterect Plug · One wallet. Every charger.</title>
+<meta name="description" content="Find a charger across every network in Hyderabad, hold a stall for 15 minutes, and get an Alterect charger installed from survey to switch-on.">
+<meta name="theme-color" content="#07080B">
+<link rel="icon" href="../shared/img/brand/logo-mark-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../shared/img/brand/hero-ev-plug.webp">
+<link rel="stylesheet" href="css/style.css">
+<script>window.AP_NS='v1-night-charge';</script>
+<script src="../shared/data.js"></script>
+<script src="../shared/razorpay-config.js"></script>
+<script src="../shared/plug.js"></script>
+</head>
+<body data-page="home">
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="hero-img"><img src="../shared/img/brand/hero-ev-plug.webp" alt="An electric car charging at a lit station at night" width="1376" height="768" fetchpriority="high"></div>
+    <div class="sweep" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Hyderabad · Every network · One wallet</span>
+        <h1 id="h1">Arrive.<br>Plug in.<br><em>Leave charged.</em></h1>
+        <p class="lead">Every charging network on one map and one balance, and chargers installed for your home, building or highway site. Ignite the spark.</p>
+        <div class="hero-cta">
+          <a class="btn btn-red" href="stations.html">Find a charger <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="quote.html#request">Request install</a>
+        </div>
+      </div>
+      <div class="ring" role="img" aria-label="Charge ring filling to 80 percent">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="ticks" cx="100" cy="100" r="96"/><circle class="track" cx="100" cy="100" r="88"/><circle class="fill" cx="100" cy="100" r="88"/></svg>
+        <div class="ring-read"><b><span id="ringNum">0</span><small>%</small></b><span>Ready to drive</span></div>
+      </div>
+    </div>
+    <div class="wrap"><div class="hero-row"><span>ISO 15118 Plug &amp; Charge</span><span>OCPP 2.0.1</span><span>OCPI 2.2.1</span><span>Reply within two business days</span></div></div>
+  </section>
+
+  <section class="sec" aria-labelledby="paths-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Two ways in</span><h2 id="paths-h" class="vh">Choose your path</h2></div>
+      <div class="paths">
+        <a class="path rv" href="stations.html"><img src="../shared/img/stock/ev-charging-garage-night-1-sm.webp" alt="" loading="lazy" width="700" height="1050"><span class="k">For drivers</span><h3>Find a charger</h3><p>Live status, kW and price for every network, a 15-minute stall hold, and directions in one tap.</p><span class="go"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>Open the station finder</span></a>
+        <a class="path rv" href="#chargers"><img src="../shared/img/stock/dc-charger-canopy-1-sm.webp" alt="" loading="lazy" width="700" height="467"><span class="k">For homes, hosts and fleets</span><h3>Get a charger installed</h3><p>Home Pro, Commercial Dual or an Ultra DC Hub, with survey, permits, DISCOM and commissioning done for you.</p><span class="go"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>See the chargers</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="fault-h" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div><span class="eyebrow">Diagnostics</span><h2 id="fault-h" style="margin-top:14px">Four faults every EV driver knows.</h2></div>
+        <div><p class="lead" style="margin:0 0 18px">Flip the switch to see what changes.</p><div class="switch" role="group" aria-label="Show"><button type="button" aria-pressed="true">Today</button><button type="button" class="w" aria-pressed="false">With Alterect Plug</button></div></div>
+      </div>
+      <div class="faults" id="faults"></div>
+    </div>
+  </section>
+
+  <section class="sec dash-sec" id="estimate" aria-labelledby="est-h">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div><span class="eyebrow">Charge planner</span><h2 id="est-h" style="margin-top:14px">How long, how much.</h2></div>
+        <p class="lead" style="margin:0">Pick your car and where you plug in. The display works out minutes, rupees and range, like the one in your dashboard.</p>
+      </div>
+      <div class="dash rv" id="estimate-dash"></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="bays-h">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div><span class="eyebrow">Lit bays near Hitec City</span><h2 id="bays-h" style="margin-top:14px">Stalls that are actually free.</h2></div>
+        <div><p class="lead" style="margin:0 0 18px">A lit bay is a free stall. Status comes from the charger itself, not a feed copied hours ago.</p><a class="link" href="stations.html">See every station</a></div>
+      </div>
+      <div class="bays four" id="bays"></div>
+      <div class="metrics" id="metrics" style="margin-top:40px"></div>
+      <p class="note" style="margin-top:12px">* Sample figures. Station data and network figures on this page are sample content.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="chargers" aria-labelledby="ch-h">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div><span class="eyebrow">The hardware</span><h2 id="ch-h" style="margin-top:14px">Three chargers. One installer.</h2></div>
+        <p class="lead" style="margin:0">From a 7.4 kW wallbox in your parking spot to a 360 kW hub on the highway. Every one ships with installation and live monitoring.</p>
+      </div>
+      <div class="units" id="units"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="install" aria-labelledby="in-h">
+    <div class="wrap">
+      <div class="sec-head split">
+        <div><span class="eyebrow">Permit to power</span><h2 id="in-h" style="margin-top:14px">Four steps. We carry every one.</h2></div>
+        <div><p class="lead" style="margin:0 0 18px">One supplier from the first site visit to the first session.</p><a class="btn btn-red" href="quote.html#request">Request install</a></div>
+      </div>
+      <ol class="seq seq-ol" id="seq"></ol>
+    </div>
+  </section>
+
+  <section class="sec" id="about" aria-labelledby="f-h">
+    <div class="wrap founder">
+      <div class="rv"><span class="eyebrow" id="f-h">From the founder</span><blockquote style="margin-top:22px" id="fquote"></blockquote>
+        <div class="who"><span class="mono"><img src="../shared/img/brand/logo-mark-white.png" alt="" width="26" height="26" loading="lazy"></span><div><b id="fname"></b><span id="ftitle"></span></div></div></div>
+      <div class="story rv" id="fstory"></div>
+    </div>
+  </section>
+
+  <section class="origin" aria-labelledby="o-h">
+    <div class="wrap">
+      <span class="eyebrow" id="o-h">Where the name comes from</span>
+      <div class="ac-dc" style="margin-top:24px" aria-label="Alternating plus Direct equals Alterect"><span><b>Alter</b>nating</span><span>+</span><span>Dir<b>ect</b></span></div>
+      <svg class="wave" viewBox="0 0 900 80" aria-hidden="true"><path d="M0 40 C 37 0, 75 0, 112 40 S 187 80, 225 40 S 300 0, 337 40 S 412 80, 450 40" stroke="#F4F1EA" opacity=".6"/><path d="M450 40 H 900" stroke="#E10600"/></svg>
+      <p id="origin"></p>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" aria-labelledby="faq-h">
+    <div class="wrap" style="max-width:900px">
+      <span class="eyebrow">Questions</span><h2 id="faq-h" style="margin:14px 0 30px">Good to know.</h2>
+      <div class="faq" id="faqlist"></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:20px" aria-labelledby="c-h">
+    <div class="wrap">
+      <div class="contact rv">
+        <div><span class="eyebrow">Talk to us</span><h2 id="c-h" style="margin:14px 0 18px">Planning a charger for your site?</h2><a class="mail" href="mailto:support@alterectplug.in">support@alterectplug.in</a><p class="muted" style="margin:14px 0 0">Hyderabad, India. We reply within two business days.</p></div>
+        <div class="btn-row"><a class="btn btn-red" href="quote.html#request">Request install</a><a class="btn" href="stations.html">Find a charger</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alterect Plug · the control room for every charger you run</title>
+<meta name="description" content="Network health, sessions and returns for charging hosts and fleets. Chargers installed end to end, monitored over OCPP 2.0.1 from day one.">
+<meta name="theme-color" content="#0E1013">
+<link rel="icon" href="../shared/img/brand/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="hdr"></header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <span class="lbl lbl-g">// Operator view · hosts and fleets</span>
+        <h1>Every charger.<br><span>One screen.</span></h1>
+        <p class="lead">Alterect Plug installs your chargers, puts them on the network, and shows you every stall, session and rupee from the day they go live. Drivers get one app and one wallet across every network.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn btn-g" href="stations.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Find a charger</a>
+        <a class="btn btn-r" href="quote.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Get a charger installed</a>
+      </div>
+    </div>
+    <div class="dash" id="dash">
+      <div class="pnl kpi g" id="k1"></div>
+      <div class="pnl kpi" id="k2"></div>
+      <div class="pnl kpi a" id="k3"></div>
+      <div class="pnl kpi" id="k4"></div>
+      <div class="pnl d-log corner">
+        <div class="pnl-h"><span class="t"><span class="lt available"></span>OCPP event log</span><span class="tag sample">Sample feed</span></div>
+        <div class="log" id="log" tabindex="0" aria-label="Sample OCPP event feed"><div class="log-in" id="logIn"></div></div>
+      </div>
+      <div class="pnl d-status">
+        <div class="pnl-h"><span class="t">Station status</span><a class="tag live" href="stations.html" style="text-decoration:none">Open finder →</a></div>
+        <div id="stat"></div>
+      </div>
+      <div class="pnl d-map radar">
+        <div class="pnl-h"><span class="t">Hyderabad grid</span><span class="tag">From Hitec City</span></div>
+        <div id="radar"></div>
+      </div>
+    </div>
+    <p class="note">Station data, network figures and the event feed are sample content.</p>
+  </div>
+</section>
+
+<section class="sec" id="problems">
+  <div class="wrap">
+    <div class="sec-head split"><div><span class="lbl">Incident report</span><h2>Four faults drivers hit today. Resolved.</h2></div><p class="lead">The charging network is only as good as the worst stall a driver meets. These are the four we built the platform to close.</p></div>
+    <div class="inc" id="inc"></div>
+  </div>
+</section>
+
+<section class="sec" id="roi">
+  <div class="wrap">
+    <div class="sec-head split"><div><span class="lbl">Host ROI dashboard</span><h2>When does the charger pay for itself?</h2></div><p class="lead">Move the sliders to your site: sessions a day, energy per session, what you charge and what you pay. The payback line redraws as you go.</p></div>
+    <div id="roiW"></div>
+  </div>
+</section>
+
+<section class="sec" id="depot">
+  <div class="wrap">
+    <div class="sec-head split"><div><span class="lbl">Fleet depot planner</span><h2>How many chargers does your fleet need?</h2></div><p class="lead">Tell us the fleet size, daily distance and how long vehicles sit at the depot. We suggest a starting charger mix you can drop straight into a quote.</p></div>
+    <div class="depot" id="depotW"></div>
+  </div>
+</section>
+
+<section class="sec" id="hardware">
+  <div class="wrap">
+    <div class="sec-head split"><div><span class="lbl">Hardware modules</span><h2>Three chargers. Prices in the open.</h2></div><p class="lead">Each one ships with installation, OCPP 2.0.1 and a live feed into your dashboard.</p></div>
+    <div class="hw" id="hw"></div>
+  </div>
+</section>
+
+<section class="sec" id="install">
+  <div class="wrap">
+    <div class="sec-head split"><div><span class="lbl">Deployment pipeline</span><h2>Permit to power, in four stages.</h2></div><p class="lead">One team runs the survey, the permits, the DISCOM application, the wiring and the commissioning. You get one contact and a charger that reports in from day one.</p></div>
+    <div class="pipe" id="pipe"></div>
+    <div class="ctas" style="margin-top:14px;justify-content:flex-start"><a class="btn btn-r" href="quote.html">Request install</a><a class="btn btn-o" href="#roi">Run the numbers</a></div>
+  </div>
+</section>
+
+<section class="sec" id="network">
+  <div class="wrap">
+    <div class="sec-head"><span class="lbl">Network</span><h2>Built for drivers too.</h2></div>
+    <div class="mets" id="mets"></div>
+    <p class="note">Network figures are sample content, copied from the current site; confirm before launch.</p>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="lbl">Operator's note</span><h2>Why we built it.</h2></div>
+    <div class="oplog" id="oplog"></div>
+    <div class="pnl acdc" id="acdc" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="lbl">Help</span><h2>Questions</h2></div>
+    <div class="faq" id="faqL"></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="pnl cstrip"><div><span class="lbl">Open a ticket</span><h2>Put a charger on your site.</h2><p class="lead" style="margin:8px 0 0">Send us the site and we reply within two business days.</p></div>
+      <div class="acts"><a class="btn btn-r" href="quote.html">Request install</a><a class="btn btn-o" href="mailto:support@alterectplug.in" style="text-transform:none;letter-spacing:0">support@alterectplug.in</a></div></div>
+  </div>
+</section>
+</main>
+<footer id="ftr"></footer>
+
+<script>window.AP_NS='v9-control-room';</script>
+<script src="../shared/data.js"></script>
+<script src="../shared/razorpay-config.js"></script>
+<script src="../shared/plug.js"></script>
+<script src="js/app.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

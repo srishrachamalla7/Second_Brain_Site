@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your quote · Alterect Plug</title>
+<meta name="description" content="Bill of materials, site data and a request for survey.">
+<meta name="theme-color" content="#0C1222">
+<link rel="icon" href="../shared/img/brand/logo-mark-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>window.AP_NS='v5-blueprint';</script>
+<script src="../shared/data.js"></script>
+<script src="../shared/razorpay-config.js"></script>
+<script src="../shared/plug.js"></script>
+</head>
+<body data-page="quote">
+<main id="main">
+  <section class="phero">
+    <div class="wrap">
+      <div class="zone"><b>Q-04</b>Bill of materials</div>
+      <h1>Your quote.</h1>
+      <p class="lead" style="margin:0">Indicative hardware prices. Installation, civil and DISCOM work are priced after the site survey. We reply within two business days.</p>
+    </div>
+  </section>
+  <section style="padding-bottom:60px">
+    <div class="wrap q-grid">
+      <div style="display:grid;gap:20px">
+        <div class="bom" id="bom"></div>
+        <form class="panel" id="siteForm" aria-labelledby="sd-h">
+          <div class="panel-h"><h2 id="sd-h">Site data</h2><span class="lbl m">Form SD-1</span></div>
+          <div class="panel-b">
+            <div class="form-grid two">
+              <label class="field"><span>Site type</span><select class="select" name="type"><option value="home">Home or villa</option><option value="apartment">Apartment</option><option value="office">Office</option><option value="retail">Retail or hotel</option><option value="highway">Highway</option><option value="depot">Fleet depot</option></select></label>
+              <label class="field"><span>City</span><input class="input" name="city" autocomplete="address-level2"></label>
+            </div>
+            <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="flabel" style="margin-bottom:8px">Supply</legend><div class="seg"><label><input type="radio" name="supply" value="single-phase"><span>Single-phase</span></label><label><input type="radio" name="supply" value="three-phase"><span>Three-phase</span></label></div></fieldset>
+            <label class="field"><span>Parking</span><select class="select" name="parking"><option value="">Choose one</option><option value="private covered">Private, covered</option><option value="private open">Private, open</option><option value="basement">Basement</option><option value="public lot">Public lot</option></select></label>
+            <p class="note" id="siteSaved" aria-live="polite" style="margin:0"></p>
+          </div>
+        </form>
+      </div>
+      <div class="q-side" style="display:grid;gap:20px">
+        <div class="totals" id="totals" aria-live="polite"></div>
+        <form class="panel" id="reqForm" novalidate aria-labelledby="request">
+          <div class="panel-h"><h2 id="request" tabindex="-1">Request for survey</h2><span class="lbl m">Form RFS-1</span></div>
+          <div class="panel-b">
+            <div class="form-grid two">
+              <label class="field"><span>First name</span><input class="input" name="first" autocomplete="given-name" required aria-describedby="e-first"><span class="err" id="e-first"></span></label>
+              <label class="field"><span>Last name</span><input class="input" name="last" autocomplete="family-name" required aria-describedby="e-last"><span class="err" id="e-last"></span></label>
+            </div>
+            <label class="field"><span>Email</span><input class="input" type="email" name="email" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email"></span></label>
+            <label class="field"><span>Phone (optional)</span><input class="input" type="tel" name="phone" autocomplete="tel" aria-describedby="e-phone"><span class="err" id="e-phone"></span></label>
+            <label class="field"><span>Project scope</span><select class="select" name="scope" required aria-describedby="e-scope"><option value="">Choose one</option><option>Home charger</option><option>Commercial site</option><option>Fleet depot</option><option>Highway hub</option><option>Something else</option></select><span class="err" id="e-scope"></span></label>
+            <label class="field"><span>Message (optional)</span><textarea class="input" name="message" rows="4"></textarea></label>
+            <button class="btn btn-red" type="submit">Send request</button>
+            <p class="okmsg" id="reqOk" hidden role="status">Your email app will open with the request filled in. We reply within two business days.</p>
+            <p class="note" style="margin:0">Opens your email app addressed to support@alterectplug.in with the bill of materials and site data included.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>

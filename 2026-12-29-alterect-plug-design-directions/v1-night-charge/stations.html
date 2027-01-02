@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find a charger · Alterect Plug</title>
+<meta name="description" content="Every charging station on one map: status, kW, price, a 15-minute hold and directions.">
+<meta name="theme-color" content="#07080B">
+<link rel="icon" href="../shared/img/brand/logo-mark-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>window.AP_NS='v1-night-charge';</script>
+<script src="../shared/data.js"></script>
+<script src="../shared/razorpay-config.js"></script>
+<script src="../shared/plug.js"></script>
+</head>
+<body data-page="stations">
+<main id="main">
+  <section class="phero">
+    <div class="wrap">
+      <span class="eyebrow">Find a charger</span>
+      <h1>Every lit bay in the city.</h1>
+      <p class="lead">Filter by power and connector, check the stalls that are free, hold one for 15 minutes and drive over.</p>
+      <p class="sample-note">Station data is sample content.</p>
+    </div>
+  </section>
+  <section style="padding-bottom:60px">
+    <div class="wrap">
+      <div class="filters" role="search" aria-label="Filter stations">
+        <div class="chipbar" role="group" aria-label="Charger type">
+          <button class="fchip" type="button" data-kind="" aria-pressed="true">All</button>
+          <button class="fchip" type="button" data-kind="DC" aria-pressed="false">DC fast</button>
+          <button class="fchip" type="button" data-kind="AC" aria-pressed="false">AC</button>
+          <button class="fchip avail" type="button" id="fAvail" aria-pressed="false">Available now</button>
+        </div>
+        <div class="frow">
+          <label class="field"><span>City</span><select class="select" id="fCity"></select></label>
+          <label class="field"><span>Connector</span><select class="select" id="fConn"></select></label>
+        </div>
+      </div>
+      <div class="st-layout">
+        <div class="st-map">
+          <svg id="stMap" viewBox="0 0 100 90" role="group" aria-label="Map of stations"></svg>
+          <span class="lbl" id="mapLbl"></span>
+          <div class="legend" aria-hidden="true"><span><i style="background:#3DDC97"></i>Available</span><span><i style="background:#FFB020"></i>Busy</span><span><i style="background:#FF4D45"></i>Full</span></div>
+        </div>
+        <div>
+          <p class="count" id="stCount" aria-live="polite"></p>
+          <div class="bays" id="stList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-in">
+      <button class="sheet-close" type="button" id="sheetClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div id="sheetBody"></div>
+    </div>
+  </dialog>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>

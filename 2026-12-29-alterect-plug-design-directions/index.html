@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alterect Plug | Nine directions for the new website</title>
+<meta name="description" content="Nine design directions for the new Alterect Plug website, each a working mini-site on Alterect Plug's own chargers, prices and story.">
+<link rel="icon" href="shared/img/brand/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0C1222;--red:#E10600;--ink:#0A0A0A;--grey:#6B6B6B;--line:#E5E5E5;--bg:#F6F6F4}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Inter Tight",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 8px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img.mark{width:44px;height:44px}
+.brand img.word{height:16px;width:auto}
+.hero{padding:40px 0 28px;display:grid;gap:28px}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);display:flex;align-items:center;gap:8px}
+.eyebrow:before{content:"";width:8px;height:8px;background:var(--red)}
+h1{font-size:clamp(36px,7vw,84px);line-height:.98;letter-spacing:-.035em;margin:14px 0 0;font-weight:800;max-width:14ch}
+h1 em{font-style:normal;color:var(--red)}
+.how{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;max-width:760px}
+.how h2{font-size:15px;margin:0 0 10px;letter-spacing:.01em}
+.how ol{margin:0;padding-left:20px;color:#333}
+.how li{margin:4px 0}
+.grid{display:grid;grid-template-columns:1fr;gap:22px;padding:18px 0 60px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1.25fr 1fr;align-items:end}}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease;text-decoration:none}
+.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(12,18,34,.35)}
+.card:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.shot{position:relative;aspect-ratio:4/5;overflow:hidden;background:#e9e9e6}
+.shot img{position:absolute;left:0;top:0;width:100%;height:auto;transition:transform 5s ease}
+.card:hover .shot img{transform:translateY(calc(-100% + 100cqh))}
+.shot{container-type:size}
+.num{position:absolute;bottom:14px;left:14px;font-family:"JetBrains Mono",monospace;font-size:12px;background:var(--ink);color:#fff;border-radius:999px;padding:5px 10px}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{margin:0;font-size:24px;letter-spacing:-.02em}
+.concept{margin:0;color:#333}
+.body ul{margin:0;padding-left:18px;color:#444;font-size:14.5px}
+.body li{margin:3px 0}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.sw{display:flex;gap:6px}
+.sw i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12);display:block}
+.open{font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;min-height:44px}
+.open svg{transition:transform .2s}.card:hover .open svg{transform:translateX(4px)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--grey);font-size:13.5px}
+@media(prefers-reduced-motion:reduce){.card,.shot img,.open svg{transition:none}.card:hover .shot img{transform:none}}
+</style>
+</head>
+<body>
+<header class="wrap"><div class="brand"><img class="mark" src="shared/img/brand/logo-mark.png" alt="Alterect Plug logo"><img class="word" src="shared/img/brand/wordmark.png" alt="Alterect Plug"></div></header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">New website · nine directions</p>
+      <h1>Nine ways to plug into <em>every</em> charger.</h1>
+    </div>
+    <div class="how">
+      <h2>How to review</h2>
+      <ol>
+        <li>Open each one on your phone first, then on a laptop.</li>
+        <li>Try it like a driver: find a charger, pick your car, hold a stall.</li>
+        <li>Try it like a host: open a charger, add it to a quote, check the payback.</li>
+        <li>Tell us which feels most like Alterect Plug, and anything you would borrow from another.</li>
+      </ol>
+    </div>
+  </section>
+  <section class="grid" id="grid" aria-label="Design directions"></section>
+</main>
+<footer class="wrap">Every direction uses Alterect Plug's own logo, chargers, prices and founder story. Station data, network figures, routes and calculator assumptions are sample content. Payments run in simulated mode.</footer>
+<script>
+var D=[
+ ['v1-night-charge','Night Charge','Cinematic and dark, like pulling into a lit hub at night. Every number glows.',['Your own night hero with a red light sweep and a charge ring','Charge-time display: pick a car, see minutes and rupees','Stations shown as lit bays with live-style status'],['#07080B','#15171C','#E10600','#F4F1EA']],
+ ['v2-live-map','Live Map','The website is the app: open it and you are on the map of Hyderabad.',['Full-screen city map with status pins','Bottom sheet with nearest stations and a 15-minute hold','Navigate straight to Google Maps'],['#F3F4F1','#0C1222','#E10600','#12B76A']],
+ ['v3-current-affairs','Current Affairs','A printed journal built on the name: Tesla\'s AC meets Edison\'s DC.',['Magazine cover, contents and drop caps','Founder\'s words as the pull quote','Stations as a printed timetable'],['#F4EFE6','#141414','#E10600','#0C1222']],
+ ['v4-choose-your-charge','Choose Your Charge','"What brings you here?" Driver, host, fleet or home, and the site re-arranges itself for you.',['Four big choices that re-tint and re-order every page','Three-question quiz that recommends a charger','Bright bento layout with payback and savings'],['#2B4BFF','#D7FF3A','#ECE9FF','#E10600']],
+ ['v5-blueprint','Blueprint','An engineer\'s drawing set: every charger a spec sheet, every install a schematic.',['Line drawings that draw themselves with dimension callouts','"Permit to power" as a wiring schematic','Supply calculator that picks the charger that fits'],['#0C1222','#13203A','#7FD1FF','#E10600']],
+ ['v6-quiet-current','Quiet Current','Calm, premium and minimal: the product, lots of air, one red dot.',['Large product photography with a slow crossfade','Side-by-side compare of the three chargers','"How much power do I need?" in two questions'],['#FFFFFF','#F5F5F3','#1D1F23','#E10600']],
+ ['v7-one-wallet','One Wallet','Sells the app: tap through a live phone from find, to plug, to pay.',['Interactive phone you can tap in the hero','Plug & Charge session with the cost ticking up','Wallet top-up and history'],['#E9E4FF','#DDF7EE','#FFE6DA','#E10600']],
+ ['v8-highway-atlas','Highway Atlas','Plan the road trip: Hyderabad to Bengaluru, Vijayawada or Warangal, stop by stop.',['A green highway sign that is the trip planner','Road strip with every charging stop, minute and rupee','City stations as exit signs'],['#0F6B3A','#FFFFFF','#2A2C2E','#FFC72C']],
+ ['v9-control-room','Control Room','The operator\'s view: network health, sessions and payback for hosts and fleets.',['Mission-control dashboard with status lights','Payback chart that moves with your numbers','Telemetry panel and charging curve for each station'],['#0E1013','#171A1F','#3DFF9A','#E10600']]
+];
+var g=document.getElementById('grid');
+g.innerHTML=D.map(function(d,i){var n=String(i+1).padStart(2,'0');return '<a class="card" href="'+d[0]+'/index.html"><div class="shot"><img src="gallery/'+d[0]+'.jpg" alt="Phone view of the '+d[1]+' direction" loading="'+(i<3?'eager':'lazy')+'"><span class="num">'+n+'</span></div><div class="body"><h3>'+d[1]+'</h3><p class="concept">'+d[2]+'</p><ul>'+d[3].map(function(b){return '<li>'+b+'</li>'}).join('')+'</ul><div class="foot"><span class="sw" aria-hidden="true">'+d[4].map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</span><span class="open">Open <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2"/></svg></span></div></div></a>'}).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alterect Plug · Every charger, one wallet</title>
+<meta name="description" content="Find and hold a charging stall on any network, or get an Alterect charger specified and installed.">
+<meta name="theme-color" content="#0C1222">
+<link rel="icon" href="../shared/img/brand/logo-mark-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>window.AP_NS='v5-blueprint';</script>
+<script src="../shared/data.js"></script>
+<script src="../shared/razorpay-config.js"></script>
+<script src="../shared/plug.js"></script>
+</head>
+<body data-page="home">
+<main id="main">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="hero-frame">
+        <div class="ticks-x" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+        <div class="ticks-y" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="lbl">Drawing A-01 · Universal charging</span>
+            <h1 id="h1">Every charger, <span class="c">one wallet.</span> <span class="u">Specified</span> to the last amp.</h1>
+            <p class="lead">Find and hold a stall on any network in Hyderabad, or have an Alterect charger surveyed, permitted, wired and commissioned at your site.</p>
+            <div class="btn-row"><a class="btn btn-red" href="stations.html">Find a charger <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="btn" href="quote.html#request">Request install</a></div>
+          </div>
+          <div class="drawing" id="heroDraw"></div>
+        </div>
+        <dl class="titleblock">
+          <div class="p"><img src="../shared/img/brand/logo-mark-white.png" alt="" width="26" height="26"><div><dt>Project</dt><dd>Alterect Plug</dd></div></div>
+          <div><dt>Drawing</dt><dd>Universal platform</dd></div>
+          <div><dt>Standards</dt><dd>ISO 15118 · OCPP 2.0.1 · OCPI 2.2.1</dd></div>
+          <div><dt>Location</dt><dd>Hyderabad, IN</dd></div>
+          <div><dt>Sheet / Rev</dt><dd>A-01 / C</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="p-h" style="padding-bottom:40px">
+    <div class="wrap">
+      <div class="zone"><b>A-02</b>Two routes in</div>
+      <h2 id="p-h" class="vh">Choose your route</h2>
+      <div class="paths">
+        <a class="path rv" href="stations.html"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle class="ln" cx="32" cy="26" r="12"/><path class="ln" d="M32 38 V58 M20 26 H44 M32 14 V38"/><circle class="ln red" cx="32" cy="26" r="3"/></svg><span class="lbl">For drivers</span><h3>Find a charger</h3><p>Status, kW, connector and ₹/kWh for every station, a 15-minute stall hold and turn-by-turn directions.</p><span class="arr">Open the station schedule <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
+        <a class="path rv" href="#load"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect class="ln" x="20" y="8" width="24" height="40" rx="2"/><rect class="ln" x="25" y="14" width="14" height="9"/><path class="ln" d="M14 56 H50 M32 48 V56"/><path class="ln red" d="M27 30 H37"/></svg><span class="lbl">For homes, hosts and fleets</span><h3>Get a charger installed</h3><p>Check what your supply can take, pick the charger that fits and let one team carry it from survey to switch-on.</p><span class="arr">Run the load check <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="r-h" style="padding-top:40px">
+    <div class="wrap">
+      <div class="zone"><b>A-03</b>Revision schedule</div>
+      <div class="head2"><h2 id="r-h">Four faults, revised.</h2><p class="lead" style="margin:0">What a driver meets today, struck through, and what the platform changes.</p></div>
+      <div class="revtable" id="revs"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="load" aria-labelledby="l-h">
+    <div class="wrap">
+      <div class="zone"><b>A-04</b>Load calculation</div>
+      <div class="head2"><h2 id="l-h">Will it fit your supply?</h2><p class="lead" style="margin:0">Enter the sanctioned load from your electricity bill and the most you use at once. The sheet recommends a charger and flags what needs revising.</p></div>
+      <form class="calc" id="loadForm">
+        <div class="calc-in">
+          <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="flabel" style="margin-bottom:8px">Site</legend>
+            <div class="seg" style="--n:3"><label><input type="radio" name="site" value="home" checked><span>Home</span></label><label><input type="radio" name="site" value="building"><span>Building</span></label><label><input type="radio" name="site" value="highway"><span>Highway / fleet</span></label></div></fieldset>
+          <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="flabel" style="margin-bottom:8px">Supply</legend>
+            <div class="seg"><label><input type="radio" name="supply" value="single" checked><span>Single-phase</span></label><label><input type="radio" name="supply" value="three"><span>Three-phase</span></label></div></fieldset>
+          <div class="form-grid two">
+            <label class="field"><span>Sanctioned load (kW)</span><input class="input" type="number" inputmode="decimal" name="sanc" value="10" min="0" step="0.5"></label>
+            <label class="field"><span>Peak use today (kW)</span><input class="input" type="number" inputmode="decimal" name="peak" value="4" min="0" step="0.5"></label>
+          </div>
+          <p class="note" style="margin:0">A guide only. The site survey measures the real load before anything is installed.</p>
+        </div>
+        <div class="calc-out">
+          <span class="flabel">Load diagram</span>
+          <div><div class="meter" aria-hidden="true"><span class="used" id="mUsed"></span><span class="need" id="mNeed"></span><span id="mSanc" style="position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px dashed var(--paper)"></span></div>
+          <div class="meter-l"><span>0</span><span>Hatched: in use · Block: charger · Dashed: sanctioned</span><span id="mMax"></span></div></div>
+          <div class="verdict" id="verdict" aria-live="polite"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="s-h">
+    <div class="wrap">
+      <div class="zone"><b>A-05</b>Station schedule</div>
+      <div class="head2"><h2 id="s-h">Nearest stations to Hitec City.</h2><div><p class="lead" style="margin:0 0 10px">Status is read from the charger over OCPP and OCPI, not copied from a feed.</p><a class="tlink" href="stations.html">Full schedule and site plan</a></div></div>
+      <div class="mini-sched" id="miniSched"></div>
+      <div class="metrics" id="metrics"></div>
+      <p class="note" style="margin-top:10px">* Sample figures. Station data and network figures are sample content.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="chargers" aria-labelledby="c-h">
+    <div class="wrap">
+      <div class="zone"><b>A-06</b>Equipment schedule</div>
+      <div class="head2"><h2 id="c-h">Three units. Every spec on the sheet.</h2><p class="lead" style="margin:0">Prices as listed, plus installation. Open a sheet for the full drawing, payback and comparison.</p></div>
+      <div class="units" id="units"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="install" aria-labelledby="i-h">
+    <div class="wrap">
+      <div class="zone"><b>A-07</b>Single-line diagram</div>
+      <div class="head2"><h2 id="i-h">Permit to power.</h2><div><p class="lead" style="margin:0 0 16px">Follow the circuit from survey to the first session. One team carries every step.</p><a class="btn btn-red" href="quote.html#request">Request install</a></div></div>
+      <div class="schem" id="schem"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="about" aria-labelledby="f-h">
+    <div class="wrap">
+      <div class="zone"><b>A-08</b>Design intent</div>
+      <div class="founder">
+        <div class="q rv"><span class="lbl" id="f-h">From the founder</span><blockquote id="fquote"></blockquote><div class="who" id="fwho"></div></div>
+        <div class="story rv" id="fstory"></div>
+      </div>
+      <div class="origin" style="margin-top:16px">
+        <div><span class="lbl">Name origin</span><p class="lead" id="origin" style="margin:10px 0 0"></p></div>
+        <svg viewBox="0 0 520 140" role="img" aria-label="An alternating current wave and a direct current line joining into one">
+          <text x="0" y="22" fill="#7C8CA8" font-family="IBM Plex Mono" font-size="11">AC · TESLA</text>
+          <path class="ln" d="M0 50 C 25 20, 45 20, 70 50 S 115 80, 140 50 S 185 20, 210 50 S 255 80, 280 70"/>
+          <text x="0" y="132" fill="#7C8CA8" font-family="IBM Plex Mono" font-size="11">DC · EDISON</text>
+          <path class="ln hv" d="M0 110 H200 Q 260 110 280 80"/>
+          <path class="ln red" d="M280 75 H520" style="stroke-width:3"/>
+          <circle cx="280" cy="75" r="5" fill="#E10600"/>
+          <text x="300" y="62" fill="#EAF2FF" font-family="IBM Plex Mono" font-size="13">ALTER + ECT = ALTERECT</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq-s" aria-labelledby="q-h" style="padding-top:20px">
+    <div class="wrap" style="max-width:920px">
+      <div class="zone"><b>A-09</b>General notes</div>
+      <h2 id="q-h" style="margin-bottom:26px">Questions, answered.</h2>
+      <div class="faq" id="faq"></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" aria-labelledby="ct-h">
+    <div class="wrap">
+      <div class="contact rv"><div><span class="lbl">Contact</span><h2 id="ct-h" style="margin:12px 0 16px">Send us your site.</h2><a class="mail" href="mailto:support@alterectplug.in">support@alterectplug.in</a><p class="note" style="margin:12px 0 0;font-size:13px">Hyderabad, India · Installation requests answered within two business days.</p></div>
+      <div class="btn-row"><a class="btn btn-red" href="quote.html#request">Request install</a><a class="btn" href="stations.html">Find a charger</a></div></div>
+    </div>
+  </section>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>

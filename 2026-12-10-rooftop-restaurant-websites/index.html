@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooftop restaurant websites · Selected work</title>
+<meta name="theme-color" content="#0c0a09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='36' r='18' fill='%23e8a24a'/%3E%3Crect x='6' y='40' width='52' height='4' rx='2' fill='%230c0a09'/%3E%3Crect x='12' y='48' width='40' height='3' rx='1.5' fill='%23e8a24a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0a09;--ink:#f5efe6;--mute:#a89f92;--line:#2a2420;--sun:#e8a24a;--sun2:#ff7a59}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:#3a302a var(--bg);scrollbar-width:thin}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#3a302a;border-radius:9px}::-webkit-scrollbar-thumb:hover{background:var(--sun)}
+::selection{background:var(--sun);color:#1a120b}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.hero{position:relative;min-height:78vh;display:grid;place-items:center;text-align:center;padding:90px 22px 70px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(v7-hyderabad/img/city-sunset.jpg) center/cover}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,10,9,.55) 0%,rgba(12,10,9,.35) 40%,rgba(12,10,9,.92) 88%,var(--bg) 100%),radial-gradient(60% 50% at 50% 70%,rgba(232,162,74,.25),transparent 70%)}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--sun);font-weight:600}
+h1{font-family:Fraunces,serif;font-weight:300;font-size:clamp(38px,7vw,84px);line-height:1.02;letter-spacing:-.02em;margin:18px auto 18px;max-width:14ch}
+h1 em{font-style:italic;color:var(--sun)}
+.lede{color:#d8cfc3;max-width:56ch;margin:0 auto;font-size:clamp(15px,1.6vw,18px);line-height:1.6}
+.stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;margin-top:34px}
+.stats div{text-align:center}.stats b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:30px;color:var(--ink)}.stats span{font-size:12px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+.featured{display:grid;grid-template-columns:1.25fr 1fr;gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;margin:10px 0 56px;background:#14110f}
+.featured .pic{min-height:420px;background:center/cover;position:relative}
+.featured .txt{padding:44px 40px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.06em;padding:7px 12px;border-radius:99px;background:rgba(232,162,74,.12);color:var(--sun);border:1px solid rgba(232,162,74,.3);width:max-content}
+.featured h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(34px,4vw,52px);line-height:1}
+.loc{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
+.loc svg{flex:none}
+.featured p{color:#cfc6ba;line-height:1.65}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--sun);color:#1a120b;font-weight:700;padding:14px 22px;border-radius:99px;width:max-content;transition:transform .25s,background .25s;min-height:48px}
+.btn:hover,.btn:focus-visible{background:#ffbf6b;transform:translateY(-2px);outline:none}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 22px}
+.sec-h h3{font-family:Fraunces,serif;font-weight:400;font-size:clamp(26px,3vw,36px)}
+.sec-h p{color:var(--mute);font-size:14px;max-width:40ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{position:relative;border-radius:20px;overflow:hidden;background:#14110f;border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s;display:flex;flex-direction:column}
+.card:hover,.card:focus-visible{transform:translateY(-6px);border-color:rgba(232,162,74,.55);box-shadow:0 30px 60px -30px rgba(232,162,74,.35);outline:none}
+.card .pic{aspect-ratio:4/3;background:center/cover;position:relative;overflow:hidden}
+.card .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(12,10,9,.85))}
+.card .num{position:absolute;top:14px;left:14px;z-index:1;font-size:11px;font-weight:700;letter-spacing:.14em;background:rgba(12,10,9,.6);backdrop-filter:blur(6px);padding:7px 10px;border-radius:99px;color:var(--ink)}
+.card .city{position:absolute;left:18px;bottom:14px;z-index:1;font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px}
+.card .body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h4{font-family:Fraunces,serif;font-weight:400;font-size:28px;line-height:1.05}
+.card .style{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sun);font-weight:600}
+.card p{color:var(--mute);font-size:14px;line-height:1.55;flex:1}
+.card .go{margin-top:8px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.card:hover .go{color:var(--sun)}
+.feats{margin:70px 0 40px;border-top:1px solid var(--line);padding-top:46px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.feats div{display:flex;flex-direction:column;gap:6px}
+.feats b{font-family:Fraunces,serif;font-weight:500;font-size:19px}
+.feats span{color:var(--mute);font-size:14px;line-height:1.55}
+.feats i{font-style:normal;color:var(--sun);font-size:12px;font-weight:700;letter-spacing:.14em}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center;padding:30px 22px 40px;line-height:1.7}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.feats{grid-template-columns:repeat(2,1fr)}.featured{grid-template-columns:1fr}.featured .pic{min-height:300px}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.feats{grid-template-columns:1fr}.featured .txt{padding:28px 22px}.sec-h{flex-direction:column;align-items:start}.hero{min-height:86vh}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div>
+    <div class="eyebrow">Rooftop &amp; restaurant websites</div>
+    <h1>Websites made for <em>golden hour</em></h1>
+    <p class="lede">Seven rooftop restaurants, seven cities, seven different looks. Each one takes table bookings on a live floor plan, offers a 360° walk-through, and runs its own loyalty card, all built for the phone first.</p>
+    <div class="stats">
+      <div><b>7</b><span>Restaurants</span></div>
+      <div><b>6</b><span>Countries</span></div>
+      <div><b>360°</b><span>Virtual tours</span></div>
+      <div><b>100%</b><span>Mobile-first</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <a class="featured" href="v7-hyderabad/index.html" aria-label="Open Qandeel, Hyderabad">
+    <div class="pic" style="background-image:url(v7-hyderabad/img/city-night.jpg)"></div>
+    <div class="txt">
+      <span class="tag">India · Telangana</span>
+      <h2>Qandeel</h2>
+      <div class="loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Jubilee Hills, Hyderabad</div>
+      <p>A rooftop restaurant and lounge above Hyderabad. The look is "Nizami Nights": emerald, pearl and antique gold, with Charminar arches. The menu is Hyderabadi, from dum biryani and haleem to Irani chai.</p>
+      <span class="btn">Open the site <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+
+  <div class="sec-h">
+    <h3>Around the world</h3>
+    <p>Each one has its own look, menu, language and booking flow.</p>
+  </div>
+  <div class="grid">
+    <a class="card" href="v1-golden-hour/index.html"><div class="pic" style="background-image:url(v1-golden-hour/img/city-sunset.jpg)"><span class="num">01</span><span class="city">Bratislava · Slovakia</span></div><div class="body"><span class="style">Black &amp; gold fine dining</span><h4>Solenne</h4><p>A rooftop restaurant and bar facing the castle and the Danube. Modern Central European plates in gold-framed calm.</p><span class="go">Open site →</span></div></a>
+    <a class="card" href="v2-dusk-waves/index.html"><div class="pic" style="background-image:url(v2-dusk-waves/img/city-sunset.jpg)"><span class="num">02</span><span class="city">Lisbon · Portugal</span></div><div class="body"><span class="style">Waves &amp; azulejo</span><h4>Casa Ondina</h4><p>A rooftop terrace and lounge over the Tagus. Soft wavy shapes, terracotta and blue tiles, petiscos at sunset.</p><span class="go">Open site →</span></div></a>
+    <a class="card" href="v3-after-dark/index.html"><div class="pic" style="background-image:url(v3-after-dark/img/city-night.jpg)"><span class="num">03</span><span class="city">Dubai Marina · UAE</span></div><div class="body"><span class="style">Skyline after dark</span><h4>Nocturne</h4><p>A sky lounge among the Marina towers. Night skies, neon glow, Levantine grill and signature mocktails.</p><span class="go">Open site →</span></div></a>
+    <a class="card" href="v4-sunset-timeline/index.html"><div class="pic" style="background-image:url(v4-sunset-timeline/img/city-sunset.jpg)"><span class="num">04</span><span class="city">Oia, Santorini · Greece</span></div><div class="body"><span class="style">The page is a sunset</span><h4>Lykofos</h4><p>Cliffside dining over the caldera. As you scroll, the sky moves from afternoon to sunset to starlight.</p><span class="go">Open site →</span></div></a>
+    <a class="card" href="v5-kakatiya/index.html"><div class="pic" style="background-image:url(v5-kakatiya/img/city-sunset.jpg)"><span class="num">05</span><span class="city">Prague · Czech Republic</span></div><div class="body"><span class="style">Old Town heritage</span><h4>Stověží</h4><p>A heritage rooftop above Malá Strana. Gothic arches, burgundy and gold, modern Bohemian cooking.</p><span class="go">Open site →</span></div></a>
+    <a class="card" href="v6-sunset-app/index.html"><div class="pic" style="background-image:url(v6-sunset-app/img/city-night.jpg)"><span class="num">06</span><span class="city">Barcelona · Spain</span></div><div class="body"><span class="style">App-style booking</span><h4>Ocàs</h4><p>A rooftop tapas and vermut terrace in the Eixample. Feels like an app on the phone: tabs, glass cards, two-tap booking.</p><span class="go">Open site →</span></div></a>
+  </div>
+
+  <section class="feats" aria-label="Included in every site">
+    <div><i>01</i><b>Live table selector</b><span>Guests pick their exact table (edge, booth, lounge or private deck) on an interactive floor plan.</span></div>
+    <div><i>02</i><b>360° virtual tour</b><span>Real panoramas of the terrace, bar and lounge, with hotspots you can tap.</span></div>
+    <div><i>03</i><b>Food &amp; drink pairing quiz</b><span>Four quick questions, then a dish, a drink and a dessert picked for the guest.</span></div>
+    <div><i>04</i><b>Events estimator</b><span>Guest count, menu tier and add-ons give an instant quote with tax included.</span></div>
+    <div><i>05</i><b>Spin-the-wheel offer</b><span>A first-visit reward that turns visitors into bookings.</span></div>
+    <div><i>06</i><b>Digital loyalty pass</b><span>Stamps on every visit, with rewards that unlock automatically.</span></div>
+    <div><i>07</i><b>Online menu</b><span>Tabbed, with photos and dietary markers, easy to update.</span></div>
+    <div><i>08</i><b>Sunset countdown</b><span>Shows today's local sunset time and pushes golden-hour slots.</span></div>
+  </section>
+</main>
+<footer>Photography: Pexels · 360° panoramas: Poly Haven (CC0)</footer>
+</body>
+</html>

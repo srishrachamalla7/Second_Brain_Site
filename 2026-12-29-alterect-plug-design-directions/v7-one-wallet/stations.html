@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a charger · Alterect Plug</title>
+<meta name="description" content="Every EV charger on one map: status, stalls open, kW, connector and price per kWh. Hold a stall for 15 minutes.">
+<link rel="icon" href="../shared/img/brand/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="hdr"></header>
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <span class="eyebrow">Find a charger</span>
+      <h1 style="font-size:clamp(2rem,6vw,3.4rem)">Every charger, one map.</h1>
+      <p class="lead">Filter by speed and connector, see who has a stall open, and hold one for 15 minutes while you drive over.</p>
+    </div>
+    <div class="holdbar hold-on" id="holdbar" role="status" aria-live="polite"></div>
+    <div class="filters glass" id="filters">
+      <div class="fchips" role="group" aria-label="Charger type">
+        <button class="fchip" data-kind="" aria-pressed="true">All</button>
+        <button class="fchip" data-kind="DC" aria-pressed="false">DC fast</button>
+        <button class="fchip" data-kind="AC" aria-pressed="false">AC</button>
+        <span style="width:1px;background:rgba(12,18,34,.1);flex:none" aria-hidden="true"></span>
+        <span id="connChips" style="display:contents"></span>
+      </div>
+      <div class="frow">
+        <label class="fchip" style="cursor:pointer"><input type="checkbox" id="avail" style="width:18px;height:18px;accent-color:#E10600"> Available only</label>
+        <label class="sr" for="city" style="position:absolute;left:-9999px">City</label>
+        <select class="fsel" id="city"></select>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="st-layout">
+      <div class="mapbox glass" id="map"></div>
+      <div>
+        <div class="list" id="list"></div>
+        <p class="sample-note">Station data is sample content. Distances are from Hitec City.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<div class="sheet-bg" id="sheetBg"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dName" aria-hidden="true"></aside>
+<footer id="ftr"></footer>
+
+<script>window.AP_NS='v7-one-wallet';</script>
+<script src="../shared/data.js"></script>
+<script src="../shared/razorpay-config.js"></script>
+<script src="../shared/plug.js"></script>
+<script src="js/app.js"></script>
+<script src="js/stations.js"></script>
+</body>
+</html>

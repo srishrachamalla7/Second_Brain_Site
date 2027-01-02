@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Charger | Alterect Plug</title>
+<link rel="icon" href="../shared/img/brand/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="charger">
+<script>window.AP_NS='v6-quiet-current';</script>
+<script src="../shared/data.js"></script>
+<script src="../shared/razorpay-config.js"></script>
+<script src="../shared/plug.js"></script>
+<div id="hdr"></div>
+<main id="main">
+  <div class="wrap"><div class="pdx" id="pd"></div></div>
+  <section class="sec" aria-labelledby="clh">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot"></span><span id="clk"></span></span>
+      <h2 class="h2" id="clh"></h2>
+      <div class="calc" id="calc"></div>
+    </div>
+  </section>
+  <section class="sec mist" aria-labelledby="inh">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot"></span>Included</span>
+      <h2 class="h2" id="inh">Permit to power, <em>by one team.</em></h2>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="cmh">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot"></span>Compare</span>
+      <h2 class="h2" id="cmh">Against the other two.</h2>
+      <div class="cmp" id="cmp"></div>
+    </div>
+  </section>
+</main>
+<div id="ftr"></div>
+<script src="js/common.js"></script>
+<script src="js/compare.js"></script>
+<script>
+(function () {
+  var D = AP_DATA, esc = QC.esc, $ = function (id) { return document.getElementById(id); };
+  var id = new URLSearchParams(location.search).get('id');
+  var p = D.products.find(function (x) { return x.id === id; }) || D.products[0];
+  document.title = p.name + ' | Alterect Plug';
+  $('pd').innerHTML = '<div class="ph"><img src="' + AP_IMG(p.image) + '" alt="' + esc(p.name) + '" width="900" height="1125"></div>' +
+    '<div><span class="eyebrow"><span class="dot"></span>' + esc(p.segment) + ' &middot; ' + esc(p.tag) + '</span><h1>' + esc(p.name.replace('Alterect ', '')) + '</h1><p class="bl">' + esc(p.blurb) + '</p>' +
+    '<div class="price"><b>' + esc(p.priceLabel) + '</b><span>' + (p.priceSub ? 'From ' + esc(p.priceSub) + ', quoted per site' : esc(p.priceNote) + ', GST extra') + '</span></div>' +
+    '<div class="buyacts"><button class="btn btn-ghost" type="button" data-addq>Add to quote</button><a class="btn btn-dark" href="quote.html" data-req>Request install</a></div><p class="added" role="status" aria-live="polite"></p>' +
+    '<dl class="specl"><div><dt>Output</dt><dd>' + esc(p.outputLabel) + (p.outputSub ? ', ' + esc(p.outputSub) : '') + ' ' + p.type + '</dd></div>' +
+    Object.keys(p.specs).map(function (k) { return '<div><dt>' + esc(k) + '</dt><dd>' + esc(p.specs[k]) + '</dd></div>'; }).join('') +
+    '<div><dt>Best for</dt><dd>' + esc(p.bestFor) + '</dd></div><div><dt>Standards</dt><dd>' + D.brand.standards.join(', ') + '</dd></div></dl></div>';
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-addq]')) { APQuote.add(p.id); var n = APQuote.count(); document.querySelector('.added').innerHTML = '<span class="dot"></span>Added. ' + n + ' in your quote. <a href="quote.html">View quote</a>'; }
+    if (e.target.closest('[data-req]') && !APQuote.items().some(function (i) { return i.id === p.id; })) APQuote.add(p.id);
+  });
+
+  var calc = $('calc');
+  function fld(id, lab, v, step, cls) { return '<label for="' + id + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + lab + '<input id="' + id + '" type="number" inputmode="decimal" min="0" step="' + (step || 1) + '" value="' + v + '"></label>'; }
+  function n(id) { var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
+  var run;
+  if (p.id === 'home-pro') {
+    $('clk').textContent = 'Savings'; $('clh').innerHTML = 'What home charging <em>saves you.</em>';
+    calc.innerHTML = '<div class="in"><label for="car" class="full">Your car<select id="car">' + APCharge.cars().map(function (c) { return '<option value="' + c.id + '">' + esc(c.name) + '</option>'; }).join('') + '</select></label>' +
+      fld('km', 'Kilometres a month', 1200, 50, 'full') + fld('ht', 'Home tariff, &#8377;/kWh', D.settings.homeTariff, .5) + fld('pk', 'Petrol cost, &#8377;/km', D.settings.petrolPerKm, .5) +
+      '<p class="note full" style="margin:0">Sample assumptions, editable. Car figures are approximate. Payback includes a sample installation estimate of ' + APFmt.inr(D.settings.roi.installEstimate['home-pro']) + '.</p></div><div class="out" aria-live="polite"></div>';
+    run = function () {
+      D.settings.homeTariff = n('ht'); D.settings.petrolPerKm = n('pk');
+      var s = APCharge.savings({ kmPerMonth: n('km'), carId: $('car').value }), cap = p.price + D.settings.roi.installEstimate['home-pro'];
+      calc.querySelector('.out').innerHTML = '<div class="big"><b>' + APFmt.inr(s.saved) + '</b><span>saved each month against petrol, estimated</span></div><dl><dt>Charging at home</dt><dd>' + APFmt.inr(s.evCost) + '</dd><dt>Petrol, same distance</dt><dd>' + APFmt.inr(s.petrolCost) + '</dd><dt>Charger and installation</dt><dd>' + APFmt.inr(cap) + '</dd><dt>Pays for itself in</dt><dd>' + (s.saved > 0 ? Math.ceil(cap / s.saved) + ' months' : '&mdash;') + '</dd></dl>';
+    };
+  } else {
+    var A = APRoi.calc({ productId: p.id }).assumptions;
+    $('clk').textContent = 'Host return'; $('clh').innerHTML = 'What it could <em>earn.</em>';
+    calc.innerHTML = '<div class="in">' + fld('q', 'Units', 1, 1) + fld('s', 'Sessions a day, each', A.sessionsPerDay) + fld('k', 'kWh per session', A.kwhPerSession) + fld('t', 'Price to drivers, &#8377;/kWh', A.tariff, .5) + fld('e', 'Electricity cost, &#8377;/kWh', A.electricityCost, .5) + fld('f', 'Platform fee, %', A.platformFeePct) +
+      '<p class="note full" style="margin:0">Sample assumptions, editable. Capital cost uses ' + (p.price ? 'the list price' : 'the from-price') + ' and a sample installation estimate of ' + APFmt.inr(A.installEstimate) + ' per unit; the survey sets the real figure.</p></div><div class="out" aria-live="polite"></div>';
+    run = function () {
+      var r = APRoi.calc({ productId: p.id, qty: Math.max(1, n('q')), sessionsPerDay: n('s'), kwhPerSession: n('k'), tariff: n('t'), electricityCost: n('e'), platformFeePct: n('f') });
+      calc.querySelector('.out').innerHTML = '<div class="big"><b>' + APFmt.inr(r.monthlyMargin) + '</b><span>margin each month, estimated</span></div><dl><dt>Energy sold</dt><dd>' + APFmt.num(r.monthlyKwh) + ' kWh</dd><dt>Revenue</dt><dd>' + APFmt.inr(r.monthlyRevenue) + '</dd><dt>Electricity</dt><dd>' + APFmt.inr(-r.monthlyEnergyCost) + '</dd><dt>Platform fee</dt><dd>' + APFmt.inr(-r.monthlyFee) + '</dd><dt>Capital cost</dt><dd>' + APFmt.inr(r.capex) + '</dd><dt>Payback</dt><dd>' + (r.paybackMonths ? Math.ceil(r.paybackMonths) + ' months' : 'Not at these inputs') + '</dd></dl>';
+    };
+  }
+  calc.addEventListener('input', run); calc.addEventListener('change', run); run();
+  $('steps').innerHTML = D.installSteps.map(function (s) { return '<li><span class="n">' + s.n + '</span><div><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></div></li>'; }).join('');
+  QC.compare($('cmp'), p.id);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your quote and install request | Alterect Plug</title>
+<link rel="icon" href="../shared/img/brand/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="quote">
+<script>window.AP_NS='v2-live-map';</script>
+<script src="../shared/data.js"></script>
+<script src="../shared/razorpay-config.js"></script>
+<script src="../shared/plug.js"></script>
+<div id="hdr"></div>
+<main id="main">
+  <div class="wrap">
+    <header style="padding:36px 0 4px">
+      <span class="kicker">Quote and install request</span>
+      <h1 class="h" style="font-size:clamp(32px,6vw,54px);letter-spacing:-.035em;line-height:1.04;margin:12px 0 8px">Plan your charger. We reply within two business days.</h1>
+      <p class="lede" style="color:var(--ink2);max-width:58ch;margin:0">Pick chargers, tell us about the site, and send the request from your own email app. Nothing is charged here.</p>
+    </header>
+    <div class="qgrid">
+      <div class="left">
+        <section class="panel" aria-labelledby="h1q"><h2 id="h1q"><span class="n">1</span>Chargers</h2><div id="items"></div></section>
+      </div>
+      <div>
+        <section class="panel" aria-labelledby="h2q" style="margin-bottom:16px"><h2 id="h2q"><span class="n">2</span>Your site</h2><div id="site"></div></section>
+        <section class="panel" aria-labelledby="h3q"><h2 id="h3q"><span class="n">3</span>Your details</h2>
+          <form id="req" novalidate>
+            <div class="two">
+              <div class="field"><label for="first">First name</label><input id="first" name="first" autocomplete="given-name" required><span class="err">Please add your first name.</span></div>
+              <div class="field"><label for="last">Last name</label><input id="last" name="last" autocomplete="family-name" required><span class="err">Please add your last name.</span></div>
+            </div>
+            <div class="two">
+              <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err">Please add an email we can reply to.</span></div>
+              <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><span class="err">Please add a 10-digit phone number.</span></div>
+            </div>
+            <div class="field"><label for="scope">Project scope</label><select id="scope" name="scope" required><option value="">Choose one</option><option>Home charger</option><option>Apartment or society</option><option>Office or retail site</option><option>Highway or fleet DC hub</option><option>Not sure yet</option></select><span class="err">Please choose a scope.</span></div>
+            <div class="field"><label for="message">Anything else (optional)</label><textarea id="message" name="message" placeholder="Parking type, number of cars a day, sanctioned load if you know it"></textarea></div>
+            <button class="btn btn-red" type="submit" style="width:100%">Send request by email</button>
+            <p class="note" style="margin:10px 0 0">Opens your email app addressed to <span id="em"></span> with everything filled in.</p>
+            <div class="done" role="status" aria-live="polite" id="done">Your email app will open with the request filled in. We reply within two business days.</div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="ftr"></div>
+<script src="js/common.js"></script>
+<script>
+(function () {
+  var D = AP_DATA, esc = LM.esc, $ = function (id) { return document.getElementById(id); };
+  $('em').textContent = D.brand.email;
+  function items() {
+    var its = APQuote.items(), el = $('items');
+    if (!its.length) {
+      el.innerHTML = '<div class="empty"><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="44" y="8" width="32" height="56" rx="8" fill="none" stroke="#0C1222" stroke-width="2.5"/><circle cx="60" cy="36" r="5" fill="#E10600"/><path d="M60 64v6" stroke="#0C1222" stroke-width="2.5"/><path d="M10 74h100" stroke="#DCDFD7" stroke-width="2" stroke-dasharray="4 6"/></svg>' +
+        '<p style="font-weight:800;font-size:18px;margin:0 0 4px">No chargers yet</p><p style="color:var(--mute);margin:0 0 16px">Pick one to see an indicative price, or send the request without one and we will advise.</p>' +
+        '<div style="display:grid;gap:8px">' + D.products.map(function (p) { return '<a class="btn btn-line" href="charger.html?id=' + p.id + '">' + esc(p.name) + '</a>'; }).join('') + '</div></div>';
+      return;
+    }
+    var t = APQuote.totals();
+    el.innerHTML = its.map(function (i) {
+      return '<div class="qitem"><img src="' + AP_IMG(i.product.thumb) + '" alt="" width="72" height="72"><div><h3><a href="charger.html?id=' + i.id + '" style="text-decoration:none">' + esc(i.product.name) + '</a></h3><div class="s">' + esc(i.product.outputLabel) + ' &middot; ' + (i.product.price ? esc(i.product.priceLabel) + ' each ' + esc(i.product.priceNote) : 'From ' + esc(i.product.priceSub) + ', quoted per site') + '</div>' +
+        '<div class="ctl"><div class="stepper"><button type="button" data-dec="' + i.key + '" aria-label="One fewer ' + esc(i.product.name) + '">&minus;</button><span aria-live="polite">' + i.qty + '</span><button type="button" data-inc="' + i.key + '" aria-label="One more ' + esc(i.product.name) + '">+</button></div>' +
+        '<span class="lt">' + (i.lineTotal != null ? APFmt.inr(i.lineTotal) : 'Custom quote') + '</span><button type="button" class="linkbtn" data-rm="' + i.key + '">Remove</button></div></div></div>';
+    }).join('') +
+      (t.subtotal === 0 && t.hasCustom ? '<p style="margin:16px 0 0;font-weight:700">Indicative total: quoted per site after the survey.</p>' : '<dl class="tot"><dt>Hardware subtotal</dt><dd>' + APFmt.inr(t.subtotal) + '</dd><dt>GST ' + D.settings.gstPct + '%</dt><dd>' + APFmt.inr(t.gst) + '</dd><dt class="g">Indicative total</dt><dd class="g">' + APFmt.inr(t.total) + (t.hasCustom ? ' +' : '') + '</dd></dl>') +
+      '<p class="note" style="margin:12px 0 0">' + esc(t.note) + '</p>';
+  }
+  $('items').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var k, it = function (key) { return APQuote.items().find(function (x) { return x.key === key; }); };
+    if ((k = b.getAttribute('data-inc'))) APQuote.setQty(k, it(k).qty + 1);
+    else if ((k = b.getAttribute('data-dec'))) { var x = it(k); if (x.qty > 1) APQuote.setQty(k, x.qty - 1); else APQuote.remove(k); }
+    else if ((k = b.getAttribute('data-rm'))) APQuote.remove(k);
+  });
+  APQuote.onChange(items); items();
+
+  var groups = [
+    ['type', 'Site type', [['home', 'Home'], ['apartment', 'Apartment'], ['office', 'Office'], ['retail', 'Retail'], ['highway', 'Highway'], ['depot', 'Fleet depot']]],
+    ['supply', 'Electricity supply', [['single-phase', 'Single-phase'], ['three-phase', 'Three-phase'], ['not sure', 'Not sure']]],
+    ['parking', 'Parking', [['covered', 'Covered'], ['open', 'Open air'], ['basement', 'Basement']]]
+  ];
+  function site() {
+    var s = APQuote.site();
+    $('site').innerHTML = groups.map(function (g) {
+      return '<div class="field" role="group" aria-labelledby="g-' + g[0] + '"><span class="flabel" id="g-' + g[0] + '">' + g[1] + '</span><div class="seg">' +
+        g[2].map(function (o) { return '<button type="button" class="chip" data-k="' + g[0] + '" data-v="' + o[0] + '" aria-pressed="' + (s[g[0]] === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div></div>';
+    }).join('') +
+      '<div class="field"><label for="city">City</label><select id="city"><option value="">Choose a city</option>' + ['Hyderabad', 'Warangal', 'Vijayawada', 'Bengaluru', 'Mumbai', 'Pune', 'Gurugram', 'Other'].map(function (c) { return '<option' + (s.city === c ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></div>';
+  }
+  site();
+  $('site').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b) return; var o = {}; o[b.getAttribute('data-k')] = b.getAttribute('data-v'); APQuote.setSite(o); site(); });
+  $('site').addEventListener('change', function (e) { if (e.target.id === 'city') APQuote.setSite({ city: e.target.value }); });
+
+  $('req').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, ok = true, first = null;
+    ['first', 'last', 'email', 'phone', 'scope'].forEach(function (n) {
+      var el = f.elements[n], v = el.value.trim(), good = !!v;
+      if (n === 'email') good = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      if (n === 'phone') good = v.replace(/\D/g, '').length >= 10;
+      el.closest('.field').classList.toggle('bad', !good); el.setAttribute('aria-invalid', !good);
+      if (!good) { ok = false; first = first || el; }
+    });
+    if (!ok) { first.focus(); return; }
+    var data = { first: f.first.value.trim(), last: f.last.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(), scope: f.scope.value, message: f.message.value.trim() };
+    $('done').classList.add('on');
+    location.href = APRequest.mailto(data);
+  });
+})();
+</script>
+</body>
+</html>

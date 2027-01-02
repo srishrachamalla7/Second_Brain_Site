@@ -1,0 +1,439 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client design directions: the skill</title><style>
+body{margin:0;font:17px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:#1d1a17;background:#faf7f2}
+header{padding:28px 20px 12px;max-width:760px;margin:auto}h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+nav{position:sticky;top:0;background:#faf7f2ee;backdrop-filter:blur(6px);border-bottom:1px solid #e6dfd4;overflow-x:auto;white-space:nowrap;padding:10px 16px;z-index:2}
+nav a{display:inline-block;margin-right:8px;padding:6px 12px;border:1px solid #d9cfc0;border-radius:99px;color:#1d1a17;text-decoration:none;font-size:14px;background:#fff}
+main{max-width:760px;margin:auto;padding:0 20px 60px}section{padding-top:24px;border-top:1px solid #e6dfd4;margin-top:24px;scroll-margin-top:60px}
+.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a7a66;margin:0}
+h2{font-size:22px;margin-top:28px}h3{font-size:18px}code{background:#efe8dc;padding:1px 5px;border-radius:4px;font-size:.88em;word-break:break-word}
+pre{background:#1d1a17;color:#f4efe7;padding:14px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.45}pre code{background:none;padding:0;color:inherit}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:14px}td,th{border:1px solid #e0d7c9;padding:6px 8px;vertical-align:top}th{background:#f1ebe1;text-align:left}
+blockquote{margin:0;padding:4px 14px;border-left:3px solid #c9a96e;color:#4a4036}a{color:#8a5a2b}
+</style></head><body><header><h1>Client design directions</h1><p>How we pitch a site as several clickable design directions, let the client pick one, then build the real store. GoodThreads is the worked example.</p></header>
+<nav><a href="#s0">The skill</a><a href="#s1">Directions catalogue</a><a href="#s2">Brief templates</a><a href="#s3">Data pipeline</a><a href="#s4">Shared modules</a><a href="#s5">GoodThreads case study</a></nav><main><section id="s0"><p class="tag">SKILL.md</p><h1>Client design directions (multi-concept pitch)</h1>
+<p>Build N (usually 6–9) <strong>genuinely different</strong> design directions of a client's site as working mini-sites on their <strong>real</strong> content, put them behind one gallery page, publish one preview link, let the client pick. The picked direction (plus features borrowed from others) then becomes the production build, which is a separate project.</p>
+<p>Worked example: GoodThreads by Bansal's (women's ethnic-wear boutique, <code>D:\goodthreads</code>). Nine mini-stores <code>v1-editorial</code> … <code>v9-lookbook</code>, gallery at <code>index.html</code>, published at brain.srish.site. The client chose <strong>v9 The Lookbook</strong> plus the <strong>colour spectrum</strong> filter from v4 Style Studio; that became the FastAPI store in <code>D:\goodthreads\app\</code>. Full story and lessons: <code>references/goodthreads-case-study.md</code>.</p>
+<h2>Why this shape works</h2>
+<ul>
+<li>The client is not a designer. Comparing finished-looking options on her own products is far easier than reacting to wireframes or a mood board.</li>
+<li><strong>Same content, different design</strong> (one shared data file and image pool) means she compares design only, and the builds stay cheap.</li>
+<li><strong>Shared logic, per-direction UI</strong>: cart, pricing, size or booking logic is written once and tested once; each direction only builds its look and interactions. Re-skinning one codebase was rejected because the options end up looking related, which kills the "wow".</li>
+</ul>
+<h2>Workflow</h2>
+<h3>1. Gather inputs (ask once, in one message)</h3>
+<ul>
+<li>Current site URL (and platform: Shopify, WooCommerce, Wix, none), Instagram, Google Maps listing.</li>
+<li>What they sell, price range, who buys, where traffic comes from (Instagram/WhatsApp, search, walk-in).</li>
+<li>What they dislike about the current site, what they want ("wow", mobile-first, bookings, bridal line…), reference sites they like, go-live date.</li>
+<li>Brand assets: logo (ideally transparent PNG/SVG), brand colours, fonts, their own photos and videos. Confirm the client has the rights to their photos and is happy for you to use them.</li>
+<li>Contact facts that must be exact: phone/WhatsApp, address, hours, policies.</li>
+</ul>
+<p>Before starting, archive anything already in the project folder into <code>archive/</code> and set up <code>AGENTS.md</code> + <code>timelog.jsonl</code> per the global rules.</p>
+<h3>2. Research (parallel agents, Opus)</h3>
+<ul>
+<li><strong>Current-site audit</strong> (web-fetch agent): platform, categories, prices, logo and image URLs, contacts, section order, UX faults. The faults become the list the new directions must <em>visibly</em> fix.</li>
+<li><strong>Inspiration study</strong> → <code>research/inspiration-sites.md</code>: the client's reference sites plus 8–10 best in the niche and 2–3 global best-in-class; per site, what to borrow for home / product / cart (or booking) / mobile; then a ranked "top 25 features to borrow" and a proposed <strong>N directions</strong> section (mood, palette hex codes, font pair, hero, key page ideas, inspired-by).</li>
+<li><strong>Psychology / conversion playbook</strong> → <code>research/psychology-playbook.md</code>: evidence-backed principles (Baymard, NN/g, Cialdini, choice overload, goal-gradient…), page-by-page best practice, and a numbered <strong>MUST-INCLUDE checklist</strong> every direction follows. Include the honest-only rule (no fake timers, fake viewers, fake stock, confirmshaming; India: CCPA 2023 dark-pattern guidelines).</li>
+</ul>
+<h3>3. Choose N distinct directions</h3>
+<p>Read <code>references/directions-catalogue.md</code>: the nine GoodThreads directions, what made each one distinct, and generic archetypes for other industries. Rules of thumb:
+- Spread them across axes: dark vs light luxury, typographic vs image-led, colourful vs minimal, texture-led, interaction-led (quiz, reels, lookbook, occasion picker). Write one line on "why these N are distinct"; if two differ only in palette, merge or replace one.
+- Anchor at least one or two in something real of the client's (her olive brand colour, the arch backdrop from her own shoot). These feel tailored rather than templated.
+- Every direction carries the client's logo and at least an accent of her brand colour.
+- Give each a short evocative name and a one-line concept. Avoid names the client might find cheap or off-brand (the owner rejected "Festive Mela" as weak; it was rebuilt as "Style Studio").</p>
+<h3>4. Write the design doc and brief</h3>
+<ul>
+<li>Design doc (<code>docs/superpowers/specs/&lt;date&gt;-&lt;client&gt;-variations-design.md</code>): intent, client facts, goals, non-goals, <strong>anti-goals</strong> ("looks like re-skins", "copying the reference sites", "slow on a mid-range phone", "wow that hides the price or CTA"), constraints, approach, folder structure, agent plan, directions, shared rules.</li>
+<li>Then dispatch one <strong>builder-check</strong> agent (Sonnet): "read the design doc; list only the questions you'd have to guess at, ranked". Settle them in a "Shared rules" section. This caught the data shape, namespacing and motion rules for GoodThreads before nine agents started.</li>
+<li>Build brief (<code>shared/BRIEF.md</code>) every builder reads: start from <code>references/brief-template.md</code>.</li>
+</ul>
+<h3>5. Real content pipeline</h3>
+<p>Follow <code>references/data-pipeline.md</code>:
+- Client's real products/services and prices (Shopify sites expose <code>/products.json</code>; <code>scripts/fetch_shopify.py</code> pulls the catalogue and images and converts to WebP).
+- Client's own photos and videos first; free-licence stock (Pexels / Unsplash / Pixabay) only to fill gaps, each logged in <code>shared/img/stock/SOURCES.json</code> (file, site, page URL, photographer, licence).
+- One generated <code>shared/data.js</code> (catalogue, settings, coupons, contacts). Anything invented is <strong>SAMPLE</strong> and flagged (<code>sample: true</code> in data, a header comment, and a small "sample reviews" note on screen). Never present invented reviews, ratings, awards or customer quotes as real.</p>
+<h3>6. Shared logic modules</h3>
+<p>Write the logic once, before the builders start, with an API header comment each. Contract and GoodThreads APIs: <code>references/shared-modules.md</code> (cart + coupons + wishlist, size finder + delivery estimate, a "What's special" notes overlay, a shared checkout with a payment gateway in test mode). State in localStorage is <strong>namespaced per direction</strong> (<code>window.GT_NS = '&lt;folder&gt;'</code>) so directions don't leak into each other.</p>
+<h3>7. Build (parallel agents)</h3>
+<ul>
+<li>One agent per direction, each writing only inside its own folder <code>vN-&lt;name&gt;/</code> (index, listing, detail, cart/booking + own <code>css/</code> <code>js/</code>). Opus for the 2–3 boldest or most complex directions, Sonnet for the rest; Haiku only for plain image fetching. The user likes 3–4+ agents in parallel.</li>
+<li>Each prompt: the folder, the direction (point at its section in <code>research/inspiration-sites.md</code>), any direction-specific rule, "read and follow <code>shared/BRIEF.md</code> completely", and the verify command.</li>
+<li>Agents must verify with <code>scripts/check.py</code> (each run has its own headless Chrome and port), <strong>not</strong> the shared Playwright MCP browser, which parallel agents fight over.</li>
+</ul>
+<h3>8. Review, gallery, second round</h3>
+<ul>
+<li>Run <code>scripts/check.py</code> for every direction yourself and <strong>look</strong> at the phone and desktop screenshots. Fix breakages, weak directions, repeated logo + typed wordmark in headers, stock media that does not fit (GoodThreads had a western dancer stock clip; replaced with her own reels).</li>
+<li>Gallery <code>index.html</code> at the root: logo, a headline, one paragraph on how to review ("open on your phone, add to bag, try Find my size, tell us which feels like you"), numbered cards (phone screenshot that pans on hover, name, one-line concept, 3 "what's unique" bullets, palette swatches), no ranking. Thumbnails: <code>scripts/thumbs.py</code>.</li>
+<li>A second round that pays off: an <strong>"What's special" notes panel</strong> on every page (plain-English what + why for each feature, with "Show me" highlighting) so a non-designer client understands what she is looking at; and the client's own videos worked into each direction. Template: <code>references/brief-template.md</code> (round 2 section).</li>
+</ul>
+<h3>9. Publish a preview link</h3>
+<p>Stage a copy without <code>_shots/</code>, <code>docs/</code>, <code>research/</code>, <code>archive/</code> (and without <code>app/</code> or any secrets), then use the <strong>publish-html-page</strong> skill (brain.srish.site; one folder with <code>index.html</code> at its root). Check the live URL and a few deep links return 200 before sending it. Do not deploy elsewhere (e.g. Netlify) unless the user asks.</p>
+<h3>10. After the client picks</h3>
+<p>Record the choice ("v9 + colour spectrum from v4 + …"). The production site is a <strong>separate build</strong> with its own spec and plan: GoodThreads went to FastAPI + PostgreSQL + Redis in <code>app/</code>, deployed by Coolify, with the static pitch kept as the visual reference and features ported from the chosen folders. Do not grow the static pitch into the real store.</p>
+<h2>Rules (non-negotiable)</h2>
+<ul>
+<li><strong>No agency credit</strong> on client pitch sites: no "Concept by <agency>", no "demo" or "POC" badges or corner tags. The pages are shown as the client's own site. A small honest note such as "Reviews are sample content" or "Payments run in test mode" is fine.</li>
+<li><strong>No payment secrets in web files.</strong> Only a gateway's public test key (e.g. Razorpay <code>rzp_test_…</code> Key ID) in a config file such as <code>shared/razorpay-config.js</code>; empty means simulated payment. Never the Key Secret.</li>
+<li><strong>Real data where it exists</strong>; sample content flagged in data and on screen; never fake reviews presented as real.</li>
+<li><strong>Images</strong>: client's own first; stock only from free-licence sources with a SOURCES file; no copying reference sites' photos, logos or copy.</li>
+<li><strong>Wow never hurts buying</strong>: price, CTA and size info always visible; no scroll-jacking on touch; parallax/tilt desktop-only; <code>prefers-reduced-motion</code> respected; videos muted, <code>playsinline</code>, poster, play only in view.</li>
+<li><strong>Mobile first</strong> (design at 375–390px, then 1280–1440), 44px tap targets, real buttons and links, alt text, compressed WebP, lazy loading.</li>
+<li>Static HTML/CSS/vanilla JS, no build step, runs from <code>python -m http.server</code> at the repo root.</li>
+</ul>
+<h2>Files in this skill</h2>
+<ul>
+<li><code>references/directions-catalogue.md</code>: the nine GoodThreads directions, the distinctness check, archetypes for other industries.</li>
+<li><code>references/brief-template.md</code>: build brief (round 1) and notes-and-media brief (round 2), with placeholders.</li>
+<li><code>references/data-pipeline.md</code>: scrape → images → stock → <code>data.js</code>, and what to label as sample.</li>
+<li><code>references/shared-modules.md</code>: the shared-logic contract and the GoodThreads module APIs.</li>
+<li><code>references/goodthreads-case-study.md</code>: timeline, agents and models used, client feedback, lessons, link to the production build.</li>
+<li><code>scripts/check.py &lt;root&gt; &lt;folder&gt; [--out dir] [--pages …]</code>: parallel-safe screenshot (390x844 full page + 1440x900) and cart-flow checker; prints console/network errors as JSON.</li>
+<li><code>scripts/thumbs.py &lt;root&gt; &lt;folder&gt;…</code>: gallery phone thumbnails into <code>&lt;root&gt;/gallery/</code>.</li>
+<li><code>scripts/fetch_shopify.py &lt;shop-url&gt; &lt;root&gt;/shared [--dry-run]</code>: Shopify catalogue + photos to WebP.</li>
+<li>Python deps: put a venv in the scratchpad and <code>pip install playwright requests pillow</code>; the scripts use the system Chrome (<code>--bundled</code> to use Playwright's own Chromium after <code>playwright install chromium</code>).</li>
+</ul></section><section id="s1"><p class="tag">references/directions-catalogue.md</p><h1>Direction catalogue</h1>
+<h2>The distinctness check</h2>
+<p>Before building, put the proposed directions in a table with these columns and look for near-duplicates:</p>
+<table>
+<thead>
+<tr>
+<th>Axis</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Light / tone</td>
+<td>dark luxury · light luxury · bright/colourful · pastel · earthy</td>
+</tr>
+<tr>
+<td>Lead element</td>
+<td>typography · full-bleed imagery · texture/pattern · video · interaction</td>
+</tr>
+<tr>
+<td>Signature interaction</td>
+<td>none (calm) · quiz/stylist · occasion/intent picker · reels/stories feed · horizontal lookbook with hotspots · compare · booking flow</td>
+</tr>
+<tr>
+<td>Layout metaphor</td>
+<td>magazine · film · gallery/minimal · app · lookbook · craft journal · arch/frames</td>
+</tr>
+<tr>
+<td>Font pair</td>
+<td>each direction its own Google Fonts pair</td>
+</tr>
+</tbody>
+</table>
+<p>Two directions that share a row in three or more columns are probably one direction. Write a short "why these N are distinct" grouping (GoodThreads: three luxury (dark, typographic, minimal), two colourful, two texture-led, two interaction-led).</p>
+<p>Keep a balance: at least one safe, calm option (owners often pick these), one bold showpiece, and one or two interaction-led ones (these are the ones clients remember; GoodThreads picked the Lookbook).</p>
+<h2>GoodThreads: the nine (women's ethnic-wear boutique)</h2>
+<p>All kept her GT monogram and her olive <code>#828766</code> at least as an accent; each had its own font pair.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Concept (gallery line)</th>
+<th>What made it distinct</th>
+<th>Palette · fonts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Editorial Couture</td>
+<td>A fashion-magazine store where every collection is a cover story.</td>
+<td>Magazine-cover hero with "In this issue" contents, PDP as editorial spread with stylist's note, cart as receipt</td>
+<td>Ivory, ink, olive, clay · Cormorant Garamond + Jost</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cinematic Bridal</td>
+<td>Dark, candlelit and slow: wine and antique gold, made to launch her bridal line.</td>
+<td>Velvet-curtain opening, her reels in gold frames, Haldi → Vivaah ceremony chapters, book a fitting on WhatsApp</td>
+<td>Oxblood, wine, antique gold, champagne · Bodoni Moda + Montserrat</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Quiet Olive</td>
+<td>Calm minimal luxury in her own olive.</td>
+<td>Split-screen hero wiping between looks, tap a size to see measurements, nothing in the way of the clothes</td>
+<td>Stone, olive, graphite, white · Instrument Serif + Inter</td>
+</tr>
+<tr>
+<td>4</td>
+<td>The Style Studio</td>
+<td>A personal stylist in your pocket: a 4-tap quiz builds her own edit.</td>
+<td>Style quiz → "Your edit" with match %, <strong>colour spectrum band</strong> (swatches in hue order filter the shop), compare two pieces</td>
+<td>Ink green, cream, blush, brass</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Heritage Handloom</td>
+<td>Tactile and honest: block-print borders, fabric stories, a touch of Telugu.</td>
+<td>Hero zooms out from fabric macro to outfit, shop by fabric, free-shipping bar drawn as a needle pulling thread</td>
+<td>Khadi, madder red, indigo, turmeric · Libre Caslon + Karla + Noto Serif Telugu</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Reels &amp; Chat</td>
+<td>Feels like an app and like her Instagram.</td>
+<td>Her reels in a swipe feed with "Shop this look", stories with product tags, bottom bar and bottom sheets, WhatsApp on every look</td>
+<td>White, olive, charcoal, WhatsApp green · Outfit + Marcellus</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Shop the Occasion</td>
+<td>The store asks "What are you dressing for?" and re-dresses itself.</td>
+<td>Picking an occasion re-tints the whole site; event date shows only what arrives in time; "Arrives before your event" in cart</td>
+<td>Ivory + one tint per occasion · Prata + Nunito Sans</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Soft Arch</td>
+<td>Airy pastels framed in the arch from her own photo shoots.</td>
+<td>Every image in her signature arch (taken from her shoot backdrop), a reel playing in one arch, gentle motion</td>
+<td>Butter, blush, sage, cocoa · DM Serif Display + DM Sans</td>
+</tr>
+<tr>
+<td>9</td>
+<td>The Lookbook</td>
+<td>Swipe through full-screen looks and tap any piece to shop it.</td>
+<td>Native horizontal scroll-snap looks (never traps vertical scroll on mobile), hotspots → product chips with size picker, some looks are moving reels, cart grouped by look</td>
+<td>Bone, black, olive, terracotta · Italiana + Manrope</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Picked:</strong> 9 The Lookbook, plus the colour spectrum from 4.
+<strong>Replaced during review:</strong> "Festive Mela" (marigold sticker-collage, festival countdown) was judged weak by the owner and rebuilt as The Style Studio.
+<strong>Refined from the first list:</strong> "App-like mobile shop" → Reels &amp; Chat (social commerce suits Instagram/WhatsApp sellers); "Soft pastel modern" → Soft Arch (anchored in her photos); "Minimal luxury" → Quiet Olive (tied to her brand colour so it is not a generic COS clone).</p>
+<h2>Archetypes to adapt for other industries</h2>
+<ul>
+<li><strong>Editorial / magazine</strong>: any brand with good photography (fashion, interiors, salons).</li>
+<li><strong>Cinematic dark</strong>: premium or evening businesses (bridal, fine dining, bars, jewellery).</li>
+<li><strong>Quiet minimal in their own brand colour</strong>: the safe premium option for anyone.</li>
+<li><strong>Craft / heritage / texture</strong>: handmade, local, food producers, furniture.</li>
+<li><strong>App-like social feed</strong> (stories, reels, bottom bar, WhatsApp): businesses whose customers already buy on Instagram/WhatsApp.</li>
+<li><strong>Intent picker</strong> ("What are you here for?" re-themes the site): occasion wear, gifting, clinics ("What do you need help with?"), restaurants (date night / family / party).</li>
+<li><strong>Guided quiz / personal advisor</strong>: products with choice anxiety (skincare, fashion, furniture, insurance).</li>
+<li><strong>Lookbook / shop-the-look</strong> (horizontal chapters with hotspots): fashion, interiors, florists.</li>
+<li><strong>Signature-shape frames</strong> taken from the client's own photos or space (arches, a logo shape, the storefront).</li>
+<li><strong>Booking-first</strong>: salons, clinics, restaurants, studios (slot picker as the hero).</li>
+</ul></section><section id="s2"><p class="tag">references/brief-template.md</p><h1>Brief templates</h1>
+<p>Copy into the client project as <code>shared/BRIEF.md</code> (round 1) and <code>shared/UPDATE-BRIEF.md</code> (round 2). Replace every <code>{{…}}</code>. Cut sections that do not apply (a restaurant has a menu and booking instead of shop/product/cart). Do NOT add an agency credit or "concept/demo" footer: a "sample reviews" note is the most it should say.</p>
+<hr />
+<h2>Round 1: <code>shared/BRIEF.md</code></h2>
+<pre><code class="language-markdown"># Build brief: {{CLIENT}} pitch direction (read fully before writing code)
+
+You are building ONE design direction of a pitch for **{{CLIENT}}**, {{ONE-LINE DESCRIPTION: what they sell, where}} (current site {{URL}}, which the client dislikes). The client wants {{WHAT THEY ASKED FOR, e.g. a strong WOW factor and an excellent mobile experience}}. {{N}} designers are each building a different direction; she will pick one. Yours must be unmistakably your own direction, polished like a premium agency pitch, never a template.
+
+## Read first
+- `{{ROOT}}\docs\superpowers\specs\{{DESIGN-DOC}}.md`: the design doc
+- `{{ROOT}}\research\psychology-playbook.md`: especially the page sections and the MUST-INCLUDE CHECKLIST
+- `{{ROOT}}\research\inspiration-sites.md`: features to borrow and your direction's notes
+- `{{ROOT}}\shared\data.js`, {{LOGIC FILES}}: shared data and logic (read their header comments for the API)
+- Skim the images: `shared\img\brand\` (the client's own: {{NAMING, e.g. &lt;handle&gt;-1..5.webp, -sm.webp for cards, hero-*, logo.png}}) and `shared\img\stock\` (gap fillers). Look at a few images (Read tool) to choose good heroes.
+
+## What to build: in your folder only (`{{ROOT}}\&lt;your-folder&gt;\`)
+- `index.html`: Home
+- `shop.html`: Listing (light filters: category / occasion / &quot;in my size&quot;, sort)
+- `product.html?id=&lt;id&gt;`: Detail page (works for every item in data.js)
+- `cart.html`: Cart (a slide-in mini-cart from every page is welcome)
+- your own `css/` and `js/`; no edits outside your folder.
+
+Load the shared files with relative paths, namespaced:
+    &lt;script&gt;window.{{NS_VAR}}='&lt;your-folder&gt;';&lt;/script&gt;
+    &lt;script src=&quot;../shared/data.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;../shared/cart.js&quot;&gt;&lt;/script&gt;
+    {{OTHER SHARED SCRIPTS}}
+Image paths in data.js are relative to /shared/; use `{{IMG_HELPER}}(path)`. Prices: `{{FMT}}()`. Never hard-code products; render from the data.
+
+## Must include (beyond the playbook checklist)
+- Her **logo** ({{PATH}}) and the business name. Light background, or invert carefully on dark. Do not repeat logo + typed wordmark side by side.
+- **Detail page:** {{e.g. swipe gallery with zoom; price with MRP strike and % off; sorted size chips, sold-out crossed out with &quot;Notify me&quot;; honest low stock only when ≤3; interactive size chart + &quot;Find my size&quot; (remembered site-wide); delivery estimate by pincode/postcode; trust row; sticky mobile add-to-bag; wishlist; reviews with fit info; complete the look (max 4); WhatsApp &quot;Ask about this&quot; with pre-filled message}}
+- **Cart:** {{free-shipping progress (&quot;Add ₹500 more for free shipping&quot;); editable qty/size; remove + save for later; coupon as a collapsed link (codes: …); order summary with MRP, savings, total, no surprises; delivery estimate; trust + payment row; sticky mobile checkout; max 3–4 suggestions; empty state with bestsellers}}. Checkout goes to `../checkout/index.html?ns=&lt;your-folder&gt;` {{or a simple modal}}.
+- **Home:** hero suited to your direction (her photos; stock only for mood/gaps); shop by category {{and by occasion}}; bestsellers/new from data; customer/UGC strip; her story; trust strip; social link; floating WhatsApp; {{CLIENT-SPECIFIC SECTIONS}}.
+- **Global:** mobile-first (375–390px first, then 1280–1440); 44px tap targets; real `&lt;button&gt;`/`&lt;a&gt;`; visible focus; alt text; `prefers-reduced-motion`; no layout shift (aspect ratios); `loading=&quot;lazy&quot;` below the fold; no scroll-jacking on touch; header cart badge. Footer with her real contact: {{PHONE, SOCIAL, ADDRESS, HOURS}}.
+- Honest psychology only: no fake timers, no fake &quot;X people viewing&quot;, no pre-ticked add-ons, no confirmshaming. A countdown only to a real, labelled date.
+- A tiny footer note: &quot;Reviews are sample content&quot;. No agency name, no &quot;demo&quot; badge.
+
+## Tech
+Static HTML/CSS/vanilla JS. Google Fonts. GSAP 3 + ScrollTrigger from cdnjs optional. No Swiper (use CSS scroll-snap). No build step, no npm. Must work served from the repo root with `python -m http.server` at `/&lt;your-folder&gt;/`.
+
+## Before you finish: verify yourself
+Run the parallel-safe checker (your own headless Chrome; do NOT use the Playwright MCP browser tools, other agents share them):
+`python {{SKILL}}/scripts/check.py {{ROOT}} &lt;your-folder&gt;`
+Look at the screenshots in `&lt;your-folder&gt;/_shots/` (phone 390x844 and desktop 1440x900), fix what is broken or ugly, re-run until clean with no console errors.
+
+## Report back (under 200 words)
+Concept in one line, the 3 &quot;wow&quot; moments, fonts/palette, anything unfinished, screenshot paths.
+</code></pre>
+<hr />
+<h2>Round 2: <code>shared/UPDATE-BRIEF.md</code> (notes panel + client's own media)</h2>
+<p>Use after the first review when the client liked the designs. Keep each direction's design; add:</p>
+<pre><code class="language-markdown"># Update brief, round 2 (read fully). Keep the existing design; do not redesign.
+
+## 1. &quot;What's special&quot; notes (required)
+The client (not a designer) must understand what is unique in this design and why each feature helps her sell.
+- Shared overlay: `{{ROOT}}\shared\tour.js` (read its header). It shows a &quot;What's special&quot; tab on the left edge; the panel lists notes for the current page and highlights the element on &quot;Show me&quot;.
+- Create `js/features.js` setting `window.{{FEATURES_VAR}}` with: `number` (&quot;03&quot;), `name`, `concept` (one plain sentence); `pages.index|shop|product|cart`: 4–7 notes each (signature wow first, then conversion features); `global`: 2–4 notes present on every page.
+- Each note: `title` (2–5 words), `what` (what she sees and what it does, plain words), `why` (one sentence grounded in the psychology playbook), `sel` (CSS selector of the real element; add `data-note=&quot;…&quot;` if needed; omit only for things that appear after interaction and say so in `what`).
+- Load on all pages just before `&lt;/body&gt;`: `&lt;script src=&quot;js/features.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;../shared/tour.js&quot; defer&gt;&lt;/script&gt;`.
+- Warm, clear, no jargon, no emojis.
+
+## 2. Her own videos (required)
+Her reels are in `{{DATA}}.videos` (`src`, `poster`, `title`, `productId` or null).
+- Replace any stock clip with her reels. Add at least one video moment that suits your direction; link reels with a `productId` to that item (&quot;Shop this look&quot;).
+- Rules: `muted playsinline loop preload=&quot;none&quot;` + `poster`; autoplay only in view (IntersectionObserver), pause out of view; max 2 playing; reduced motion shows the poster with a play button.
+
+## Verify
+Run `check.py`; also check every `sel` in the features file matches an element at 390x844 and screenshot the open panel. Write only inside your folder.
+
+## Report (under 150 words)
+Video moments added, notes per page, selectors you could not match.
+</code></pre>
+<hr />
+<h2>Builder-check prompt (before dispatching builders)</h2>
+<pre><code>You are a talented front-end developer handed a design document to plan from. You cannot talk to its author.
+Read {{DESIGN-DOC PATH}}. Report only the questions you would still need answered before you could plan this well:
+places where you'd have to guess and a wrong guess would matter. For each, the question and why the answer changes the plan.
+Rank by importance, under 300 words. Skip what the doc leaves to the builder and nitpicks. If nothing important is left, say so.
+</code></pre>
+<h2>Per-direction build prompt</h2>
+<pre><code>Your folder: `{{vN-name}}`. Your direction: **#{{N}} {{Name}}** in `{{ROOT}}\research\inspiration-sites.md` §{{directions section}}.
+Follow it (palette, fonts, hero, page ideas), refined with your own judgement for maximum wow. {{DIRECTION-SPECIFIC RULES,
+e.g. &quot;native horizontal scroll-snap, never trap vertical scroll on mobile; hotspots reveal product chips with Add&quot;}}.
+Read and follow `{{ROOT}}\shared\BRIEF.md` completely. Verify with `python {{SKILL}}/scripts/check.py {{ROOT}} {{vN-name}}`
+(own headless Chrome; do NOT use the Playwright MCP tools). Look at the screenshots, fix, re-run until clean and beautiful
+at both sizes. Write only inside `{{ROOT}}\{{vN-name}}\`. Do not edit timelog.jsonl.
+</code></pre></section><section id="s3"><p class="tag">references/data-pipeline.md</p><h1>Real-content pipeline: client site → images → stock → data.js</h1>
+<p>Goal: one generated <code>shared/data.js</code> that every direction renders from, built on the client's real items and prices, with anything invented clearly flagged.</p>
+<h2>1. Pull the client's catalogue and photos</h2>
+<p><strong>Shopify</strong> (most small shops): public JSON at <code>https://&lt;shop&gt;/products.json?limit=250</code> (fallback <code>/collections/all/products.json</code>; paginate with <code>&amp;page=2</code>). Run:</p>
+<pre><code>python &lt;skill&gt;/scripts/fetch_shopify.py https://&lt;shop&gt; &lt;project&gt;/shared
+</code></pre>
+<p>It writes <code>shared/brand-products.json</code> (id, handle, title, product_type, tags, price, compare_at_price, sizes sorted XS→5XL, colors, description_text, images) and downloads up to 5 images per product as <code>shared/img/brand/&lt;handle&gt;-1..5.webp</code> (1400px, WebP q80) plus <code>&lt;handle&gt;-sm.webp</code> (600px) for cards, and <code>shared/img/brand/SOURCES.json</code>. Shopify's CDN accepts <code>?width=1400</code>.</p>
+<p>Then by hand (or a Haiku agent): logo (keep a transparent PNG as <code>logo.png</code>), homepage heroes (<code>hero-*.webp</code>), collection tiles (<code>collection-*.webp</code>), customer photos (<code>customer-*.webp</code>), 1600px max. Fix obvious title/description mismatches by trusting the title. Drop placeholder or junk products (GoodThreads had a "Product title, Rs. 19.99" and a stray "short kurtaa").</p>
+<p><strong>Not Shopify</strong> (WooCommerce has <code>/wp-json/wc/store/products</code>; otherwise): fetch pages with the web-fetch agent or Playwright, or ask the client for a spreadsheet and a photo folder. Instagram is often the best photo source for small businesses: ask the client to send originals.</p>
+<p><strong>Her videos</strong>: download, then normalise with ffmpeg (vertical 9:16 → 404x720, H.264, crf 27, <code>+faststart</code>, no audio, aim ≤2.5 MB) and grab a poster frame as WebP:</p>
+<pre><code>ffmpeg -y -i raw.mp4 -vf "scale=404:720,fps=30" -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart -an reel-1.mp4
+ffmpeg -y -ss 2 -i raw.mp4 -frames:v 1 -vf scale=606:1080 reel-1.jpg   # then save as WebP with Pillow
+</code></pre>
+<h2>2. Gap-filling stock</h2>
+<p>Only Pexels, Unsplash or Pixabay (free commercial use). A Haiku agent is enough: give it a shopping list by theme (e.g. bridal 10, festive 8, fabric detail 8, mood/interior 6), the download URL patterns (<code>images.pexels.com/photos/ID/pexels-photo-ID.jpeg?w=1800</code>, <code>images.unsplash.com/photo-…?w=1800</code>), a generic "Mozilla/5.0" UA, WebP q80 at 1800px + a 700px <code>-sm.webp</code>, descriptive names (<code>bridal-red-lehenga-1.webp</code>), scripts written in the scratchpad (not in the download folder), and this log format:</p>
+<pre><code>shared/img/stock/SOURCES.json
+[{"file": "...webp", "source_site": "pexels.com", "page_url": "https://www.pexels.com/photo/12411105/",
+  "photographer": "...", "licence": "Pexels License (free for commercial use; releases not verified)",
+  "description": "...", "orientation": "portrait", "original_px": "1800x2618"}]
+</code></pre>
+<p>Look at a contact sheet of what came back: reject anything off-brand (wrong culture, wrong gender, western dancer for an Indian boutique).</p>
+<h2>3. Generate <code>shared/data.js</code></h2>
+<p>A small Python script (keep it in the scratchpad or <code>shared/tools/</code>, and say in AGENTS.md how to rerun it) reads <code>brand-products.json</code> + <code>SOURCES.json</code> and writes:</p>
+<pre><code>window.GT_DATA = {
+  brand:    {name, by, logo, tagline, whatsapp, instagram, email, address, hours, city},   // real facts only
+  settings: {freeShipAt, shippingFee, codFee, returnDays, coupons:{CODE:{type:'pct'|'flat', value, category?, minSubtotal?, label}}},
+  categories: [...], occasions: [...],
+  heroes: [...], collections: {...}, customers: [{img, name, city, quote}], videos: [{src, poster, title, productId}],
+  stockImages: [{src, desc}],
+  products: [{id (handle), name, category, occasion[], color, price, mrp|null, sizes[], stock{size:n},
+              fabric, work, pieces, desc, care, fit, images[], thumb,
+              rating, reviewCount, reviews[{name, rating, text, size, fit}],
+              isNew, bestseller, alterations, deliveryDays:[min,max], sample:boolean}]
+};
+window.GT_IMG = p =&gt; (window.GT_BASE || '../shared/') + p;   // paths relative to /shared/
+</code></pre>
+<p>Rename the <code>GT_</code> prefix per client. Settings such as free-shipping threshold, coupons and delivery days are placeholders and must live <strong>only</strong> here, so every direction and the announcement bar agree.</p>
+<h2>4. What is real and what is sample (be explicit)</h2>
+<table>
+<thead>
+<tr>
+<th>Real (from the client)</th>
+<th>Sample (invented; flag it)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>names, prices, MRPs, sizes offered, photos, videos, logo, contacts, address, hours</td>
+<td>reviews and ratings, per-size stock counts, fabric/care text if the site had none, a planned line not yet on sale (GoodThreads: 4 bridal pieces on stock photos, <code>sample: true</code>), coupon codes, customer quotes if not supplied</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Header comment in <code>data.js</code>: "Reviews and <x> are SAMPLE content for the pitch."</li>
+<li>On screen: a small "Reviews are sample content" note (footer or gallery). Never present invented reviews as real customers. Use a fixed random seed so the sample does not change between builds.</li>
+<li>In the production build, reviews start empty and come only from real customers.</li>
+</ul></section><section id="s4"><p class="tag">references/shared-modules.md</p><h1>Shared logic modules: the contract</h1>
+<p>Write these once, before builders start, in <code>shared/</code>. Each file opens with a header comment that documents its API; builders read the header, not the code. Logic only, no UI: every direction builds its own interface on top.</p>
+<h2>Rules for every module</h2>
+<ul>
+<li>Plain <code>&lt;script&gt;</code> files exposing one global each (<code>window.GTCart</code>, <code>window.GTSize</code>…). No modules, no build step.</li>
+<li>Read the catalogue from the shared data global; never hard-code items.</li>
+<li><strong>Namespace all localStorage keys</strong> by the direction: each page sets <code>window.GT_NS = '&lt;folder&gt;'</code> before loading the scripts; keys look like <code>v3-quiet-olive:cart</code>. Otherwise the client's cart from one direction appears in another and comparisons get confusing.</li>
+<li><code>onChange(fn)</code> callbacks fire after every change and across tabs (<code>storage</code> event), so badges and drawers stay in sync.</li>
+<li>Pricing lives in one place (<code>totals()</code>), so the announcement bar, cart and checkout all agree.</li>
+</ul>
+<h2>GoodThreads modules (copy and adapt from <code>D:\goodthreads\shared\</code>)</h2>
+<h3><code>cart.js</code> → <code>window.GTCart</code> (cart, coupons, wishlist)</h3>
+<pre><code>items()                      -&gt; [{key, id, size, color, qty, product, lineTotal}]
+add(id, {size, color, qty}) / setQty(key, qty) / remove(key) / clear()
+count()                      -&gt; total units
+applyCoupon(code)            -&gt; {ok, message}      // pct / flat / category-only / minSubtotal
+removeCoupon()
+totals()                     -&gt; {subtotal, mrpTotal, savings, discount, shipping, total,
+                                 freeShipAt, toFreeShip, freeShipProgress (0..1), coupon}
+wishToggle(id) -&gt; bool, wishHas(id), wishItems()
+saveForLater(key), savedItems(), moveToCart(id)
+onChange(fn), fmt(n) -&gt; "₹2,499"
+</code></pre>
+<h3><code>size.js</code> → <code>window.GTSize</code>, <code>window.GTDelivery</code> (size confidence + delivery date)</h3>
+<pre><code>GTSize.chart                 -&gt; size rows with body measurements (in + cm), garment ease per silhouette
+GTSize.silhouette(product)   -&gt; 'anarkali' | 'aline' | 'straight' | 'fitted'
+GTSize.find({bust, waist, hip, usualSize, usualBrand, fitPref, silhouette}) -&gt; {size, alt, note}
+GTSize.fitSummary(product)   -&gt; {pctTrue, bias, votes, text}   // from reviews
+GTSize.mySize() / setMySize(size)   // remembered across pages of the direction
+GTDelivery.estimate(pincode, product) -&gt; {ok, city, from, to, text, cod}   // simulated, home state faster
+GTDelivery.fmtDate(d)        -&gt; "Fri, 11 Dec"
+</code></pre>
+<p>State in the header that chart values are typical and the owner must check them against her own patterns.</p>
+<p>For other industries the equivalent "confidence" module changes: a booking slot finder (salon, clinic), a party-size/event estimator (restaurant), a room/dimension checker (furniture).</p>
+<h3><code>tour.js</code> → "What's special" notes overlay (round 2)</h3>
+<p>Self-contained, Shadow DOM so it never clashes with a direction's CSS. A tab on the left edge opens a panel (bottom sheet on phone, side panel on desktop) listing the notes for the current page; "Show me" scrolls to and highlights the element. Each direction supplies <code>window.GT_FEATURES = {number, name, concept, pages:{index:[{title, what, why, sel}], shop, product, cart}, global:[…]}</code> in <code>js/features.js</code>. This was what made the pitch understandable to a non-designer owner.</p>
+<h3><code>checkout/index.html?ns=&lt;folder&gt;</code> + <code>razorpay-config.js</code> (shared checkout)</h3>
+<p>One checkout page for all directions: reads the cart for the <code>ns</code> passed in the URL, takes address, offers COD, and opens Razorpay Checkout (<code>checkout.razorpay.com/v1/checkout.js</code>) when a key is present. A visible "test mode" strip.</p>
+<pre><code>/* razorpay-config.js */
+// Only the TEST Key ID (rzp_test_...) goes here: it is public by design.
+// NEVER put the Key Secret in any web file. Empty = simulated payment.
+window.GT_RZP = { keyId: '' };
+</code></pre>
+<p>Same pattern for any gateway (Stripe publishable key, etc.): public test key only, simulated fallback, secret keys exist only on a server in the production build.</p>
+<h3><code>data.js</code></h3>
+<p>See <code>data-pipeline.md</code>. Provides the catalogue and the <code>GT_IMG(path)</code> helper that resolves image paths relative to <code>/shared/</code>.</p></section><section id="s5"><p class="tag">references/goodthreads-case-study.md</p><h1>Case study: GoodThreads by Bansal's (Dec 2026)</h1>
+<p>Client: women's ready-made ethnic-wear boutique, Hanamkonda, Telangana. Old site: goodthreads.in on Shopify, disliked by client and agency. Ask: "wow factor", excellent on mobile. Project: <code>D:\goodthreads</code> (see its <code>AGENTS.md</code>).</p>
+<h2>Timeline (one working day for the pitch, 7 Dec 2026)</h2>
+<ol>
+<li>Owner's voice brief: explore reference sites (Aza Fashions, Tasva) and shopping psychology (cart principles, choice overload), make 7–9 HTML variations, archive the old folder first.</li>
+<li>Old contents moved to <code>archive/</code>. Design doc written: <code>docs/superpowers/specs/2026-12-07-boutique-variations-design.md</code> (intent, client facts, goals, non-goals, anti-goals, approaches A/B/C, agent plan, 9 directions, principles checklist).</li>
+<li>Builder-check agent (Sonnet) listed open questions → "Shared rules" section (data shape, namespacing, coupons, motion rules, gallery rules).</li>
+<li>Parallel: current-site audit (web-fetch), inspiration research (Opus) → <code>research/inspiration-sites.md</code> with 12+ sites and the 9 directions; psychology playbook (Opus) → <code>research/psychology-playbook.md</code> with a 35-point MUST-INCLUDE checklist and size-chart logic; brand assets (Haiku) from <code>/products.json</code> + CDN; stock images (Haiku) from Pexels with <code>SOURCES.json</code>.</li>
+<li><code>shared/data.js</code> generated (31 real products and prices + 4 SAMPLE bridal pieces; sample reviews), <code>cart.js</code>, <code>size.js</code>, checkout + Razorpay test config, <code>shared/BRIEF.md</code>, <code>shared/tools/check.py</code>.</li>
+<li>Nine build agents in parallel: Opus for v2 Cinematic Bridal and v9 Lookbook (and later v4 Style Studio), Sonnet for the rest. Each verified itself with check.py.</li>
+<li>Review: screenshots of all nine, fixes, gallery <code>index.html</code> with phone thumbnails (<code>gallery/*.jpg</code>). Published to brain.srish.site with the publish-html-page skill (owner: "don't deploy to Netlify").</li>
+<li>Owner feedback the same day: liked it; one direction ("Festive Mela") not worthy → replaced with The Style Studio (Opus). Asked for feature explanations → round 2: "What's special" notes panel (<code>shared/tour.js</code> + per-direction <code>features.js</code>) and her own six reels from her site, replacing a stock clip. Screenshot-driven image fixes. Republished.</li>
+</ol>
+<h2>What the client picked</h2>
+<p>WhatsApp to the owner: <strong>v9 The Lookbook</strong>, plus the <strong>colour spectrum</strong> from v4 Style Studio (swatches in hue order that filter the shop), more features to follow by screenshot.</p>
+<h2>Then: the production build (separate project)</h2>
+<p>From 21 Dec 2026 the store was rebuilt for real in <code>D:\goodthreads\app\</code>: Python 3.12 + FastAPI + PostgreSQL (pgvector) + Redis/arq, server-rendered v9 pages, the colour spectrum ported from <code>v4-style-studio/js/core.js</code>, admin, orders, Razorpay live/test via env vars, deployed by Coolify (<code>staging</code> and <code>main</code> branches). Spec: <code>docs/superpowers/specs/2026-12-21-goodthreads-store-design.md</code>. Planned as a foundation step plus four parallel tracks (storefront, commerce, search, admin). The static pitch stayed untouched as the visual reference.</p>
+<h2>Lessons</h2>
+<ul>
+<li>Research first, in writing: builders given the inspiration doc and the checklist produced on-brief work without hand-holding.</li>
+<li>The builder-check step is cheap and prevents nine agents guessing differently.</li>
+<li>Shared Playwright MCP browser breaks under parallel agents; a per-run headless Chrome checker (<code>check.py</code>) fixed it.</li>
+<li>Expect at least one direction to be replaced; keep the gallery data-driven so swapping is a one-line change.</li>
+<li>Clients do not see "why" by themselves: the notes panel turned a pretty demo into an explained pitch.</li>
+<li>Her own photos and reels beat stock every time; stock video often looks foreign to the brand.</li>
+<li>Small review items the owner noticed: a weak direction name, logo plus typed wordmark repeated in headers, images cropped badly on phone.</li>
+<li>No agency credit anywhere.</li>
+<li>Keep invented content labelled; in production, reviews come only from real buyers.</li>
+</ul></section></main></body></html>

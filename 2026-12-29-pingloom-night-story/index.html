@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>02:14, a PingLoom story</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="A scroll-driven illustrated story about one night. At 02:14 a nightly backup fails, three phones buzz, and Priya taps I've got this so Sam and Dev can go back to sleep. By morning the shared inbox shows who took it. PingLoom sends phone alerts to a small team from any script, server or AI agent.">
+<meta name="description" content="A backup fails at 02:14. Three phones buzz. One person takes it.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="bar">
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#3A31C2"/><path d="M16 7.5a8.5 8.5 0 0 1 8.5 8.5" stroke="#F4A51C" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M16 24.5A8.5 8.5 0 0 1 7.5 16" stroke="#F8F7FF" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="16" cy="16" r="3.3" fill="#F4A51C"/></svg>PingLoom</a>
+  <a class="btn small" id="barCta" href="https://pingloom.dev/">Start free</a>
+</header>
+
+<main id="top">
+  <div id="stage">
+    <div id="art" aria-hidden="true"></div>
+
+    <h1 id="title" aria-label="02:14"><span aria-hidden="true">02:</span><span aria-hidden="true">14</span></h1>
+
+    <div id="coverNote">
+      <p class="lead">The backup fails while the whole team is asleep. Watch who has to get up.</p>
+      <p class="by">A story about PingLoom, phone alerts for small teams.</p>
+    </div>
+
+    <section class="copy" id="c-fail">
+      <h2>The nightly backup fails.</h2>
+      <p>One line in the cron job catches the error and sends a single request to PingLoom.</p>
+    </section>
+    <pre class="code" id="code" tabindex="-1"><code><b>/opt/backup.sh ||</b> <i>npx pingloom send</i> "Nightly backup failed" <span>--channel ops --priority high</span></code></pre>
+
+    <section class="copy" id="c-buzz">
+      <h2>Three phones buzz at once.</h2>
+      <p>Priya, Sam and Dev follow the ops channel. By default the lock screen shows the channel and the priority, not the details.</p>
+    </section>
+
+    <section class="copy" id="c-take">
+      <h2>One of them takes it.</h2>
+      <p id="hint">You are Priya. Press the button.</p>
+    </section>
+    <div class="phone" id="phone" role="group" aria-label="Priya's phone, a demo">
+      <div class="screen">
+        <div class="meta"><span>ops</span><span>02:14</span></div>
+        <h3>Nightly backup failed</h3>
+        <p class="prio">High priority</p>
+        <p class="body">backup.sh stopped with an error. The last good copy is from Monday night.</p>
+        <div class="who" aria-live="polite" id="who">Nobody has taken this yet</div>
+        <button type="button" id="take"><span class="a">I've got this</span><span class="b" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>You have it</span></button>
+        <p class="demo">Demo. Nothing is sent.</p>
+      </div>
+    </div>
+
+    <section class="copy" id="c-one">
+      <h2>One light stays on.</h2>
+      <p>Everyone can see that Priya has it. Sam and Dev go back to sleep.</p>
+    </section>
+
+    <section class="copy" id="c-morning">
+      <h2>Nobody has to ask at breakfast.</h2>
+      <p>The shared inbox shows who took it, and when.</p>
+    </section>
+    <div class="phone inbox" id="inbox" role="group" aria-label="The shared inbox in the morning, a demo">
+      <div class="screen">
+        <h3 class="ih">Inbox</h3>
+        <div class="row on"><div class="meta"><span>ops</span><span>02:14</span></div><strong>Nightly backup failed</strong><span class="taken"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Taken by Priya, 02:15</span></div>
+        <div class="row"><div class="meta"><span>general</span><span>Mon 17:05</span></div><strong>Test alert from Dev's coding agent</strong><span class="read">Read by Dev</span></div>
+      </div>
+    </div>
+
+    <section class="copy" id="c-end">
+      <h2>Let the rest of the team sleep.</h2>
+      <p>Free for 3 people and 1,000 alerts a month. No card.</p>
+      <a class="btn" id="cta" href="https://pingloom.dev/">Start free</a>
+    </section>
+    <div id="endNote">
+      <p class="lead">Android first. The iPhone app comes later.</p>
+      <p class="by">Priya, Sam and Dev are made up. PingLoom does not page a second person on a timer.</p>
+    </div>
+  </div>
+  <div id="track" aria-hidden="true"></div>
+</main>
+<noscript><p class="nojs">This story is drawn with JavaScript. A backup fails at 02:14, three phones buzz, Priya takes it, and Sam and Dev go back to sleep. Start free at <a href="https://pingloom.dev/">pingloom.dev</a>.</p></noscript>
+<script src="assets/art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a charger · Alterect Plug</title>
+<meta name="description" content="Station status, stalls open, kW, connectors and price per kWh. Telemetry, charge estimate, 15-minute hold and navigation.">
+<meta name="theme-color" content="#0E1013">
+<link rel="icon" href="../shared/img/brand/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="hdr"></header>
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <span class="lbl lbl-g">// Find a charger</span>
+      <h1 style="font-size:clamp(1.9rem,5.4vw,3.2rem);margin-top:6px">Station finder</h1>
+      <p class="lead" style="margin:0">Live-style status for every stall, telemetry for every station, and a 15-minute hold while you drive over.</p>
+    </div>
+    <div class="pnl holdline" id="holdline" role="status" aria-live="polite"></div>
+    <div class="pnl console" id="console">
+      <div class="fgrp" role="group" aria-label="Charger type"><span class="lbl" style="margin-right:4px">Type</span>
+        <button class="fbtn" data-kind="" aria-pressed="true">All</button><button class="fbtn" data-kind="DC" aria-pressed="false">DC</button><button class="fbtn" data-kind="AC" aria-pressed="false">AC</button></div>
+      <div class="fgrp" role="group" aria-label="Connector" id="conn"><span class="lbl" style="margin-right:4px">Plug</span></div>
+      <div class="fgrp">
+        <button class="fbtn" id="avail" aria-pressed="false"><span class="lt available" aria-hidden="true"></span>Available only</button>
+        <label for="city" class="lbl" style="position:absolute;left:-9999px">City</label><select class="fsel" id="city"></select>
+        <span class="fcount" id="count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="st-lay">
+      <div class="st-left">
+        <div class="pnl tmap"><div class="pnl-h"><span class="t" id="mapT">Grid</span><span class="tag sample">Sample data</span></div><div id="map"></div></div>
+        <div class="pnl"><div class="pnl-h"><span class="t">Stations</span><span class="tag" id="distTag">Distance from Hitec City</span></div><div class="rows" id="rows"></div></div>
+        <p class="note">Station data is sample content. Status, stalls and tariffs are illustrative.</p>
+      </div>
+      <aside class="pnl tele corner" id="tele" aria-label="Station telemetry"></aside>
+    </div>
+  </div>
+</main>
+<footer id="ftr"></footer>
+
+<script>window.AP_NS='v9-control-room';</script>
+<script src="../shared/data.js"></script>
+<script src="../shared/razorpay-config.js"></script>
+<script src="../shared/plug.js"></script>
+<script src="js/app.js"></script>
+<script src="js/stations.js"></script>
+</body>
+</html>

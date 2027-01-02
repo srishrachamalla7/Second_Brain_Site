@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy to production? Your coding agent asks first | PingLoom</title>
+<meta name="description" content="Your coding agent stops at the risky step, asks on your phone and reads your answer back. Try it on this page.">
+<meta name="claude:search" content="PingLoom page for people who use coding agents such as Claude Code, Cursor and Codex. The page opens with the question Deploy to production? and the visitor answers Deploy or Wait, or lets it expire, and sees what the agent reads back. It also shows the sentence to paste into an agent, the annotated request, other questions to try and the safeguards on an answer.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-answer="pending">
+<a class="skip" href="#sentence">Skip the question</a>
+
+<header class="bar" id="bar">
+  <a class="brand" href="#ask" aria-label="PingLoom, back to the question">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#3A31C2"/><path d="M16 7.5a8.5 8.5 0 0 1 8.5 8.5" stroke="#F4A51C" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M16 24.5A8.5 8.5 0 0 1 7.5 16" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="16" cy="16" r="3.3" fill="#F4A51C"/></svg>
+    <span>PingLoom</span>
+  </a>
+  <a class="bar-status" id="barStatus" href="#ask"></a>
+  <nav aria-label="Main">
+    <a class="nav-docs" href="https://uat.pingloom.dev/docs">Docs</a>
+    <a class="nav-start" href="https://pingloom.dev/">Start free</a>
+  </nav>
+</header>
+
+<main>
+  <section class="ask" id="ask" aria-labelledby="question">
+    <div class="stage" id="stage">
+      <div class="layer layer-go" aria-hidden="true"><p class="poster q">Deploy to<br>production?</p></div>
+      <div class="layer layer-wait" aria-hidden="true"><p class="poster q">Deploy to<br>production?</p></div>
+      <div class="layer layer-late" aria-hidden="true"></div>
+
+      <div class="pending-ui" id="pendingUi">
+        <h1 class="sr" id="question" tabindex="-1">Deploy to production?</h1>
+        <p class="plea">Your coding agent has finished v2.4 and stopped. It is waiting for you.</p>
+        <div class="clock">
+          <p class="clock-line">Expires in <span class="digits" id="digits" role="timer" aria-live="off">0:45</span></p>
+          <button class="quiet" id="letRun" type="button">Let it run out</button>
+        </div>
+        <span class="loomi loomi-clock" aria-hidden="true"><img src="assets/clock.webp" alt="" width="512" height="512"></span>
+        <button class="answer answer-go" type="button" data-pick="deploy"><span class="big">Deploy</span><span class="small">Send v2.4 out</span></button>
+        <button class="answer answer-wait" type="button" data-pick="wait"><span class="big">Wait</span><span class="small">Hold it for now</span></button>
+      </div>
+
+      <div class="result-ui" id="resultUi" hidden>
+        <h2 class="poster" id="verdict" tabindex="-1"></h2>
+        <span class="loomi loomi-result" aria-hidden="true"><img id="resultLoomi" src="assets/thumbsup.webp" alt="" width="512" height="512"></span>
+      </div>
+    </div>
+
+    <div class="term" id="term">
+      <div class="term-wait" id="termWait">
+        <p><b>Agent</b> Build passed on main. 14 files changed, all checks green.</p>
+        <p><b>Agent</b> I asked before touching production. Waiting for the answer<span class="caret" aria-hidden="true"></span></p>
+        <p class="demo">Demo. Nothing is sent.</p>
+      </div>
+      <div class="term-done" id="termDone" hidden>
+        <div class="read">
+          <p class="term-label">The agent reads this back</p>
+          <pre id="readback" tabindex="0" aria-label="The decision object the agent reads"></pre>
+        </div>
+        <div class="then">
+          <p class="term-label">Then the agent decides what to do</p>
+          <ol id="then"></ol>
+          <div class="again"><button class="solid" id="again" type="button">Ask me again</button><p>Demo. Nothing is sent. The full object also has the prompt, options and times.</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="sr" id="live" aria-live="polite"></p>
+  </section>
+
+  <section class="sentence" id="sentence" aria-labelledby="sentence-h">
+    <h2 id="sentence-h">Tell your agent: <span id="prompt">Add PingLoom alerts to this project, and ask me before you deploy. Docs: pingloom.dev/<wbr>llms.txt</span></h2>
+    <div class="sentence-foot">
+      <p><span data-say="sentence"></span> Paste this into Claude Code, Cursor, Codex or any agent that can read a URL. It reads the docs, adds the code and sends a test.</p>
+      <div class="copy-wrap"><button class="solid" id="copy" type="button">Copy the sentence</button><p id="copyMsg" role="status"></p></div>
+    </div>
+  </section>
+
+  <section class="request" aria-labelledby="request-h">
+    <div class="request-head">
+      <h2 id="request-h">One request puts the agent on hold.</h2>
+      <p>A request like this is behind the question at the top of the page. The agent writes it once, then checks for the answer every few seconds.</p>
+    </div>
+    <div class="lines">
+      <div class="line"><pre><code><b>POST</b> https://api.pingloom.dev/v1/notifications
+Authorization: Bearer $PINGLOOM_API_KEY</code></pre><p>The key stays in an environment variable on your side. It is shown once and never belongs in a browser or app.</p></div>
+      <div class="line"><pre><code>{ <b>"channel"</b>: "deploys", <b>"priority"</b>: "high",</code></pre><p>People who follow this channel get a push. By default the lock screen shows the channel and priority, not the title.</p></div>
+      <div class="line"><pre><code>  <b>"title"</b>: "Deploy v2.4 to production?",
+  <b>"body"</b>: "14 files changed, all checks green.",</code></pre><p>What a person needs to know before choosing. They read the body in the app.</p></div>
+      <div class="line"><pre><code>  <b>"decision"</b>: { <b>"prompt"</b>: "Ship v2.4 now?",</code></pre><p>This block turns an alert into a question.</p></div>
+      <div class="line line-options"><pre><code>    <b>"options"</b>: [<span class="opt" data-opt="deploy">      { "id": "deploy", "label": "Deploy" },</span><span class="opt" data-opt="wait">      { "id": "wait", "label": "Wait" }</span>    ],</code></pre><p>Two to five buttons, with your words on them. <span data-say="options"></span></p></div>
+      <div class="line line-expires"><pre><code>    <b>"expires_in"</b>: "30m" } }</code></pre><p>From 5 minutes to 7 days, or 24 hours if you leave it out. <span data-say="expires"></span></p></div>
+    </div>
+  </section>
+
+  <section class="others" aria-labelledby="other-q">
+    <div class="others-top">
+      <div class="tabs" role="tablist" aria-label="Pick a question" id="tabs"></div>
+      <p data-say="others"></p>
+    </div>
+    <div class="other-panel" id="other-panel" role="tabpanel" aria-labelledby="tab-0">
+      <h2 id="other-q" tabindex="-1"></h2>
+      <div class="board" id="board">
+        <div class="cols" id="cols"></div>
+        <div class="flood" id="flood" hidden>
+          <div class="flood-main"><p class="flood-label" id="floodLabel" tabindex="-1"></p><p id="floodText"></p></div>
+          <div class="flood-side">
+            <pre id="floodJson" tabindex="0" aria-label="The decision object the agent reads"></pre>
+            <div class="flood-actions"><button class="solid" id="nextQ" type="button">Next question</button><button class="quiet" id="changeQ" type="button">Change my answer</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="guards" aria-labelledby="guards-h">
+    <h2 id="guards-h">Make a yes harder to give.</h2>
+    <dl>
+      <div><dt>Who may answer</dt><dd>Owners and admins, unless your policy names other people. A request can only name a policy, so a stolen API key cannot make itself the approver.<small>Policies are part of the Business plan</small></dd></div>
+      <div><dt>More than one yes</dt><dd>Up to five different people have to agree before the answer counts.<small>Set in a policy, Business plan</small></dd></div>
+      <div><dt>A written reason</dt><dd>No note, no answer. Your agent gets the note back with the decision.<small>Add <code>"require_note": true</code> to any question</small></dd></div>
+      <div><dt>A phone unlock</dt><dd>The app asks for a fingerprint, face or PIN first. The phone does this check, and our server cannot verify it.<small>Add <code>"require_device_unlock": true</code> to any question</small></dd></div>
+      <div><dt>A second look</dt><dd>One more screen repeats the choice, so a stray tap decides nothing.<small>Add <code>"confirm_twice": true</code> to any question</small></dd></div>
+    </dl>
+  </section>
+
+  <section class="never" aria-labelledby="never-h">
+    <div class="never-copy">
+      <h2 id="never-h">PingLoom never presses the button.</h2>
+      <p><span data-say="never"></span> We carry the question out and the answer back, and record who gave it. Your agent runs the command, or leaves it alone. It has to ask, and it has to respect the answer: we cannot stop an agent that does neither.</p>
+    </div>
+    <div class="never-art" aria-hidden="true">
+      <svg viewBox="0 0 620 400" preserveAspectRatio="xMidYMax meet">
+        <path class="b-base" d="M60 400V330a34 34 0 0 1 34-34h432a34 34 0 0 1 34 34v70z"/>
+        <path class="b-base-lit" d="M94 296h432a34 34 0 0 1 34 34v10H60v-10a34 34 0 0 1 34-34z"/>
+        <path class="b-neck" d="M150 236h320v62c0 16-72 28-160 28s-160-12-160-28z"/>
+        <path class="b-side" d="M96 150h428v62c0 36-96 64-214 64S96 248 96 212z"/>
+        <ellipse class="b-top" cx="310" cy="148" rx="214" ry="66"/>
+        <path class="b-shine" d="M150 132c26-26 88-42 152-43" />
+      </svg>
+      <span class="loomi loomi-never"><img src="assets/idle.webp" alt="" width="512" height="512"></span>
+    </div>
+  </section>
+
+  <section class="last" aria-labelledby="last-h">
+    <h2 id="last-h">Next time, it asks first.</h2>
+    <div class="last-row">
+      <a class="solid start" href="https://pingloom.dev/">Start free</a>
+      <p>Free for 3 people, with 1,000 alerts and 20 questions a month. No card. Paid plans start at $5 a month, tax included, and new accounts get the Team plan free for 14 days. Android first. The iPhone app comes later.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p id="footSay" data-say="foot"></p>
+  <p>The questions and answers on this page are demos.</p>
+  <nav aria-label="Footer"><a href="https://uat.pingloom.dev/docs">Docs</a><a href="https://pingloom.dev/">pingloom.dev</a><button class="quiet" id="footAgain" type="button">Ask me again</button></nav>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

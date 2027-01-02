@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The collection · GoodThreads by Bansal's</title>
+<meta name="theme-color" content="#170609">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%233B0F16'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23C6A15B' text-anchor='middle'%3EGT%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="shop">
+<div id="site-header"></div>
+<main id="main">
+  <header class="page-hero">
+    <p class="kicker" id="shopKicker">GoodThreads by Bansal's</p>
+    <h1 id="shopTitle">The collection</h1>
+    <p id="shopSub">Ready-made Indian wear in sizes S–5XL. Free delivery over ₹2,999, COD on every order.</p>
+  </header>
+  <div class="filters" role="region" aria-label="Filters">
+    <div class="cat-row" id="cats" role="group" aria-label="Category"></div>
+    <div class="f-row">
+      <label class="sr-only" for="occSel">Occasion</label>
+      <select class="select" id="occSel"></select>
+      <label class="sr-only" for="sortSel">Sort by</label>
+      <select class="select" id="sortSel">
+        <option value="">Featured</option><option value="new">New arrivals</option><option value="rating">Top rated</option>
+        <option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option>
+      </select>
+      <button class="f-toggle" id="mySizeBtn" aria-pressed="false"><i aria-hidden="true"></i><span>In my size</span></button>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="result-count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div style="height:80px"></div>
+</main>
+<div id="site-footer"></div>
+<script>window.GT_NS='v2-cinematic';</script>
+<script src="../shared/data.js"></script>
+<script src="../shared/cart.js"></script>
+<script src="../shared/size.js"></script>
+<script src="js/app.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/features.js"></script>
+<script src="../shared/tour.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#111512">
+<title>Can we build an Awera?</title>
+<style>
+:root{--bg:#111512;--raise:#1a201b;--line:#323b33;--ink:#ebe9dd;--soft:#a9b0a3;--lamp:#f2ae49;--ok:#8fc58a;--bad:#ec8a72;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:620px;margin:0 auto;padding:36px 20px 72px}
+h1,h2,h3,p,ul,ol{margin:0}
+h1{font-size:clamp(34px,10vw,48px);line-height:1.06;letter-spacing:-.025em;font-weight:750;text-wrap:balance}
+h2{font-size:25px;line-height:1.2;letter-spacing:-.015em;margin-bottom:8px;text-wrap:balance}
+section{margin-top:60px}
+.soft{color:var(--soft)}
+.lead{font-size:19px;margin-top:18px}
+h2+p{margin-bottom:18px}
+b{font-weight:650}
+button,input,summary{font:inherit;color:inherit}
+button{min-height:48px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--raise);cursor:pointer}
+button.main{background:var(--lamp);border-color:var(--lamp);color:#20170a;font-weight:650}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+
+/* demo */
+.cam{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--raise)}
+.cam svg{display:block;width:100%;height:auto;background:#0b0e0c}
+.say{padding:18px 18px 6px;min-height:134px}
+.say h3{font-size:19px;line-height:1.3;margin-bottom:6px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;padding:12px 18px 18px}
+.acts button{flex:1 1 130px}
+#truck,#men,#box,#dim{transition:opacity .5s,transform .9s cubic-bezier(.2,.8,.2,1)}
+
+/* rows */
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:12px;padding:15px 0;cursor:pointer;list-style:none;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary .n{flex:1;font-weight:600;line-height:1.3}
+summary .n small{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+summary::after{content:"+";color:var(--soft);font-size:22px;line-height:1;width:14px;text-align:center}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 0 18px}
+.tag{font-size:15px;font-weight:600;white-space:nowrap}
+.easy{color:var(--ok)}.mid{color:var(--lamp)}.hard{color:var(--bad)}
+
+/* calculator */
+.ctl{margin-top:20px}
+.ctl label{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.ctl output{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--lamp)}
+.pick{display:flex;gap:10px;margin-top:8px}
+.pick button{flex:1;padding:10px 8px;line-height:1.25}
+.pick button[aria-pressed=true]{border-color:var(--lamp);box-shadow:inset 0 0 0 1px var(--lamp)}
+.sum{margin-top:24px;background:var(--raise);border-radius:14px;padding:18px}
+.sum div{display:flex;justify-content:space-between;gap:14px;padding:5px 0}
+.sum span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum .tot{border-top:1px solid var(--line);margin-top:8px;padding-top:14px;font-weight:650;align-items:baseline}
+.sum .tot span:last-child{font-size:28px;letter-spacing:-.02em;color:var(--ok)}
+.sum .tot.neg span:last-child{color:var(--bad)}
+.note{font-size:15px;color:var(--soft);margin-top:12px}
+
+.list{padding-left:20px}.list li{margin-top:12px}
+.check{list-style:none;padding:0}
+.check label{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}
+.check li:last-child label{border-bottom:1px solid var(--line)}
+.check input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:var(--lamp)}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+#copy{width:100%;margin-top:18px}
+a{color:var(--lamp);text-underline-offset:3px}
+.deep p{padding-bottom:12px}.deep .in{padding-bottom:8px}.deep .in ul,.deep .in ol{padding-left:20px;margin-bottom:14px}.deep .in li{margin-top:8px}
+.quote{border-radius:10px;background:var(--raise);padding:14px 16px!important;margin-bottom:14px!important}
+.asks{display:grid;gap:10px;margin:18px 0}
+.asks button{text-align:left;line-height:1.35}
+.asks button[aria-pressed=true]{border-color:var(--lamp);box-shadow:inset 0 0 0 1px var(--lamp)}
+textarea{width:100%;min-height:92px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--raise);color:var(--ink);font:inherit;resize:vertical}
+.go{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:12px;border-radius:10px;background:var(--lamp);color:#20170a;font-weight:650;text-decoration:none}
+.jump{display:inline-block;margin-top:18px;padding:8px 0}
+#brief{width:100%;margin-top:10px}
+.src{font-size:15px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Yes, we can build this.</h1>
+  <p class="lead">You don't need to train a model to start. Awera rents its AI from big companies. Their own work is everything around it.</p>
+  <p class="soft" style="margin-top:14px">One honest gap: I have not tested it on real CCTV footage yet. That comes first.</p>
+  <a class="jump" href="#ask">Skip to asking ChatGPT about this</a>
+</header>
+
+<section>
+  <h2>See how it works</h2>
+  <p class="soft">This is the idea behind their most viewed reel. Tap through it.</p>
+  <div class="cam">
+    <svg viewBox="0 0 360 200" role="img" aria-label="Drawing of a night camera view of a material yard">
+      <rect width="360" height="200" fill="#121a15"/>
+      <path d="M0 118 360 92V200H0z" fill="#1d2720"/>
+      <circle cx="306" cy="34" r="46" fill="#f2ae49" opacity=".10"/><circle cx="306" cy="34" r="20" fill="#f2ae49" opacity=".2"/><circle cx="306" cy="34" r="5" fill="#ffe2ad"/>
+      <path d="M306 38V100" stroke="#3b473d" stroke-width="3"/>
+      <g fill="#59655a" stroke="#121a15" stroke-width="2"><rect x="28" y="112" width="34" height="16"/><rect x="62" y="112" width="34" height="16"/><rect x="28" y="96" width="34" height="16"/><rect x="62" y="96" width="34" height="16"/><rect x="45" y="80" width="34" height="16"/></g>
+      <g id="truck" style="opacity:0;transform:translateX(120px)"><rect x="150" y="98" width="74" height="34" fill="#8b968a"/><path d="M226 104h24l12 14v14h-36z" fill="#a7b1a5"/><path d="M232 109h15l7 9h-22z" fill="#1d2720"/><circle cx="170" cy="135" r="9" fill="#0b0e0c" stroke="#8b968a" stroke-width="3"/><circle cx="243" cy="135" r="9" fill="#0b0e0c" stroke="#8b968a" stroke-width="3"/></g>
+      <g id="men" style="opacity:0" fill="#d5d8cb"><circle cx="112" cy="102" r="6"/><rect x="106" y="109" width="12" height="28" rx="5"/><circle cx="136" cy="106" r="6"/><rect x="130" y="113" width="12" height="28" rx="5"/></g>
+      <rect id="box" x="96" y="84" width="174" height="66" fill="none" stroke="#f2ae49" stroke-width="2.5" style="opacity:0"/>
+      <text x="14" y="24" fill="#ebe9dd" font-size="13" font-family="ui-monospace,Consolas,monospace" id="clock">01:02</text>
+    </svg>
+    <div class="say" aria-live="polite"><h3 id="st"></h3><p class="soft" id="sd"></p></div>
+    <div class="acts" id="acts"></div>
+  </div>
+</section>
+
+<section class="deep">
+  <h2>Understand it properly</h2>
+  <p class="soft">Open these in order. Each one takes about a minute.</p>
+
+  <details open><summary><span class="n">1. What happens between camera and phone call</span></summary><div class="in">
+    <ol>
+      <li><b>Camera and recorder.</b> They keep working as they do today. Most can share their video on the local network. The common method is called RTSP.</li>
+      <li><b>The box.</b> A small computer plugged into the same network. A free, ready-made detector on it looks for people and vehicles a few times a second.</li>
+      <li><b>The filter.</b> No person, no vehicle, nothing changed? Then nothing is sent. This step saves most of the money.</li>
+      <li><b>The clip.</b> When something does happen, the box picks about 10 pictures from those few seconds and sends them out.</li>
+      <li><b>The AI model.</b> It gets the pictures and your rule in plain English, and replies in words.</li>
+      <li><b>The alert.</b> Normal software sends a WhatsApp or makes a call, then tries the next person if nobody answers.</li>
+    </ol></div></details>
+
+  <details><summary><span class="n">2. What we actually say to the AI</span></summary><div class="in">
+    <p>This is the "understanding" part. It is mostly a well written question. For example:</p>
+    <p class="quote">These 10 pictures are from a construction yard camera at 1:04 AM. Work ends at 7 PM. Rule: tell me if anyone is loading or removing material. Is the rule broken? Answer yes, no or unsure, and describe what you see in one sentence.</p>
+    <p>A good answer would be:</p>
+    <p class="quote">Yes. Two men are moving cement bags from the stack into a small white truck.</p>
+    <p>The same AI can handle a new rule by changing the sentence. That is why nobody has to train a new model for each customer. Both texts here are my examples, not Awera's.</p></div></details>
+
+  <details><summary><span class="n">3. Why you don't need to train a model</span></summary><div class="in">
+    <p>There are two kinds of AI in this product, and both already exist:</p>
+    <ul><li><b>The detector</b> on the box finds people and vehicles. Ready-made versions are free to download, though some licences limit business use, so we check that first.</li>
+    <li><b>The vision model</b> in the cloud understands the scene. You pay Google, OpenAI or Anthropic for each use.</li></ul>
+    <p>Training only makes sense later, for one narrow job the ready-made models keep getting wrong, once you have real footage and permission to use it.</p></div></details>
+
+  <details><summary><span class="n">4. Why false alarms decide everything</span></summary><div class="in">
+    <p>Take 16 cameras with 50 clips each a day. That is 800 clips. If the AI wrongly raises an alarm on just 2 in every 100, the customer gets <b>16 false alerts every day</b>. They will mute it within a week.</p>
+    <p>So most of our work goes into bringing that number down:</p>
+    <ul><li>Watch only at the hours that matter, such as after closing.</li><li>Ignore parts of the picture like a public road.</li><li>Check each alert a second time before sending it. Awera does this too.</li><li>Phone calls only for serious things. Everything else goes in a morning summary.</li><li>Let the customer mark an alert as "not useful", then fix that rule.</li></ul></div></details>
+
+  <details><summary><span class="n">5. What we have and what is missing</span></summary><div class="in">
+    <p><b>Already in your project:</b> finding cameras on a network, reading their video, person detection, saving events safely when the internet drops, a server and a dashboard.</p>
+    <p><b>Still to build:</b></p>
+    <ul><li>Sending clips to the AI and reading its answer</li><li>Rules written in plain English</li><li>WhatsApp and phone calls, with a list of who to try next</li><li>A "not useful" button and a daily summary</li></ul>
+    <p>A phone app, face recognition, heat maps and 3D views can wait. None of them is needed for a first paying customer.</p></div></details>
+
+  <details><summary><span class="n">6. How a pilot would run</span></summary><div class="in">
+    <ul><li><b>Before:</b> check every camera at night, not just in daylight. Get written permission.</li><li><b>Week 1:</b> 4 to 5 cameras and 3 rules. Alerts come only to us, so mistakes don't annoy the customer.</li><li><b>Weeks 2 and 3:</b> the customer gets alerts. We fix each bad one.</li><li><b>Week 4:</b> count useful alerts, false alerts and anything missed.</li></ul>
+    <p>Decide the pass mark before starting. My suggestion: no more than one false alert a day for the whole site, and every staged test caught. For a staged test, you walk in at night and see if it calls.</p></div></details>
+
+  <details><summary><span class="n">7. Words you will hear</span></summary><div class="in">
+    <ul><li><b>NVR / DVR:</b> the recorder box the cameras connect to. DVR is usually for older cable cameras.</li><li><b>RTSP / ONVIF:</b> standard ways for other software to reach a camera's video.</li><li><b>Edge:</b> work done on the box at the site, not in the cloud.</li><li><b>Vision model (VLM):</b> AI that looks at pictures and answers in words.</li><li><b>API key:</b> a secret password our software uses to call the AI. Whoever has it can spend your money.</li><li><b>Escalation:</b> trying the next person when the first doesn't answer.</li></ul></div></details>
+</section>
+
+<section>
+  <h2>The 7 reels</h2>
+  <p class="soft">Tap one for the story and how hard it is for us. The six newer reels are marked "Illustration", so they are not real customer footage.</p>
+
+  <details><summary><span class="n">Cement theft at night<small>409K views</small></span><span class="tag easy">Easy</span></summary><p>Two men load cement at 1 AM. The engineer is asleep, so it calls the manager, who sends guards. People or a truck after closing time is a simple, clear signal. <b>Start here.</b></p></details>
+  <details><summary><span class="n">One day in a factory<small>114K views</small></span><span class="tag mid">Mixed</span></summary><p>Attendance, safety gear, an idle line, box counting, someone climbing a wall. The wall and shutter parts are easier. Faces and box counting are hard. The reel shows staff recognised by face, but their own blog says they don't identify people today.</p></details>
+  <details><summary><span class="n">One day in a showroom<small>70K views</small></span><span class="tag mid">Easy to medium</span></summary><p>Shutter opened late, customer left waiting, billing desk empty, break-in at night. Good second market after theft alerts.</p></details>
+  <details><summary><span class="n">Fight at school<small>10.8K views</small></span><span class="tag hard">Hard</span></summary><p>One teacher misses the alert, so the headmaster gets it. Fights are fast and look like playing, so expect false alarms. Children's footage is also sensitive.</p></details>
+  <details><summary><span class="n">Old man falls at home<small>10K views</small></span><span class="tag mid">Medium</span></summary><p>The son doesn't answer, the daughter does. Someone lying still is possible to spot, but a missed fall is serious. Not a first product.</p></details>
+  <details><summary><span class="n">Where shoppers look<small>8K views</small></span><span class="tag hard">Very hard</span></summary><p>A heat map of which shelves people look at. Ordinary CCTV rarely shows eyes clearly. Skip it.</p></details>
+  <details><summary><span class="n">Apartment intro<small>7.6K views</small></span><span class="tag mid">Mixed</span></summary><p>A leak, an intruder, a fight, then asking the cameras questions in plain words. A general launch video.</p></details>
+
+  <p style="margin-top:20px"><b>Their script pattern:</b> show the problem, say normal CCTV only records, have the first person miss the call, let the second person act, then ask for a comment.</p>
+</section>
+
+<section>
+  <h2>Would it make money?</h2>
+  <p class="soft">Move the sliders for one customer site.</p>
+
+  <div class="ctl"><label for="cams">Cameras <output id="oc"></output></label><input type="range" id="cams" min="4" max="64" step="4" value="16"></div>
+  <div class="ctl"><label for="price">You charge, per camera a month <output id="op"></output></label><input type="range" id="price" min="300" max="1500" step="50" value="600"></div>
+  <div class="ctl"><label for="clips">Clips checked, per camera a day <output id="ok"></output></label><input type="range" id="clips" min="10" max="200" step="10" value="50"></div>
+  <div class="ctl"><label for="share">Vendor's share <output id="os"></output></label><input type="range" id="share" min="0" max="50" step="5" value="20"></div>
+  <div class="ctl"><span id="ml">AI model</span><div class="pick" role="group" aria-labelledby="ml"><button data-c="0.13" aria-pressed="true">Cheap<br><span class="soft">₹0.13 a clip</span></button><button data-c="0.57" aria-pressed="false">Stronger<br><span class="soft">₹0.57 a clip</span></button></div></div>
+
+  <div class="sum" aria-live="polite">
+    <div><span>Customer pays</span><span id="r1"></span></div>
+    <div><span>AI cost</span><span id="r2"></span></div>
+    <div><span>Vendor's share</span><span id="r3"></span></div>
+    <div class="tot" id="tot"><span>Left each month</span><span id="r4"></span></div>
+  </div>
+  <p class="note">Estimate only, at ₹90 per dollar. Still to come out of this: phone calls, WhatsApp, cloud server, support visits and tax. The box is extra: a suitable mini PC was listed at about ₹20,500, once per site.</p>
+  <p style="margin-top:18px"><b>Why the box matters:</b> sending all video to the AI would cost about ₹4,900 per camera a month. Filtering first brings that down to a few hundred rupees or less on the cheap model.</p>
+  <p style="margin-top:14px"><b>What others charge:</b> Slinai lists from ₹1,499 per camera a month. Staqu said around ₹8,000 in 2025. One vendor's guide says ₹500 to ₹2,000 is typical.</p>
+</section>
+
+<section>
+  <h2>What could go wrong</h2>
+  <ul class="list">
+    <li><b>False alarms.</b> The biggest risk. Too many and the customer mutes it. Expect about two weeks of tuning per site.</li>
+    <li><b>Bad cameras.</b> Dark, blurry or badly aimed cameras won't work.</li>
+    <li><b>Big promises.</b> Never promise to stop theft or save lives. Sell it as an extra pair of eyes.</li>
+    <li><b>Privacy.</b> Get written consent and put up signs. Avoid faces, schools and hospitals at first.</li>
+    <li><b>Copycats.</b> Others can build this too. A vendor who already has customers is the real advantage.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What to do next</h2>
+  <p class="soft">Start with night alerts for construction sites, warehouses and shops. Ticks are saved on this phone.</p>
+  <ul class="check" id="check">
+    <li><label><input type="checkbox"><span>Ask the vendor for 20 to 30 clips, normal and suspicious, with the owner's permission</span></label></li>
+    <li><label><input type="checkbox"><span>Set up a paid Gemini API key (don't share it in chat)</span></label></li>
+    <li><label><input type="checkbox"><span>Run the clips through the AI and count its mistakes</span></label></li>
+    <li><label><input type="checkbox"><span>Pilot one friendly site: 4 to 5 cameras, 3 rules, 30 days</span></label></li>
+    <li><label><input type="checkbox"><span>Sell only if that customer says the alerts are worth paying for</span></label></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Message for the vendor</h2>
+  <p id="msg">Hi, I'm working on a system that adds smart night alerts to CCTV cameras people already have. Can we talk? I want to know: 1) Can you share 20 to 30 clips, with the owner's permission? 2) Have any of your customers had a theft recently? 3) Which recorder brands do you install most? 4) Would you install and support this for a share of the monthly fee?</p>
+  <button class="main" id="copy">Copy message</button>
+</section>
+
+<section id="ask">
+  <h2>Ask ChatGPT about this</h2>
+  <p class="soft">Pick a question or type your own. ChatGPT opens with the main facts from this page already included.</p>
+  <div class="asks" id="asks"></div>
+  <label for="q" style="display:block;margin-bottom:8px">Your question</label>
+  <textarea id="q"></textarea>
+  <a class="go" id="gpt" target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/">Open in ChatGPT</a>
+  <button id="brief">Copy question and facts</button>
+  <p class="note">If ChatGPT opens with an empty box, come back, tap Copy and paste it there. It can make mistakes, so check prices and legal answers before you act on them.</p>
+</section>
+
+<section class="src">
+  <p>Checked 29 December 2026. Sources: <a href="https://awera.ai/">Awera</a>, <a href="https://www.instagram.com/awera_ai/reels/">their reels</a>, <a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini prices</a>, <a href="https://www.itechguides.com/products/slinai/">Slinai</a>, <a href="https://www.electronicsforyou.biz/?p=127312">Staqu interview</a>, <a href="https://www.agrexai.com/cctv-video-analytics-explained-india-guide/">Agrex guide</a>, <a href="https://varietyinfotech.com/product/msi-cubi-n-adl-s-mini-pc/">mini PC</a>.</p>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+// demo: [time, title, text, buttons[label,next], truck, box]
+const S={
+ a:['01:02','The yard is empty','The box on site checks the video. Nothing is happening, so nothing is sent and the AI costs nothing.',[['A truck arrives','b']],0,0],
+ b:['01:04','The box notices people and a truck','This is basic detection, done on site. It cuts a short clip and sends only that.',[['Send the clip to the AI','c']],1,0],
+ c:['01:04','"Two men are loading cement after hours."','The AI compares the clip with your rule: no loading at night. The rule is broken, so it calls the site engineer.',[['Engineer answers','e'],['No answer','d']],1,1],
+ d:['01:06','No answer, so it calls the manager','This part is ordinary software: a list of people, tried one after another.',[['Manager answers','e'],['No answer','f']],1,1],
+ e:['01:07','Someone is awake and has the clip','They decide what to do and send the guards. The system only tells people. It cannot stop anyone itself.',[['Start again','a']],1,1],
+ f:['01:08','Nobody answered','This is the real limit. It can keep trying, but without a person who responds, an alert is just an alert.',[['Start again','a']],1,1]};
+function go(k,user){const s=S[k];$('clock').textContent=s[0];$('st').textContent=s[1];$('sd').textContent=s[2];
+ $('truck').style.opacity=s[4];$('truck').style.transform=s[4]?'none':'translateX(120px)';$('men').style.opacity=s[4];$('box').style.opacity=s[5];
+ $('acts').replaceChildren(...s[3].map(([t,n],i)=>{const b=document.createElement('button');b.textContent=t;if(!i)b.className='main';b.onclick=()=>go(n,1);return b}));
+ if(user)$('acts').firstChild.focus({preventScroll:true});}
+go('a');
+// calculator
+let clip=.13;const rs=n=>(n<0?'−':'')+'₹'+Math.abs(Math.round(n)).toLocaleString('en-IN');
+function calc(){const c=+$('cams').value,p=+$('price').value,k=+$('clips').value,s=+$('share').value;
+ $('oc').textContent=c;$('op').textContent=rs(p);$('ok').textContent=k;$('os').textContent=s+'%';
+ const inc=c*p,ai=c*k*30*clip,v=inc*s/100,left=inc-ai-v;
+ $('r1').textContent=rs(inc);$('r2').textContent=rs(-ai);$('r3').textContent=v?rs(-v):'₹0';$('r4').textContent=rs(left);$('tot').classList.toggle('neg',left<0);}
+['cams','price','clips','share'].forEach(i=>$(i).oninput=calc);
+document.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{clip=+b.dataset.c;document.querySelectorAll('.pick button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()});
+calc();
+// checklist
+const K='awera-plan';let saved=[];try{saved=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+const boxes=[...document.querySelectorAll('#check input')];
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.onchange=()=>{try{localStorage.setItem(K,JSON.stringify(boxes.map(x=>x.checked)))}catch(e){}}});
+$('copy').onclick=async()=>{const r=document.createRange();r.selectNodeContents($('msg'));
+ try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent='Copied'}
+ catch(e){const s=getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent='Text selected. Press and hold to copy'}
+ setTimeout(()=>$('copy').textContent='Copy message',2500)};
+// ask ChatGPT
+const FACTS=`You are helping me plan a small business in India. Use the facts below. If something is not in them, say so, and separate facts from your guesses. Explain in simple English, be honest about risks, and ask me if you need more detail.
+
+IDEA: add AI alerts to CCTV cameras customers already own, similar to Awera (awera.ai, Chennai).
+HOW: a small box on site reads camera video (RTSP), a ready-made detector finds people and vehicles, and only short clips go to a rented vision model (such as Gemini) with a plain-English rule. Software then sends WhatsApp or calls people in order until one answers. No model training at the start.
+FIRST MARKET: after-hours alerts for construction sites, warehouses and shops. Avoid faces, schools and hospitals at first.
+ALREADY BUILT: camera discovery, video reading, person detection, offline-safe event storage, server, dashboard.
+MISSING: AI clip check, plain-English rules, WhatsApp and calls, feedback button.
+NOT PROVEN: nothing has been tested on real CCTV footage yet.
+COST ESTIMATES (Rs 90 per dollar): AI about Rs 0.13 a clip on a cheap model, Rs 0.57 on a stronger one. Mini PC about Rs 20,500 once. Sending all video instead would be about Rs 4,900 per camera a month. Calls, server, support and tax are not priced yet.
+PRICE IDEA: Rs 500-800 per camera a month. Competitors: Slinai from Rs 1,499; Staqu around Rs 8,000 (2025); one vendor guide says Rs 500-2,000.
+RISKS: false alarms (800 clips a day with 2% wrong is 16 false alerts), bad cameras, privacy consent, easy to copy.
+ADVANTAGE: I know a CCTV vendor who may bring customers.
+PLAN: test 20-30 real clips, then a 30-day pilot with 4-5 cameras and 3 rules, then sell.`;
+const QS=['Explain the whole idea to me simply, step by step.','What is the weakest part of this plan?','How should I share money with the CCTV vendor?','How do I convince the first customer to try it?','What privacy rules in India should I ask a lawyer about?','What monthly costs am I forgetting?'];
+const full=()=>FACTS+'\n\nMY QUESTION: '+($('q').value.trim()||QS[0]);
+function link(){$('gpt').href='https://chatgpt.com/?q='+encodeURIComponent(full());
+ [...$('asks').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===$('q').value.trim()))}
+QS.forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{$('q').value=t;link()};$('asks').append(b)});
+$('q').value=QS[0];$('q').oninput=link;link();
+$('brief').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(full());ok=true}catch(e){const t=document.createElement('textarea');t.value=full();document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}
+ $('brief').textContent=ok?'Copied. Paste it in ChatGPT':'Copy did not work on this browser';setTimeout(()=>$('brief').textContent='Copy question and facts',3000)};
+</script>
+</body>
+</html>

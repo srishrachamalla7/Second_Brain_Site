@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find a charger · Alterect Plug</title>
+<meta name="description" content="Station schedule and site plan: status, kW, connector, tariff, hold and navigate.">
+<meta name="theme-color" content="#0C1222">
+<link rel="icon" href="../shared/img/brand/logo-mark-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>window.AP_NS='v5-blueprint';</script>
+<script src="../shared/data.js"></script>
+<script src="../shared/razorpay-config.js"></script>
+<script src="../shared/plug.js"></script>
+</head>
+<body data-page="stations">
+<main id="main">
+  <section class="phero">
+    <div class="wrap">
+      <div class="zone"><b>S-02</b>Station schedule · site plan</div>
+      <h1>Find a charger.</h1>
+      <p class="lead" style="margin:0 0 16px">Every station on one schedule: status, stalls open, kW, connector and ₹/kWh. Open a station to estimate your charge, hold a stall and navigate.</p>
+      <span class="sample">Station data is sample content.</span>
+    </div>
+  </section>
+  <section style="padding-bottom:60px">
+    <div class="wrap">
+      <div class="filters" role="search" aria-label="Filter stations">
+        <fieldset class="field" style="border:0;padding:0;margin:0" id="fKind"><legend class="flabel" style="margin-bottom:8px">Type</legend>
+          <div class="seg" style="--n:3;min-width:240px"><label><input type="radio" name="kind" value="" checked><span>All</span></label><label><input type="radio" name="kind" value="DC"><span>DC</span></label><label><input type="radio" name="kind" value="AC"><span>AC</span></label></div></fieldset>
+        <div class="field"><span>Status</span><button class="toggle" type="button" id="fAvail" aria-pressed="false"><i aria-hidden="true"></i>Available only</button></div>
+        <label class="field"><span>City</span><select class="select" id="fCity"></select></label>
+        <label class="field"><span>Connector</span><select class="select" id="fConn"></select></label>
+      </div>
+      <div class="st-layout">
+        <div class="plan-wrap"><svg id="plan" viewBox="0 0 100 80" role="group" aria-label="Site plan of stations"></svg><div class="plan-cap" id="planCap"></div></div>
+        <div>
+          <p class="note" id="count" aria-live="polite" style="margin:0 0 10px;font-size:13px"></p>
+          <table class="schedule" id="sched"><caption class="vh">Station schedule</caption><thead><tr><th scope="col">No.</th><th scope="col">Station</th><th scope="col">Status</th><th scope="col">Output</th><th scope="col">Connector</th><th scope="col">₹/kWh</th><th scope="col">From Hitec City</th><th scope="col" class="vh">Details</th><th scope="col"><span class="vh">Open</span></th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </div>
+  </section>
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet-in">
+      <div class="sheet-head"><span id="sheetNo">DETAIL</span><button class="sheet-close" type="button" id="sheetClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+  </dialog>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>

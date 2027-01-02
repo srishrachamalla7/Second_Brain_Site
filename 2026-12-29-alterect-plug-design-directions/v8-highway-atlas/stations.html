@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find a charger | Alterect Plug</title>
+<script>window.AP_NS='v8-highway-atlas';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Overpass:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="../shared/img/brand/logo-mark.png">
+</head>
+<body>
+<main id="main">
+  <div class="pg-head"><div class="wrap">
+    <span class="kicker">City exits · Hyderabad first</span>
+    <h1 style="margin-top:8px">Find a charger</h1>
+    <p>Every network on one map, signed like the road. Status, stalls open and the price per kWh before you turn off.</p>
+    <div class="holdbar" id="holdbar" role="status"></div>
+  </div></div>
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="Filters">
+      <div class="fg"><span class="fl">City</span><div class="fg" id="f-city"></div></div>
+      <div class="fg"><span class="fl">Charging</span><div class="fg" id="f-kind"></div></div>
+      <div class="fg"><span class="fl">Connector</span><div class="fg" id="f-conn"></div></div>
+      <label class="tgl"><input type="checkbox" id="f-avail"> Available stalls only</label>
+    </div>
+    <div class="st-layout">
+      <div class="st-map"><div class="rmap" id="map" role="group" aria-label="Route map of stations"></div><p class="sample" style="margin-top:8px">Stylised map, not to scale. Station data is sample content.</p></div>
+      <div>
+        <div class="count"><span id="count" aria-live="polite"></span></div>
+        <div class="exits" id="list"></div>
+      </div>
+    </div>
+  </div>
+</main>
+<div class="sheet-bg" id="sheet-bg"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title" hidden></aside>
+
+<script src="../shared/data.js"></script>
+<script src="../shared/razorpay-config.js"></script>
+<script src="../shared/plug.js"></script>
+<script src="js/app.js"></script>
+<script src="js/stations.js"></script>
+</body>
+</html>

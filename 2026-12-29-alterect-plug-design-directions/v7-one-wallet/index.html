@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alterect Plug: one app and one wallet for every charger</title>
+<meta name="description" content="Find, plug in and pay at every EV charger in India from one app and one wallet. Chargers for homes, businesses and fleets, installed end to end from Hyderabad.">
+<link rel="icon" href="../shared/img/brand/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="hdr"></header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">One app · one wallet · every network</span>
+      <h1>Find it. Plug in. <em>Pay once.</em></h1>
+      <p class="lead">Every public charger in one app, billed to one prepaid balance. Pull up, plug in, and ISO 15118 Plug &amp; Charge starts the session on its own. And if you want a charger of your own, we install that too.</p>
+      <div class="ctas">
+        <a class="btn btn-red" href="stations.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Find a charger</a>
+        <a class="btn btn-ghost" href="quote.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Get a charger installed</a>
+      </div>
+      <div class="net-row" id="netRow"><span class="lbl">Works across</span></div>
+      <div class="hero-std" id="heroStd"></div>
+    </div>
+    <div class="phone-stage">
+      <div class="phone" id="phone" aria-label="Interactive app preview">
+        <div class="island" aria-hidden="true"></div>
+        <div class="screen">
+          <div class="sbar" aria-hidden="true"><span id="phClock">9:41</span><span class="ic"><svg width="16" height="11" viewBox="0 0 16 11"><path d="M1 10h2V7H1zM5 10h2V5H5zM9 10h2V3H9zM13 10h2V1h-2z" fill="#0C1222"/></svg><i></i></span></div>
+          <div class="app-top"><img class="mk" src="../shared/img/brand/logo-mark.png" alt="" width="28" height="28"><span class="bal-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/></svg><span data-wbal>₹0</span></span></div>
+          <div class="seg" role="tablist" aria-label="App steps">
+            <span class="thumb" aria-hidden="true"></span>
+            <button role="tab" id="tab-0" aria-controls="view-0" aria-selected="true"><span class="n">1</span>Find</button>
+            <button role="tab" id="tab-1" aria-controls="view-1" aria-selected="false" tabindex="-1"><span class="n">2</span>Plug</button>
+            <button role="tab" id="tab-2" aria-controls="view-2" aria-selected="false" tabindex="-1"><span class="n">3</span>Pay</button>
+          </div>
+          <div class="views">
+            <div class="view on" id="view-0" role="tabpanel" aria-labelledby="tab-0"></div>
+            <div class="view" id="view-1" role="tabpanel" aria-labelledby="tab-1"></div>
+            <div class="view" id="view-2" role="tabpanel" aria-labelledby="tab-2"></div>
+          </div>
+          <div class="home-ind" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p class="phone-cap">Tap through it. Stations are sample data; the session is simulated.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div><span class="eyebrow">How it works</span><h2>Three taps from<br>empty to on your way.</h2></div>
+      <p class="lead">No more choosing between ten vendor apps in a basement with one bar of signal. The app knows every network; the wallet pays every network.</p>
+    </div>
+    <div class="steps3">
+      <article class="step3 glass rv"><span class="num">01</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3>Find</h3><p class="muted">Every station on one map, with stalls open, kW, connector and ₹/kWh shown before you drive there. Hold a stall for 15 minutes if you need to.</p><button class="link" data-goto="0">Try it on the phone <span aria-hidden="true">→</span></button></article>
+      <article class="step3 glass rv"><span class="num">02</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg></div><h3>Plug</h3><p class="muted">With Plug &amp; Charge, your car identifies itself when the cable goes in. No app to open, no QR code, no RFID card.</p><button class="link" data-goto="1">See a session <span aria-hidden="true">→</span></button></article>
+      <article class="step3 glass rv"><span class="num">03</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/></svg></div><h3>Pay</h3><p class="muted">One prepaid balance covers Alterect stations and partner networks. It works underground, because the charger bills the wallet, not your phone.</p><button class="link" data-goto="2">Open the wallet <span aria-hidden="true">→</span></button></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="problems">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">What changes</span><h2>Four headaches, <span class="grad-text">crossed out.</span></h2></div>
+    <div class="deck" id="deck"></div>
+  </div>
+</section>
+
+<section class="sec" id="wallet">
+  <div class="wrap wallet-grid">
+    <div>
+      <span class="eyebrow">The wallet</span>
+      <h2>One balance. Every network.</h2>
+      <p class="lead">Top up once and charge at Alterect stations and partner networks without a separate account for each. Every session lands in one history.</p>
+      <div style="margin-top:26px" class="rv"><div class="wcard" id="wcard">
+        <div class="top"><img class="mk" src="../shared/img/brand/logo-mark-white.png" alt="" width="34" height="34" loading="lazy"><img src="../shared/img/brand/wordmark-white.png" alt="Alterect Plug" width="163" height="12" loading="lazy"></div>
+        <div><div class="lbl">Wallet balance</div><div class="bal" data-wbal>₹0</div></div>
+        <div class="bot"><span class="chipgold" aria-hidden="true"></span><span>Plug &amp; Charge ready</span></div>
+      </div></div>
+    </div>
+    <div class="wpanel glass rv" id="wpanel">
+      <h3>Add money</h3>
+      <p class="muted small" id="wmode">Pick an amount.</p>
+      <div class="amt-grid" id="wamts" role="group" aria-label="Top-up amount"></div>
+      <button class="btn btn-red" id="wtop" style="width:100%">Add money</button>
+      <p class="wmsg" id="wmsg" role="status" aria-live="polite"></p>
+      <h4 style="margin-top:20px;font-size:.95rem">History</h4>
+      <ul class="hist" id="whist"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="stations">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div><span class="eyebrow">Near Hitec City</span><h2>Chargers open right now.</h2></div>
+      <div><p class="lead">Status in plain words, stalls open, kW and price per unit, before you set off.</p><a class="btn btn-navy" href="stations.html">See every station <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+    <div class="st-grid" id="stPrev"></div>
+    <div class="metrics" id="metrics" style="margin-top:22px"></div>
+    <p class="sample-note">Station data and network figures are sample content.</p>
+  </div>
+</section>
+
+<section class="sec" id="chargers">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div><span class="eyebrow">Own a charger</span><h2>For your home, your building, your highway.</h2></div>
+      <p class="lead">Three chargers, priced in the open, each installed end to end and connected to the same network from day one.</p>
+    </div>
+    <div class="ch-grid" id="chGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="install">
+  <div class="wrap">
+    <div class="sec-head split">
+      <div><span class="eyebrow">Permit to power</span><h2>One team, four steps, no runaround.</h2></div>
+      <p class="lead">We handle the survey, the paperwork, the DISCOM, the wiring and the switch-on. You get one point of contact and a charger that is live on the network the day it is commissioned.</p>
+    </div>
+    <div class="tl-rail" aria-hidden="true"></div>
+    <ol class="tl" id="tl" style="padding:0;margin:0"></ol>
+    <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-red" href="quote.html">Request install</a><a class="btn btn-ghost" href="charger.html?id=commercial-dual">See the host ROI</a></div>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="founder glass" id="founder"></div>
+    <div class="origin glass rv" id="origin"></div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Questions</span><h2>Good to know.</h2></div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<section class="sec" id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <div class="cstrip glass">
+      <div><span class="eyebrow">Talk to us</span><h2>A charger at your site, or a question about the app?</h2><p class="muted" style="margin:10px 0 0">Write to us and we reply within two business days.</p></div>
+      <div class="acts"><a class="btn btn-red" href="quote.html">Request install</a><a class="btn btn-ghost" id="mailBtn" href="mailto:support@alterectplug.in">support@alterectplug.in</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="ftr"></footer>
+
+<script>window.AP_NS='v7-one-wallet';</script>
+<script src="../shared/data.js"></script>
+<script src="../shared/razorpay-config.js"></script>
+<script src="../shared/plug.js"></script>
+<script src="js/app.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

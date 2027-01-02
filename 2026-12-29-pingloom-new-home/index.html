@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PingLoom: break something, see who's got it</title>
+<meta name="claude:search" content="Home page prototype for PingLoom, which sends phone alerts to a team from any script, server or AI agent. The visitor breaks a pretend backup, three phones buzz, and one tap shows everyone who took it. Further down: decisions that go back to code, a heartbeat timeline, setup, webhook sources, limits, price and questions.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="logo" viewBox="0 0 32 32"><rect class="logo-bg" width="32" height="32" rx="9"/><path class="logo-b" d="M16 7.5a8.5 8.5 0 0 1 8.5 8.5" stroke-width="2.6" fill="none" stroke-linecap="round"/><path class="logo-a" d="M16 24.5A8.5 8.5 0 0 1 7.5 16" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle class="logo-c" cx="16" cy="16" r="3.3"/></symbol>
+    <symbol id="buzz" viewBox="0 0 26 90"><path d="M20 22c-7 14-7 32 0 46M8 10c-10 22-10 48 0 70" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+  <header class="nav">
+    <a class="brand" href="#hero"><svg aria-hidden="true"><use href="#logo"/></svg>PingLoom</a>
+    <nav aria-label="Main">
+      <a class="nav-extra" href="#ask">How it works</a>
+      <a class="nav-extra" href="#price">Pricing</a>
+      <a href="https://uat.pingloom.dev/docs">Docs</a>
+      <a class="nav-cta" href="https://pingloom.dev/">Start free</a>
+    </nav>
+  </header>
+<main id="main">
+<section class="hero" id="hero" data-state="idle" aria-labelledby="h1">
+
+  <h1 id="h1" class="mega">
+    <span class="sr">Break something. See who's got it.</span>
+    <span class="line l-idle" aria-hidden="true"><span>Break</span> <span>something.</span></span>
+    <span class="line l-ring" aria-hidden="true"><span>Who's</span> <span>got it?</span></span>
+    <span class="line l-taken" aria-hidden="true"><span class="js-poss">Priya's</span> <span>got it.</span></span>
+  </h1>
+  <p class="hero-sub">Phone alerts for your team, from any script, server or AI agent. One person takes it. Everyone sees who.</p>
+
+  <div class="stage">
+    <div class="machine">
+      <div class="well" aria-hidden="true">
+        <img class="p-idle low" src="assets/sleep.webp" alt="" width="512" height="512">
+        <img class="p-ring" src="assets/flinch.webp" alt="" width="512" height="512">
+        <img class="p-taken" src="assets/thumbsup.webp" alt="" width="512" height="512">
+      </div>
+      <svg class="smoke" viewBox="0 0 200 160" aria-hidden="true">
+        <path class="s1" d="M28 150c-16 0-22-22-6-28-8-18 16-32 28-18 8-18 36-14 36 6 18-2 24 24 8 32-6 10-52 12-66 8z"/>
+        <path class="s2" d="M104 92c-14 0-18-20-4-24-4-16 18-26 28-12 10-14 32-8 30 10 14 0 18 20 4 26-8 6-44 6-58 0z"/>
+        <path class="s3" d="M158 40c-9 0-12-12-3-15-2-10 12-16 18-8 7-7 20-3 18 7 8 1 10 12 2 15-6 4-28 4-35 1z"/>
+      </svg>
+      <div class="rack">
+        <i class="screw a"></i><i class="screw b"></i>
+        <div class="lcd" aria-hidden="true">
+          <span class="t-idle">backup.sh<b>running</b></span>
+          <span class="t-ring">backup.sh<b>failed</b></span>
+          <span class="t-taken"><b><span class="js-name">Priya</span> has it</b></span>
+          <i class="bar"></i>
+        </div>
+        <div class="vents" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <button class="big" id="break" type="button"><span id="breakLabel">Break the backup</span></button>
+      </div>
+    </div>
+
+    <div class="phones" id="phones">
+      <div class="unit" data-who="Priya">
+        <svg class="arc l" aria-hidden="true"><use href="#buzz"/></svg><svg class="arc r" aria-hidden="true"><use href="#buzz"/></svg>
+        <div class="phone"><div class="screen">
+          <svg class="wall" viewBox="0 0 240 500" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+            <path fill="#F7B948" d="M0 0h240v500H0z"/><circle cx="172" cy="172" r="62" fill="#FFE3A3"/><circle cx="172" cy="172" r="40" fill="#FFF6DE"/>
+            <path fill="#E8842B" d="M0 214c40-30 74-22 112 2s84 18 128-14v298H0z"/><path fill="#C9502E" d="M0 268c56-34 96-6 132 6s72 2 108-22v248H0z"/><path fill="#8E2F3C" d="M0 330c30-26 90-20 128 4s78 14 112-8v174H0z"/><path fill="#5A2140" d="M0 392c62-20 132-24 240 6v102H0z"/>
+            <path d="M24 306c26-14 60-10 86 4M150 300c22 6 44 2 66-10" stroke="#E8842B" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>
+          </svg>
+          <div class="ui"></div></div></div>
+      </div>
+      <div class="unit" data-who="Sam">
+        <svg class="arc l" aria-hidden="true"><use href="#buzz"/></svg><svg class="arc r" aria-hidden="true"><use href="#buzz"/></svg>
+        <div class="phone"><div class="screen">
+          <svg class="wall" viewBox="0 0 240 500" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+            <path fill="#0E4A3A" d="M0 0h240v500H0z"/><g fill="#CFEFD9"><circle cx="30" cy="150" r="2"/><circle cx="66" cy="34" r="1.6"/><circle cx="104" cy="168" r="2.2"/><circle cx="210" cy="44" r="2"/><circle cx="150" cy="22" r="1.5"/><circle cx="222" cy="142" r="1.7"/><circle cx="22" cy="72" r="1.6"/></g>
+            <path d="M62 138a27 27 0 1 0 24 40 32 32 0 0 1-24-40z" fill="#F4E9B8"/>
+            <path fill="#1E7D54" d="M0 268l58-60 44 44 50-72 88 92v228H0z"/><path fill="#CFEFD9" d="M152 180l-20 29 14-4 8 10 10-8 14 2z"/><path fill="#15614A" d="M0 330c50-34 110-26 150-8s66 10 90-2v180H0z"/>
+            <g fill="#0A3329"><path d="M36 356l20-62 20 62zM30 384l26-58 26 58zM184 372l17-56 17 56zM178 398l23-50 23 50zM92 378l12-38 12 38zM88 398l16-36 16 36z"/><path d="M0 390c70-16 160-14 240 4v106H0z"/></g>
+          </svg>
+          <div class="ui"></div></div></div>
+      </div>
+      <div class="unit" data-who="Dev">
+        <svg class="arc l" aria-hidden="true"><use href="#buzz"/></svg><svg class="arc r" aria-hidden="true"><use href="#buzz"/></svg>
+        <div class="phone"><div class="screen">
+          <svg class="wall" viewBox="0 0 240 500" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+            <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#B9C6FF"/><stop offset=".5" stop-color="#FFC2B8"/></linearGradient></defs><path fill="url(#dusk)" d="M0 0h240v500H0z"/><path d="M20 176c0-12 16-16 22-8 6-12 28-10 30 4 12-2 16 12 6 14H26c-8 0-10-8-6-10zM178 146c0-9 12-12 17-6 5-9 21-8 23 3 9-1 12 9 4 11h-39c-6 0-8-6-5-8z" fill="#fff" opacity=".75"/>
+            <path fill="#9A8AE0" d="M0 240h34v-36h36v60h22v-92h44v74h26v-50h40v66h38v238H0z"/>
+            <path fill="#4B3F9E" d="M0 306h50v-46h42v66h30v-84h12v-22h6v22h28v92h30v-52h42v218H0z"/>
+            <g fill="#FFD777"><path d="M58 272h8v8h-8zM74 272h8v8h-8zM58 290h8v8h-8zM130 256h8v8h-8zM146 256h8v8h-8zM130 274h8v8h-8zM146 292h8v8h-8zM130 310h8v8h-8zM206 294h8v8h-8zM222 294h8v8h-8zM206 312h8v8h-8zM12 322h8v8h-8zM28 322h8v8h-8zM12 340h8v8h-8z"/></g>
+            <path fill="#231A5E" d="M0 372h70v-20h50v34h60v-26h60v140H0z"/>
+          </svg>
+          <div class="ui"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="sr" role="status" id="heroStatus"></p>
+</section>
+
+<section class="ask" id="ask" data-answer="none" aria-labelledby="askH">
+  <div class="ground">
+    <p class="fine">Demo. Nothing is sent. The team is made up.</p>
+    <div class="names" aria-hidden="true"><span>Priya</span><span>Sam</span><span>Dev</span></div>
+  </div>
+  <div class="ask-head">
+    <h2 id="askH">The alert asks. Your code gets the answer.</h2>
+    <p>At a risky step your agent sends a question and waits. PingLoom hands back the tap. The agent does the rest.</p>
+  </div>
+  <div class="ask-row">
+    <div class="question">
+      <p class="small">Demo: Priya's phone, deploys channel</p>
+      <p class="q">Deploy v2.4 to production?</p>
+      <div class="choices" role="group" aria-label="Answer the question">
+        <button type="button" data-pick="deploy">Deploy</button>
+        <button type="button" data-pick="wait">Wait</button>
+      </div>
+      <div class="q-foot"><p class="small" id="askNote">Tap one. The first answer wins.</p><button type="button" class="link" id="askAgain" hidden>Ask again</button></div>
+    </div>
+    <div class="wire" aria-hidden="true"><svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M0 20H120" pathLength="1"/></svg></div>
+    <div class="reads">
+      <div class="perch" aria-hidden="true">
+        <img class="k-none" src="assets/thinking.webp" alt="" width="512" height="512">
+        <img class="k-deploy" src="assets/thumbsup.webp" alt="" width="512" height="512">
+        <img class="k-wait" src="assets/clock.webp" alt="" width="512" height="512">
+      </div>
+      <div class="code-slab">
+        <p class="small">What the agent reads</p>
+        <pre><code id="askCode"></code></pre>
+        <p class="agent-line" role="status" id="agentLine"></p>
+      </div>
+    </div>
+  </div>
+  <p class="ask-end">Nobody answers in time? The question expires. Your code treats that as no answer and does not proceed.</p>
+</section>
+
+<section class="silence" id="silence" aria-labelledby="silH">
+  <div class="sil-head">
+    <h2 id="silH">It notices silence too.</h2>
+    <p>A job that never runs sends no error. So give it a private URL to call after each good run. If the call doesn't come, the channel gets an alert.</p>
+  </div>
+  <div class="beat" id="beat"></div>
+  <div class="beat-foot"><p id="beatNote" role="status">Seven nights, seven check-ins, no alerts. Tap a night to skip it.</p><button type="button" class="link" id="beatReset" hidden>Reset the week</button></div>
+</section>
+
+<section class="setup" id="setup" aria-labelledby="setH">
+  <div class="setup-head">
+    <h2 id="setH">One line starts it.</h2>
+    <div class="seg" role="radiogroup" aria-label="How to set it up">
+      <label><input type="radio" name="how" value="cli" checked><span>Type it yourself</span></label>
+      <label><input type="radio" name="how" value="agent"><span>Tell your agent</span></label>
+    </div>
+  </div>
+  <div class="poster">
+    <p class="p-cli" id="cliText"><code>npx pingloom send <span>"Nightly backup failed"</span> <span>--channel ops</span> <span>--priority high</span></code></p>
+    <p class="p-agent" id="agentText" hidden>Add PingLoom alerts to this project, and ask me before you deploy. Docs: pingloom.dev/llms.txt</p>
+  </div>
+  <div class="setup-foot">
+    <p id="setupNote"></p>
+    <button type="button" class="btn ink" id="copy">Copy the line</button>
+  </div>
+</section>
+
+<section class="sources" id="sources" aria-labelledby="srcH">
+  <div class="src-head">
+    <h2 id="srcH">Your tools can send without any code.</h2>
+    <p>Paste a PingLoom URL into the tool's webhook settings. Pick one to see what would reach the phones.</p>
+  </div>
+  <div class="wallnames" id="wallnames" role="group" aria-label="Tools with a ready-made template"></div>
+  <div class="result">
+    <p role="status" id="srcOut"></p>
+    <p class="small">No webhooks in your tool? Forward its email, or send one plain web request.</p>
+  </div>
+</section>
+
+<section class="limits" id="limits" aria-labelledby="limH">
+  <div class="lim-left">
+    <h2 id="limH">What it won't do.</h2>
+    <div class="lim-loomi" aria-hidden="true"><img src="assets/oops.webp" alt="" width="512" height="512"></div>
+  </div>
+  <ul>
+    <li><b>Wake a second person on a timer.</b> There is no on-call rota. If nobody takes an alert it stays open, and everyone can see that.</li>
+    <li><b>Promise your phone lit up.</b> Android can delay or drop a push. The shared inbox still has the alert.</li>
+    <li><b>Press the button for you.</b> PingLoom passes the answer back. Your own code does the deploy.</li>
+    <li><b>Run on iPhone yet.</b> Android comes first. The iPhone app comes later.</li>
+  </ul>
+</section>
+
+<section class="price" id="price" aria-labelledby="priceH">
+  <h2 id="priceH">Free for 3 people. Paid from $5 a month.</h2>
+  <p>Free covers 1,000 alerts a month, no card. Paid prices include tax. New accounts get the Team plan free for 14 days.</p>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faqH">
+  <h2 id="faqH">Fair questions.</h2>
+  <div class="qa">
+    <details open><summary>Why not just use a group chat?</summary><p>A chat tells you something broke. It doesn't tell you who picked it up. PingLoom gives each alert one owner, lets an alert ask a question, and speaks up when a job goes quiet. It can also copy alerts to Slack, Discord or Telegram.</p></details>
+    <details><summary>What if a phone is offline?</summary><p>The alert is stored first, so it is in the inbox when the app next opens. Google's push service holds the push for up to 24 hours and tries again when the phone reconnects.</p></details>
+    <details><summary>What shows on the lock screen?</summary><p>By default, only the channel and the priority, such as "New high-priority event". Each person can choose to show the title or more.</p></details>
+    <details><summary>What counts as one alert?</summary><p>One accepted alert counts once, however many phones it goes to. Our retries and your invalid requests don't count.</p></details>
+    <details><summary>Can you read my alerts?</summary><p>We store them so your team can read them, for as long as your plan's history lasts. A push carries the title, channel and priority, never the body, data or links. We don't sell data.</p></details>
+  </div>
+</section>
+</main>
+
+<section class="final" aria-labelledby="finH">
+  <div class="fin-copy">
+    <h2 id="finH" class="mega">Something will break.</h2>
+    <p>Know who's got it. Create a project, install the Android app, send one request.</p>
+    <a class="btn gold" href="https://pingloom.dev/">Start free</a>
+  </div>
+  <div class="fin-loomi" aria-hidden="true"><img src="assets/wave.webp" alt="" width="512" height="512"></div>
+</section>
+<footer class="foot">
+  <a class="brand" href="#hero"><svg aria-hidden="true"><use href="#logo"/></svg>PingLoom</a>
+  <nav aria-label="Footer">
+    <a href="#ask">Decisions</a><a href="#silence">Heartbeats</a><a href="#setup">Setup</a><a href="#price">Pricing</a><a href="#faq">Questions</a><a href="https://uat.pingloom.dev/docs">Docs</a><a href="https://pingloom.dev/">Sign up</a>
+  </nav>
+  <p class="small">Made in India. The demos on this page send nothing.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

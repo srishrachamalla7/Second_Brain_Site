@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chargers · Alterect Plug</title>
+<meta name="description" content="Alterect chargers with installation: specs, price, savings and payback.">
+<meta name="theme-color" content="#07080B">
+<link rel="icon" href="../shared/img/brand/logo-mark-white.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>window.AP_NS='v1-night-charge';</script>
+<script src="../shared/data.js"></script>
+<script src="../shared/razorpay-config.js"></script>
+<script src="../shared/plug.js"></script>
+</head>
+<body data-page="charger">
+<main id="main">
+  <section class="ch-hero">
+    <div class="wrap ch-grid">
+      <div><div class="ch-ph"><img id="chImg" src="" alt="" width="1200" height="900"><span class="badge" id="chBadge"></span></div><p class="note" id="chNote" style="margin:8px 0 0"></p></div>
+      <div class="ch-info">
+        <span class="eyebrow" id="chSeg"></span>
+        <h1 id="chName"></h1>
+        <p class="lead" id="chBlurb" style="margin:0"></p>
+        <p style="margin:14px 0 0"><span class="muted">Best for:</span> <span id="chBest"></span></p>
+        <div class="ch-price" id="chPrice"></div>
+        <div class="btn-row">
+          <button class="btn btn-red" type="button" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Add to quote</button>
+          <button class="btn" type="button" id="reqBtn">Request install</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:40px" aria-labelledby="sp-h">
+    <div class="wrap">
+      <div class="sec-head split"><div><span class="eyebrow">Specification</span><h2 id="sp-h" style="margin-top:14px">Every number, up front.</h2></div><p class="lead" style="margin:0">Warranty: <strong id="chWarranty"></strong>.</p></div>
+      <dl class="specs" id="chSpecs"></dl>
+    </div>
+  </section>
+  <section class="sec dash-sec" aria-labelledby="calcTitle">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Run the numbers</span><h2 id="calcTitle"></h2></div>
+      <div class="dash" id="calc"></div>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="in-h">
+    <div class="wrap">
+      <div class="sec-head split"><div><span class="eyebrow">Permit to power</span><h2 id="in-h" style="margin-top:14px">Installed in four steps.</h2></div><p class="lead" style="margin:0">Survey, paperwork, wiring and switch-on, all from one team.</p></div>
+      <ol class="seq seq-ol" id="seq"></ol>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="cmp-h" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">Compare</span><h2 id="cmp-h">Side by side.</h2></div>
+      <div class="cmp-wrap"><table class="cmp" id="cmp"></table></div>
+      <div class="btn-row" style="margin-top:28px"><a class="btn btn-red" href="quote.html#request">Request install</a><a class="btn" href="stations.html">Find a charger</a></div>
+    </div>
+  </section>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
